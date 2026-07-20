@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metrolink (SCRRA) fare-payment data questions — what Metabase can answer</title>
+<style>
+  :root{
+    --ink:#1c2530; --muted:#5b6875; --line:#e3e8ee; --bg:#ffffff; --soft:#f6f8fa;
+    --green:#1a7f4b; --green-bg:#e7f5ec; --amber:#9a6700; --amber-bg:#fff4d6;
+    --red:#b42318; --red-bg:#fdeceb; --accent:#0b5fa5; --code:#0b3d63;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--soft);color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .wrap{max-width:900px;margin:0 auto;padding:40px 24px 80px;}
+  header{border-bottom:2px solid var(--line);padding-bottom:20px;margin-bottom:28px;}
+  h1{font-size:26px;line-height:1.25;margin:0 0 6px;}
+  .sub{color:var(--muted);font-size:15px;margin:0;}
+  .meta{color:var(--muted);font-size:13px;margin-top:12px;}
+  .lead{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:0 0 30px;}
+  .lead p{margin:0 0 10px;} .lead p:last-child{margin:0;}
+  h2{font-size:20px;margin:38px 0 4px;padding-top:8px;}
+  h2 .n{color:var(--accent);font-variant-numeric:tabular-nums;}
+  .q{color:var(--muted);font-style:italic;margin:2px 0 14px;}
+  table{width:100%;border-collapse:collapse;background:var(--bg);border:1px solid var(--line);
+    border-radius:10px;overflow:hidden;margin:0 0 8px;font-size:14.5px;}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{background:var(--soft);font-weight:600;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;}
+  tr:last-child td{border-bottom:none;}
+  .badge{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap;}
+  .b-yes{color:var(--green);background:var(--green-bg);}
+  .b-part{color:var(--amber);background:var(--amber-bg);}
+  .b-gap{color:var(--red);background:var(--red-bg);}
+  .card{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:12px 0;}
+  .card h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);}
+  .card.have{border-left:4px solid var(--green);}
+  .card.gap{border-left:4px solid var(--amber);}
+  code{background:#eef2f6;color:var(--code);padding:1px 6px;border-radius:5px;font-size:13.5px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}
+  ul{margin:8px 0 0;padding-left:20px;} li{margin:4px 0;}
+  .callout{background:#eef5fb;border:1px solid #cfe1f1;border-left:4px solid var(--accent);
+    border-radius:10px;padding:18px 22px;margin:14px 0;}
+  .callout h3{margin:0 0 10px;font-size:18px;color:var(--accent);}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0;}
+  @media(max-width:640px){.two{grid-template-columns:1fr;}}
+  .stage{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;}
+  .stage h5{margin:0 0 6px;font-size:14px;}
+  .stage .where{font-size:12.5px;color:var(--muted);margin-top:8px;}
+  .oneliner{background:var(--soft);border-radius:8px;padding:12px 16px;margin-top:12px;font-size:14.5px;}
+  footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px;}
+  footer code{font-size:12.5px;}
+  .refs{font-size:13.5px;color:var(--muted);margin:10px 0 0;}
+  .refs strong{color:var(--ink);}
+  .refs a{color:var(--accent);text-decoration:none;border-bottom:1px solid #cfe1f1;}
+  .refs a:hover{border-bottom-color:var(--accent);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Metrolink (SCRRA) fare-payment data questions</h1>
+  <p class="sub">What our warehouse &amp; Metabase can answer today, where each field lives, and the real gaps.</p>
+  <p class="meta">Prepared July 2026 · source of truth: the <code>cal-itp/data-infra</code> dbt payments models · companion to the tracking issue in this repo.</p>
+</header>
+
+<div class="lead">
+  <p>Metrolink (SCRRA) runs open-loop contactless fare payment: <strong>Kuba</strong> validators at the gate,
+  <strong>Littlepay</strong> as the payment processor, and <strong>Elavon</strong> as the acquirer. The reconciliation
+  and debt-management views live on our Metabase (<code>metabase.dds.dot.ca.gov</code>), built on the Cal-ITP payments marts.</p>
+  <p>SCRRA asked how four specific data items are captured and reported from each source system. Each is mapped below
+  to the exact warehouse model, with verdicts and next steps. <strong>Three of the four are answerable from existing
+  marts today;</strong> the one true data gap is Kuba-reader-native decline codes.</p>
+</div>
+
+<h2>At a glance</h2>
+<table>
+  <thead><tr><th style="width:34px">#</th><th>Question</th><th style="width:150px">Verdict</th><th>Primary source</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>Failure codes &amp; descriptions for <strong>non-settled</strong> transactions (all card types)</td>
+      <td><span class="badge b-part">Codes yes · text via lookup</span></td>
+      <td><code>fct_payments_authorisations</code>, <code>settlement_status</code></td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Failure codes &amp; descriptions from the <strong>Kuba validator</strong> for declined transactions</td>
+      <td><span class="badge b-gap">Partial — Kuba gap</span></td>
+      <td>Littlepay declines yes; Kuba tap feed <em>not</em> ingested</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td><strong>Chargeback, bank fee, and refund</strong> data (all card types)</td>
+      <td><span class="badge b-yes">Available</span></td>
+      <td><code>fct_payments_chargeback_transactions</code>, refunds, fees</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td><strong>Digital wallet / device type</strong> (Apple Pay vs Google Pay / Android)</td>
+      <td><span class="badge b-yes">Available (form factor)</span></td>
+      <td><code>form_factor</code> → <code>fct_payments_rides_v2</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- Q1 -->
+<h2><span class="n">1.</span> Failure codes &amp; descriptions for non-settled transactions</h2>
+<p class="q">"Failure codes and descriptions for non-settled transactions (all credit card types)."</p>
+<div class="card have">
+  <h4>What we have</h4>
+  <ul>
+    <li><code>fct_payments_authorisations</code> carries the numeric <code>response_code</code> (e.g. <code>100</code>, <code>205</code>,
+      <code>208</code>, <code>231</code>) plus a <code>status</code>: one of <code>Authorised</code>, <code>Declined</code>,
+      <code>Failed</code>, <code>Invalid</code>, <code>Lost</code>, <code>Stolen</code>, <code>Unavailable</code>,
+      <code>Unknown</code>, <code>Verified</code>.</li>
+    <li>Settlement state lives on the settlement/aggregation side: <code>settlement_status</code> =
+      <code>PENDING</code> / <code>REJECTED</code> / <code>FAILED</code> / <code>SETTLED</code>. "Non-settled" = anything not
+      <code>SETTLED</code>.</li>
+  </ul>
+</div>
+<div class="card gap">
+  <h4>Gap &amp; recommended fix</h4>
+  <ul>
+    <li>The human-readable <strong>description</strong> for each code is not stored in the warehouse
+      (Littlepay's <code>settlement_reason_code</code> / <code>settlement_response_text</code> are documented "not in use").</li>
+    <li>Add a <code>payments_response_code_descriptions</code> seed (code → description) and join it — the same pattern
+      <code>gtfs_rt_validation_code_descriptions.csv</code> already uses to feed <code>fct_daily_rt_feed_validation_notices</code>.
+      The mapping should come from Littlepay's response-code list (the codes are Littlepay/acquirer-specific, not generic ISO 8583) — confirm with Littlepay / Rebel.</li>
+  </ul>
+</div>
+<p class="refs"><strong>In Metabase:</strong>
+  <a href="https://metabase.dds.dot.ca.gov/dashboard/264">Reconciliation dashboard (LittlePay → Elavon)</a> ·
+  <a href="https://metabase.dds.dot.ca.gov/question/3895">Declines by Response Codes v2</a></p>
+
+<!-- Q2 -->
+<h2><span class="n">2.</span> Failure codes from the Kuba validator for declined transactions</h2>
+<p class="q">"Failure codes and descriptions returned by the Kuba validator for declined transactions."</p>
+<div class="card have">
+  <h4>What we have (the acquirer / scheme side)</h4>
+  <ul>
+    <li>Issuer/scheme declines are fully captured in <code>fct_payments_authorisations</code>
+      (<code>response_code</code> + <code>status</code>).</li>
+    <li>Littlepay device-level deny reasons exist as <code>transaction_deny_reason</code>
+      (<code>Card on deny list</code>, <code>Card not on pilot list</code>, <code>EMV decline</code>,
+      <code>EMV online requested</code>) with <code>transaction_outcome</code> = <code>allow</code> / <code>deny</code>.</li>
+  </ul>
+</div>
+<div class="card gap">
+  <h4>The gap</h4>
+  <ul>
+    <li>From Kuba we ingest <strong>only device properties</strong> (<code>fct_kuba__device_properties</code>) — there is
+      no Kuba tap / decline feed in the warehouse.</li>
+    <li>Per Rebel, the Kuba gate check is just a <strong>deny-list</strong> (cards with unpaid trips) plus a basic
+      <strong>PAN + expiry</strong> validity check. Those gate-denies live in Kuba, so Kuba-native decline codes would
+      have to be sourced from Kuba / Rebel, not our warehouse.</li>
+  </ul>
+</div>
+<p style="font-size:14.5px;color:var(--muted)">See the "declined at Kuba vs non-settled" section below — this is the
+distinction worth aligning on with SCRRA.</p>
+<p class="refs"><strong>In Metabase:</strong>
+  <a href="https://metabase.dds.dot.ca.gov/question/3895">Declines by Response Codes v2</a> ·
+  <a href="https://metabase.dds.dot.ca.gov/question/3680">Declined sales (transaction-level details)</a></p>
+
+<!-- Q3 -->
+<h2><span class="n">3.</span> Chargeback, bank fee, and refund data</h2>
+<p class="q">"Chargeback, bank fee, and refund data (all credit card types)."</p>
+<div class="card have">
+  <h4>What we have</h4>
+  <ul>
+    <li><strong>Chargebacks:</strong> Elavon <code>chgbk_rsn_code</code> + <code>chgbk_rsn_desc</code> (reason code &amp;
+      description) and <code>chargeback_control_no</code> → <code>int_elavon__chargeback_transactions</code> →
+      <code>fct_payments_chargeback_transactions</code>.</li>
+    <li><strong>Refunds:</strong> <code>stg_littlepay__refunds</code> (status <code>Approved</code> / <code>Pending Approval</code>;
+      <code>settlement_status</code> <code>Sent for Settlement</code> / <code>Settled</code>) → refund marts.</li>
+    <li><strong>Fees:</strong> no single raw <code>bank_fee</code> column, but Elavon carries <code>surchg_amount</code> /
+      <code>convnce_amt</code>, and net bank/interchange fees are derivable from deposits-vs-billing. Already surfaced in
+      the "Fee tracking" Metabase collection.</li>
+  </ul>
+</div>
+<p class="refs"><strong>In Metabase:</strong>
+  <a href="https://metabase.dds.dot.ca.gov/question/3674">Chargebacks</a> ·
+  <a href="https://metabase.dds.dot.ca.gov/question/1851">Elavon Chargebacks</a></p>
+
+<!-- Q4 -->
+<h2><span class="n">4.</span> Digital wallet / device type</h2>
+<p class="q">"Identification of the digital wallet / device type used for the transaction (e.g. Apple Pay or Google Pay / Android)."</p>
+<div class="card have">
+  <h4>What we have</h4>
+  <ul>
+    <li><code>form_factor</code> (from Littlepay <code>customer_funding_source</code>) flows through
+      <code>int_payments__customer_funding_source_vaults</code> into <code>fct_payments_rides_v2</code>
+      (<code>COALESCE(..., "Unidentified")</code>).</li>
+    <li>Values: <code>CARD</code>, <code>DIGITAL-WALLET</code>, <code>MOBILE-PHONE</code>, <code>WATCH</code>,
+      <code>WRIST-WORN</code>, <code>UNKNOWN</code>, <code>Unidentified</code>. Already charted in Metabase
+      ("Adjusted-Price Journeys by Week, Grouped by Form Factor").</li>
+  </ul>
+</div>
+<div class="card gap">
+  <h4>To confirm</h4>
+  <ul>
+    <li><code>form_factor</code> identifies the <em>device</em> (phone vs watch vs card vs digital wallet) but does not
+      clearly split <strong>Apple Pay vs Google Pay</strong> specifically — a <code>MOBILE-PHONE</code> / <code>DIGITAL-WALLET</code>
+      tap could be either. Confirm with Littlepay whether finer wallet-provider granularity is available.</li>
+  </ul>
+</div>
+<p class="refs"><strong>In Metabase:</strong>
+  <a href="https://metabase.dds.dot.ca.gov/question/5341">Adjusted-Price Journeys by Week, Grouped by Form Factor</a></p>
+
+<!-- Distinction -->
+<div class="callout">
+  <h3>"Declined at Kuba" vs "non-settled" — the distinction for Metrolink</h3>
+  <p style="margin:0 0 6px">These are <strong>two different stages in two different systems</strong>, not two flavors of the same event.</p>
+  <div class="two">
+    <div class="stage">
+      <h5>① Declined at Kuba — at the gate, before travel</h5>
+      Kuba screens a <strong>deny-list</strong> (card with unpaid trips) + basic <strong>PAN / expiry</strong> validity.
+      No issuer involved. The passenger is turned away, no trip and no charge attempted. Small, fixed reason set.
+      <div class="where">Lives in <strong>Kuba</strong> — not in our warehouse (we hold only <code>device_properties</code>).</div>
+    </div>
+    <div class="stage">
+      <h5>② Non-settled — after travel, downstream in Littlepay</h5>
+      The passenger <strong>rode</strong> (Kuba let them through); the deferred card charge later
+      <strong>failed at the issuer/acquirer</strong> or the settlement came back <code>FAILED</code>/<code>REJECTED</code>.
+      Littlepay runs <strong>debt-recovery</strong> attempts; uncollectable debt ends <code>UNRECOVERABLE</code>/<code>LOST</code>.
+      <div class="where">Fully in our warehouse: <code>fct_payments_authorisations</code>
+        (<code>type</code> = <code>Card_Check</code> / <code>Authorisation</code> / <code>Debt Recovery</code>,
+        + <code>status</code>, <code>response_code</code>) and <code>settlement_status</code>.</div>
+    </div>
+  </div>
+  <div class="oneliner">
+    <strong>In one line:</strong> a card "declined at Kuba" never rides — it failed the deny-list or PAN/expiry check at
+    the gate, so no charge is attempted. A "non-settled" transaction <em>did</em> ride, but the actual card charge failed
+    downstream and rolled into debt recovery. Because Kuba's gate check is so light, essentially all real payment
+    failures surface as <strong>non-settled downstream</strong> — which is the part our warehouse captures in full.
+  </div>
+</div>
+
+<footer>
+  <p>Grounded in the <code>cal-itp/data-infra</code> dbt models under <code>warehouse/models/*/payments</code> and
+  <code>.../kuba</code>. Metabase collections referenced: "LittlePay to Elavon reconciliation", "Debt Management",
+  "Fee tracking". Verdicts reflect the warehouse as of July 2026; the two lookup/enrichment items (#1 code descriptions,
+  #4 Apple-vs-Google granularity) are enrichment work, not missing data.</p>
+</footer>
+
+</div>
+</body>
+</html>
