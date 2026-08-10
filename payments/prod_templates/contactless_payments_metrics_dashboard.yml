@@ -1062,13 +1062,13 @@ dashcards:
       - lib/type: mbql.stage/mbql
         expressions:
         - - case
-          - lib/uuid: 0d6c521f-dcd0-4a9a-9e1d-a3a5c7fa7fe8
+          - lib/uuid: 0da2b468-356f-4007-af54-ae2b4cb64e9e
             lib/expression-name: Null enrollments
           - - - - is-null
-                - lib/uuid: f9734293-3da1-4bb3-9478-140748cb1388
+                - lib/uuid: 24ccd2b9-d0a9-463a-8993-f75629d44069
                 - - field
                   - base-type: type/Text
-                    lib/uuid: a4bd16dd-e49d-4f83-b01a-5d309f7dfc4f
+                    lib/uuid: 95708fbe-962b-47a3-94d7-b19695db23f8
                     effective-type: type/Text
                   - ${ get_field_id(database_id, "mart_benefits.fct_benefits_events", "event_properties_transit_agency") }
               - true
@@ -1076,53 +1076,53 @@ dashcards:
         source-table: ${ get_table_id(database_id, "mart_benefits.fct_benefits_events") }
         aggregation:
         - - count
-          - lib/uuid: 15281efb-67a0-48a5-8df3-bb2a4de93eb4
+          - lib/uuid: 223ae2cd-c0f5-4bb7-b615-359029e19b59
         breakout:
         - - field
           - base-type: type/DateTimeWithLocalTZ
             temporal-unit: month
-            lib/uuid: d6d65f74-d2f4-43e9-9e83-d13b838c8d1b
+            lib/uuid: 129be6f3-485b-4e63-a6a0-926541b04de0
             effective-type: type/DateTimeWithLocalTZ
           - ${ get_field_id(database_id, "mart_benefits.fct_benefits_events", "event_time") }
         - - field
           - base-type: type/Text
-            lib/uuid: 67f55e1e-ea3b-4d13-83fa-bfcbe38aacab
+            lib/uuid: 32a3a273-05e4-41b1-8046-aa2f2037f633
             effective-type: type/Text
           - ${ get_field_id(database_id, "mart_benefits.fct_benefits_events", "event_properties_enrollment_flows") }
         filters:
         - - '='
-          - lib/uuid: c800a9ce-78f1-4aeb-861a-897ddd8486db
+          - lib/uuid: 76692f12-96df-4691-a3a1-d1cb085c6f91
           - - field
-            - lib/uuid: 5159d383-dd4b-43f4-88a7-931ca83fdb54
+            - lib/uuid: 84671ac6-fc44-486f-b149-6e398f9f5892
               metabase.lib.query/transformation-added-base-type: true
               base-type: type/Text
               effective-type: type/Text
             - ${ get_field_id(database_id, "mart_benefits.fct_benefits_events", "event_type") }
           - returned enrollment
         - - '='
-          - lib/uuid: 273c55ed-7f74-4db9-9a1d-3c9639ae5c5d
+          - lib/uuid: 10c11c1f-1a44-4b81-8bcb-a6bf9e8cda2f
           - - field
-            - lib/uuid: 5da8f3bd-3958-4165-8311-0bb1f9602ae6
+            - lib/uuid: 68202caf-aa1d-446f-899d-9be8b6b640c9
               metabase.lib.query/transformation-added-base-type: true
               base-type: type/Text
               effective-type: type/Text
             - ${ get_field_id(database_id, "mart_benefits.fct_benefits_events", "event_properties_status") }
           - success
         - - or
-          - lib/uuid: 1a9e5c3c-d238-4c95-9bff-dbead2b0b5c1
+          - lib/uuid: 07d3cec6-3950-44fe-bb44-c8bf9182b935
           - - '='
-            - lib/uuid: 27ec9e1b-9c29-4c59-8a6a-986350b84a6e
+            - lib/uuid: 124ce318-a98d-4b3a-aa23-da9b9bc24f5c
             - - field
               - base-type: type/Text
-                lib/uuid: db689ef1-55b0-4cec-ad8d-9b4a01a46ab0
+                lib/uuid: 414dcea9-b6a4-44ba-a6fd-ec5dcf89d893
                 effective-type: type/Text
               - ${ get_field_id(database_id, "mart_benefits.fct_benefits_events", "event_properties_transit_agency") }
             - Monterey-Salinas Transit
           - - '='
-            - lib/uuid: 9137fc73-ecec-410e-8d2d-8d8fa9e603e3
+            - lib/uuid: fc72b38d-e587-446d-8ac4-0046933b0a17
             - - expression
               - base-type: type/Boolean
-                lib/uuid: 268d1310-0836-4f10-9654-7e366d5228ec
+                lib/uuid: 58349abc-2f4b-48b0-8bdf-17a8703a2b47
               - Null enrollments
             - 'True'
       database: ${ database_id }
@@ -1195,16 +1195,16 @@ dashcards:
       - lib/type: mbql.stage/mbql
         order-by:
         - - asc
-          - lib/uuid: 3864b43e-72d2-4efe-897b-42e1f73e00fe
+          - lib/uuid: 7e91006e-8aab-481d-bb2d-c3ce88fe6669
           - - aggregation
-            - lib/uuid: 47967bc1-7366-4cbe-bfa7-0866f2f178db
-            - db40cabd-5760-4aa6-8de1-38dce01fef9c
+            - lib/uuid: f3566b33-04c9-4acc-81cc-04aac86a6f69
+            - 976a73c5-6394-45ef-ba39-891a74d5cc50
         source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_v2") }
         aggregation:
         - - distinct
-          - lib/uuid: db40cabd-5760-4aa6-8de1-38dce01fef9c
+          - lib/uuid: 976a73c5-6394-45ef-ba39-891a74d5cc50
           - - field
-            - lib/uuid: 2d19ca33-cedb-40f5-85fd-0141cc967d48
+            - lib/uuid: f76771c6-5267-460c-9912-be50993e1b63
               metabase.lib.query/transformation-added-base-type: true
               base-type: type/Text
               effective-type: type/Text
@@ -1212,22 +1212,22 @@ dashcards:
         breakout:
         - - field
           - temporal-unit: month
-            lib/uuid: 4b38ece0-5b1f-45ea-8f94-7dd066f28721
+            lib/uuid: 663c9b62-3c32-4451-a182-d0c36b3c2bf3
             metabase.lib.query/transformation-added-base-type: true
             base-type: type/DateTime
             effective-type: type/DateTime
           - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_v2", "transaction_date_time_pacific") }
         - - field
-          - lib/uuid: 556371f6-b7a6-4d6a-99e4-960d0ab81196
+          - lib/uuid: e50d7b43-0723-4834-b0a8-2943d883a0ae
             metabase.lib.query/transformation-added-base-type: true
             base-type: type/Text
             effective-type: type/Text
           - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_v2", "adjustment_type") }
         filters:
         - - not-empty
-          - lib/uuid: c11d59ec-97b7-4001-8b63-da15322a3029
+          - lib/uuid: b93534e7-fc87-4f6b-bb8f-2d6a0335be46
           - - field
-            - lib/uuid: 7cd7765c-7192-4e0f-accf-5ba7759c08cd
+            - lib/uuid: 4774586b-8073-4904-8f0d-cad839adfbaa
               metabase.lib.query/transformation-added-base-type: true
               base-type: type/Text
               effective-type: type/Text
@@ -1293,13 +1293,13 @@ dashcards:
       - lib/type: mbql.stage/mbql
         breakout:
         - - field
-          - lib/uuid: 01432801-80b0-4a2a-a0d4-a9b36841e0aa
+          - lib/uuid: 54e42aff-cf36-4e7f-955a-5735551b6567
             metabase.lib.query/transformation-added-base-type: true
             base-type: type/Text
             effective-type: type/Text
           - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_v2", "route_short_name") }
         - - field
-          - lib/uuid: ea6175d0-5f0c-412a-bc85-309a050683bb
+          - lib/uuid: d4ee8894-d2d7-49fa-91d0-9a7b31376fdb
             metabase.lib.query/transformation-added-base-type: true
             base-type: type/Text
             effective-type: type/Text
@@ -1307,13 +1307,13 @@ dashcards:
         source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_v2") }
         aggregation:
         - - count
-          - lib/uuid: 89f294f3-d92d-4743-aed9-09aad4ffa10f
+          - lib/uuid: 1ecad93b-e0a4-48c2-b638-ba8c14d9d2ef
         order-by:
         - - desc
-          - lib/uuid: 6a49a1ea-184e-4bac-872f-1b9929914666
+          - lib/uuid: 9f605abc-6d40-45da-bfc9-bce71518d104
           - - aggregation
-            - lib/uuid: ccfba787-2599-40dc-8cd2-4eba31d72131
-            - 89f294f3-d92d-4743-aed9-09aad4ffa10f
+            - lib/uuid: 3dfcc4b4-3966-4983-8858-50e600587e5d
+            - 1ecad93b-e0a4-48c2-b638-ba8c14d9d2ef
       database: ${ database_id }
       lib.convert/converted?: true
     parameter_mappings: []
@@ -1740,7 +1740,7 @@ dashcards:
         source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_v2") }
         aggregation:
         - - count
-          - lib/uuid: ecbd841b-6e05-4db4-a6f8-d7b1a3a89cdb
+          - lib/uuid: a4eb1f99-7a8c-4fdd-947c-c0041a262a14
       database: ${ database_id }
       lib.convert/converted?: true
     parameter_mappings: []
@@ -1795,7 +1795,7 @@ dashcards:
             type: dimension
             dimension:
             - field
-            - lib/uuid: 46acf034-b449-4e16-bbed-27ab24abdb27
+            - lib/uuid: b4f028d4-9fbf-49b3-886b-9dea29a06927
               metabase.lib.query/transformation-added-base-type: true
               base-type: type/DateTime
               effective-type: type/DateTime
@@ -1886,9 +1886,9 @@ dashcards:
         source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_settlements") }
         aggregation:
         - - sum
-          - lib/uuid: bdcbe45c-d2d4-41c7-99c7-c6793cf6870b
+          - lib/uuid: 82e50e22-28b7-4889-b206-fc498b605173
           - - field
-            - lib/uuid: d881a580-bee6-4b97-8045-a228d44f66ce
+            - lib/uuid: e993b618-aa06-48ef-a773-edc4dddb1acd
               metabase.lib.query/transformation-added-base-type: true
               base-type: type/Decimal
               effective-type: type/Decimal
@@ -1950,32 +1950,32 @@ dashcards:
         source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_v2") }
         aggregation:
         - - count
-          - lib/uuid: 9c15b8ae-8e94-4d7f-9d88-8e8eb0f01ae1
+          - lib/uuid: 5e8dccef-a96b-4c2e-8524-d56dc1170e7e
         breakout:
         - - field
           - temporal-unit: month
-            lib/uuid: e9563430-84ab-4d8d-bba7-c495cc8f15ad
+            lib/uuid: 05c59c66-d9eb-4384-8280-b87e864ee435
             metabase.lib.query/transformation-added-base-type: true
             base-type: type/DateTime
             effective-type: type/DateTime
           - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_v2", "transaction_date_time_pacific") }
         - - field
-          - lib/uuid: c88194a3-a070-4f94-a7aa-f41e7268a982
+          - lib/uuid: 2399032b-e6f6-4dc4-a534-0f04477dd718
             metabase.lib.query/transformation-added-base-type: true
             base-type: type/Text
             effective-type: type/Text
           - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_v2", "adjustment_description") }
         order-by:
         - - asc
-          - lib/uuid: f1fd2cac-aeb4-4184-b8c3-4cc2ca82d252
+          - lib/uuid: b7df5432-d605-4bbc-a8c9-c26d4d0ab503
           - - aggregation
-            - lib/uuid: 7d41ae2a-acb3-4336-8fd9-04fae8ea6a2e
-            - 9c15b8ae-8e94-4d7f-9d88-8e8eb0f01ae1
+            - lib/uuid: 3aca1137-d4d9-46ea-ba79-3839485a353a
+            - 5e8dccef-a96b-4c2e-8524-d56dc1170e7e
         filters:
         - - not-empty
-          - lib/uuid: c1acb561-28d3-4b9a-b4de-b39b6829e318
+          - lib/uuid: 72153392-48af-4c6b-9c6d-8cf1941a7564
           - - field
-            - lib/uuid: 8b0e5e80-70a7-4ebe-a231-d99052e1e8db
+            - lib/uuid: 3b301391-8019-4414-8cf8-3f406a58818c
               metabase.lib.query/transformation-added-base-type: true
               base-type: type/Text
               effective-type: type/Text
@@ -2047,14 +2047,14 @@ dashcards:
       - lib/type: mbql.stage/mbql
         breakout:
         - - field
-          - lib/uuid: aa38960b-eab9-4abb-a0b2-4f5121d1be3f
+          - lib/uuid: 3383281d-a46b-41c3-9c65-489e1c25242d
             metabase.lib.query/transformation-added-base-type: true
             base-type: type/Text
             effective-type: type/Text
           - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_v2", "form_factor") }
         - - field
           - temporal-unit: week
-            lib/uuid: dacc3640-2694-4f38-8cc2-acd802ae2d85
+            lib/uuid: 4a7896da-0ade-4104-816a-aab84eca065d
             metabase.lib.query/transformation-added-base-type: true
             base-type: type/DateTime
             effective-type: type/DateTime
@@ -2062,13 +2062,13 @@ dashcards:
         source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_v2") }
         aggregation:
         - - count
-          - lib/uuid: ea72f32d-bd2d-4f1f-8cd2-d369b39931c1
+          - lib/uuid: 22107ace-d6e5-4b7f-9e2e-abce56649353
         order-by:
         - - asc
-          - lib/uuid: 423bdc53-4843-401d-94b3-0c42c0fa60a1
+          - lib/uuid: dedec71c-ca3c-40c3-9814-438b17ee21b0
           - - aggregation
-            - lib/uuid: 19fc050c-4229-420e-8ede-db453d576bdf
-            - ea72f32d-bd2d-4f1f-8cd2-d369b39931c1
+            - lib/uuid: 22dfb22d-b0d8-4d38-a06e-3bd35dc4694a
+            - 22107ace-d6e5-4b7f-9e2e-abce56649353
       database: ${ database_id }
       lib.convert/converted?: true
     parameter_mappings: []
@@ -2133,7 +2133,7 @@ dashcards:
       - lib/type: mbql.stage/mbql
         breakout:
         - - field
-          - lib/uuid: 91529395-2038-4ec0-96d6-5b2ee8da2f13
+          - lib/uuid: 0dbb219d-86fe-44b3-9d34-e8b2ce2b66c1
             metabase.lib.query/transformation-added-base-type: true
             base-type: type/Text
             effective-type: type/Text
@@ -2141,13 +2141,13 @@ dashcards:
         source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_v2") }
         aggregation:
         - - count
-          - lib/uuid: a44fc952-1dd6-4b46-bd24-4f783dca9e50
+          - lib/uuid: 1f739400-088d-405d-b603-7bceaa2b7ac8
         order-by:
         - - desc
-          - lib/uuid: 97cf145e-a7c4-4de0-a538-e952bf96df32
+          - lib/uuid: f3862e2d-f189-4451-82e4-af8051e7c8ba
           - - aggregation
-            - lib/uuid: 00dbdf3e-d6d8-4137-aac0-bf0a23ad79c3
-            - a44fc952-1dd6-4b46-bd24-4f783dca9e50
+            - lib/uuid: 6334744e-6f3b-4219-8851-7e18f5970caa
+            - 1f739400-088d-405d-b603-7bceaa2b7ac8
       database: ${ database_id }
       lib.convert/converted?: true
     parameter_mappings: []
@@ -2211,9 +2211,9 @@ dashcards:
         source-table: ${ get_table_id(database_id, "mart_payments.v2_payments_reliability_weekly_unlabeled_routes") }
         filters:
         - - '='
-          - lib/uuid: f8c015e1-b5ed-4ef7-b7b4-cd36d204fe12
+          - lib/uuid: f2d29aac-4749-44e1-919a-d85d8fe413a8
           - - field
-            - lib/uuid: b636fb25-2d9b-4cf5-9227-d5a686f34e65
+            - lib/uuid: 6de5c194-ee7c-4713-a802-69545ccb5174
               metabase.lib.query/transformation-added-base-type: true
               base-type: type/Text
               effective-type: type/Text
@@ -2282,7 +2282,7 @@ dashcards:
         breakout:
         - - field
           - temporal-unit: week
-            lib/uuid: ec585d75-53c6-40da-bfd5-5dc425f39bab
+            lib/uuid: 30bb75d9-08e2-4f56-a50b-fb3c377235b1
             metabase.lib.query/transformation-added-base-type: true
             base-type: type/DateTimeWithLocalTZ
             effective-type: type/DateTimeWithLocalTZ
@@ -2290,18 +2290,18 @@ dashcards:
         source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_settlements") }
         aggregation:
         - - sum
-          - lib/uuid: ff3645b2-d4fd-49aa-8c9a-50bd8fce8c4e
+          - lib/uuid: 1d5890d9-74e0-4742-8163-956013b1e799
           - - field
-            - lib/uuid: 80b3b748-f6db-4bd3-aeb7-c5275f23cce3
+            - lib/uuid: f1da2524-23eb-4639-9371-4d741c508e6c
               metabase.lib.query/transformation-added-base-type: true
               base-type: type/Decimal
               effective-type: type/Decimal
             - ${ get_field_id(database_id, "mart_payments.fct_payments_settlements", "transaction_amount") }
         filters:
         - - '='
-          - lib/uuid: 67adcbe5-8536-40c4-a2f7-121e5b947130
+          - lib/uuid: 7c67dd5d-b17e-4813-be5d-dd107f2beeb8
           - - field
-            - lib/uuid: e0b72012-9919-42e6-b2d7-f86712bcfe7c
+            - lib/uuid: 3d150365-3fe4-48ce-89f6-d371a59b69a1
               metabase.lib.query/transformation-added-base-type: true
               base-type: type/Text
               effective-type: type/Text
@@ -2364,9 +2364,9 @@ dashcards:
       - lib/type: mbql.stage/mbql
         aggregation:
         - - distinct
-          - lib/uuid: b62800b1-a939-479a-b11e-5f9ff5549255
+          - lib/uuid: 615cb7ef-70b9-4dce-b6ab-3dfa86d2f7fd
           - - field
-            - lib/uuid: d447d518-9777-4f93-85c3-8d63d373dbef
+            - lib/uuid: f89684f0-550c-412d-8655-879fa21968e5
               metabase.lib.query/transformation-added-base-type: true
               base-type: type/Text
               effective-type: type/Text
@@ -2375,7 +2375,7 @@ dashcards:
         breakout:
         - - field
           - temporal-unit: week
-            lib/uuid: e1f088c9-d4fd-4017-905a-492c23a3cdf4
+            lib/uuid: 63ad4ef3-e785-4749-a7e6-508249854550
             metabase.lib.query/transformation-added-base-type: true
             base-type: type/DateTime
             effective-type: type/DateTime
@@ -2439,7 +2439,7 @@ dashcards:
       - lib/type: mbql.stage/mbql
         breakout:
         - - field
-          - lib/uuid: 9da59e41-73b3-4662-a2d5-05169222b10f
+          - lib/uuid: eb81909c-8319-4533-8098-36595be3b91b
             metabase.lib.query/transformation-added-base-type: true
             base-type: type/Text
             effective-type: type/Text
@@ -2447,19 +2447,19 @@ dashcards:
         source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_v2") }
         aggregation:
         - - sum
-          - lib/uuid: ff6be5d8-6756-4de7-b8de-d9ff51e993d3
+          - lib/uuid: 4066d86a-aced-4764-b663-dca2230ec17b
           - - field
-            - lib/uuid: 44485790-be5d-4ebe-877a-4fec5091b807
+            - lib/uuid: d6d495f4-6e1e-4c09-9bb4-f768073d9cda
               metabase.lib.query/transformation-added-base-type: true
               base-type: type/Decimal
               effective-type: type/Decimal
             - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_v2", "charge_amount") }
         order-by:
         - - desc
-          - lib/uuid: 51cd73eb-b49e-4d7c-800e-b6034e8e077a
+          - lib/uuid: 3c5099c3-5d93-4c4f-a13c-8ef1bf1f2455
           - - aggregation
-            - lib/uuid: 4b902e9b-2fe2-4279-93e1-a593ab1f7341
-            - ff6be5d8-6756-4de7-b8de-d9ff51e993d3
+            - lib/uuid: 83c11323-54d6-4441-a690-cfd5ec3422f0
+            - 4066d86a-aced-4764-b663-dca2230ec17b
       database: ${ database_id }
       lib.convert/converted?: true
     parameter_mappings: []
@@ -2517,9 +2517,9 @@ dashcards:
       - lib/type: mbql.stage/mbql
         aggregation:
         - - distinct
-          - lib/uuid: a7f868d4-468d-47d4-8654-ee5b239b0cd3
+          - lib/uuid: 98d7defb-ba2f-424b-bbc2-da4b009429e4
           - - field
-            - lib/uuid: 20805841-be08-4d26-af1d-42e759156fff
+            - lib/uuid: 8adeab9e-cbee-4166-8455-a3d6b50f9e67
               metabase.lib.query/transformation-added-base-type: true
               base-type: type/Text
               effective-type: type/Text
@@ -2528,7 +2528,7 @@ dashcards:
         breakout:
         - - field
           - temporal-unit: month
-            lib/uuid: 7f46dc9c-d89a-4400-a9d3-fb13f5889cb1
+            lib/uuid: d4205ac3-6793-42e7-9d89-ad00e9d1605f
             metabase.lib.query/transformation-added-base-type: true
             base-type: type/DateTime
             effective-type: type/DateTime
@@ -2589,33 +2589,33 @@ dashcards:
       - lib/type: mbql.stage/mbql
         order-by:
         - - asc
-          - lib/uuid: 9245130c-eb94-43ab-89d5-ec1836f45a6a
+          - lib/uuid: 54581904-f890-4f5c-a2cc-6b7357704f2f
           - - aggregation
-            - lib/uuid: b7ab2429-9c75-456c-8577-f5f7379dfd98
-            - aff54b11-08ed-458c-be2c-cf54a0fc0ad1
+            - lib/uuid: 214bad60-4997-41c9-bfb4-cb2e4770d934
+            - 3ff28c40-a196-47a1-a52b-1514e6a5728a
         source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_v2") }
         aggregation:
         - - count
-          - lib/uuid: aff54b11-08ed-458c-be2c-cf54a0fc0ad1
+          - lib/uuid: 3ff28c40-a196-47a1-a52b-1514e6a5728a
         breakout:
         - - field
           - temporal-unit: week
-            lib/uuid: 1c619714-56c0-42ff-8b58-c6a3df890483
+            lib/uuid: 8ff7ce17-542e-4754-95f7-ae9395c4165e
             metabase.lib.query/transformation-added-base-type: true
             base-type: type/DateTime
             effective-type: type/DateTime
           - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_v2", "transaction_date_time_pacific") }
         - - field
-          - lib/uuid: 113a15c4-f1e8-471b-b98a-2dbd46284685
+          - lib/uuid: dbdceef2-8a13-4571-b5ec-a93ecd603e18
             metabase.lib.query/transformation-added-base-type: true
             base-type: type/Text
             effective-type: type/Text
           - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_v2", "product_code") }
         filters:
         - - not-empty
-          - lib/uuid: 884f7ed0-d0e3-4c64-9108-81fce2c6366e
+          - lib/uuid: 2693515d-6724-4638-a2f4-69e7acb5fe4c
           - - field
-            - lib/uuid: 15628041-a704-440f-9ce0-0f80a6d393e5
+            - lib/uuid: c2dddca2-e108-4770-b139-e6eabc38b1e2
               metabase.lib.query/transformation-added-base-type: true
               base-type: type/Text
               effective-type: type/Text
@@ -2685,33 +2685,33 @@ dashcards:
       - lib/type: mbql.stage/mbql
         order-by:
         - - asc
-          - lib/uuid: d3e2dcf8-b1f0-48f0-9025-2ff46965ce40
+          - lib/uuid: 772764c7-7e4f-4f2a-8857-7ef53aa0b7b2
           - - aggregation
-            - lib/uuid: 81640e4e-43dc-472b-8142-4811d2543de3
-            - e6d85ab4-1cd8-44d3-92ec-070b902caecc
+            - lib/uuid: 5b784756-add4-415b-8ef4-a7ac749c6d7b
+            - 73993845-2575-4f31-99fd-d1c24349ac60
         source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_v2") }
         aggregation:
         - - count
-          - lib/uuid: e6d85ab4-1cd8-44d3-92ec-070b902caecc
+          - lib/uuid: 73993845-2575-4f31-99fd-d1c24349ac60
         breakout:
         - - field
-          - lib/uuid: 8d57817f-321b-4277-888d-1d14c69aa700
+          - lib/uuid: 2ac4811b-06f9-4f8d-ab4f-c1a187c615a5
             metabase.lib.query/transformation-added-base-type: true
             base-type: type/Text
             effective-type: type/Text
           - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_v2", "form_factor") }
         - - field
           - temporal-unit: week
-            lib/uuid: aeb62a98-c1cf-4e63-bdb5-f830c3fea290
+            lib/uuid: aafa2dc4-5ff8-40a5-b2f6-0e493561c480
             metabase.lib.query/transformation-added-base-type: true
             base-type: type/DateTime
             effective-type: type/DateTime
           - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_v2", "transaction_date_time_pacific") }
         filters:
         - - not-empty
-          - lib/uuid: b2e6ff97-7a47-43f0-befd-dd766332ff13
+          - lib/uuid: 02c829a3-0309-4eb8-8bee-b54be6c18807
           - - field
-            - lib/uuid: 5d87a40e-028a-454b-a9d4-17a3702643d2
+            - lib/uuid: 9984caf3-20d0-4f6b-a5c4-35d4bfa6da69
               metabase.lib.query/transformation-added-base-type: true
               base-type: type/Text
               effective-type: type/Text
@@ -2803,33 +2803,33 @@ dashcards:
         breakout:
         - - field
           - base-type: type/Text
-            lib/uuid: 0ccf2071-3489-4d91-a120-79d941be2c9b
+            lib/uuid: 8d3ff80e-f76c-4ed8-935b-80e3ca6d218b
             effective-type: type/Text
           - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_v2", "product_description") }
         - - field
           - base-type: type/DateTime
             temporal-unit: month
-            lib/uuid: 6f16e34d-50b3-4507-98b9-4d648725218b
+            lib/uuid: 1d36aa23-7c49-488c-b459-d4d6891cd231
             effective-type: type/DateTime
           - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_v2", "transaction_date_time_pacific") }
         source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_v2") }
         aggregation:
         - - count
-          - lib/uuid: 422c541f-00e2-4f6f-b1d5-a466acd4cc99
+          - lib/uuid: 0c8d7620-7e13-4b5d-85bc-349ac524b072
         filters:
         - - '='
-          - lib/uuid: a6903d75-b683-459a-ad5d-01253c47bdd1
+          - lib/uuid: 2a4da668-3525-468d-a0ca-c21dbb668859
           - - field
             - base-type: type/Text
-              lib/uuid: 81e9d0d1-de9e-42ef-9b80-f653f5d61ca6
+              lib/uuid: 5a2e53e0-0334-42ba-b1f4-090502409d65
               effective-type: type/Text
             - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_v2", "participant_id") }
           - mst
         - - '='
-          - lib/uuid: f30d333b-63b7-43d1-9560-ddd171b09cf5
+          - lib/uuid: be855041-2acf-408b-a2aa-3a5d0393a851
           - - field
             - base-type: type/Text
-              lib/uuid: 4e783d90-eb34-4a6c-aa07-621c7919c793
+              lib/uuid: e867b2a0-84de-4100-8237-833f614c656c
               effective-type: type/Text
             - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_v2", "product_description") }
           - 2 Hour Cap Discount
@@ -2908,7 +2908,7 @@ dashcards:
         breakout:
         - - field
           - temporal-unit: week
-            lib/uuid: a3857ebb-61e7-4401-a0e4-0619fcde86e1
+            lib/uuid: ba0888ba-e9ae-4797-a41b-b7498b8fede9
             metabase.lib.query/transformation-added-base-type: true
             base-type: type/DateTimeWithLocalTZ
             effective-type: type/DateTimeWithLocalTZ
@@ -2916,12 +2916,12 @@ dashcards:
         source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_settlements") }
         aggregation:
         - - count
-          - lib/uuid: 7f915c9b-483d-4cc6-8fb1-65aaa440c473
+          - lib/uuid: 690798ca-ad84-4922-ba5b-3c9ea5c9cadc
         filters:
         - - '='
-          - lib/uuid: 34e92811-4a42-4c5d-955e-a1b0fc2083f4
+          - lib/uuid: 7cd0cf4e-0fae-456c-9ac4-161795434575
           - - field
-            - lib/uuid: 30f01cda-54d5-4cf5-ba27-385650517506
+            - lib/uuid: 119f5add-ce54-4901-a924-6e3c2930fcf8
               metabase.lib.query/transformation-added-base-type: true
               base-type: type/Text
               effective-type: type/Text
@@ -2985,12 +2985,12 @@ dashcards:
       - lib/type: mbql.stage/mbql
         aggregation:
         - - count
-          - lib/uuid: c140e0ba-593a-49e7-aad2-c1e617b8f8a5
+          - lib/uuid: 6e29509d-576c-4db3-8b85-70f6a9ffec45
         source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_v2") }
         breakout:
         - - field
           - temporal-unit: week
-            lib/uuid: 40ae2b1b-eb52-4244-be41-027a36022082
+            lib/uuid: b614d307-1732-4946-a832-4baaf02e7a93
             metabase.lib.query/transformation-added-base-type: true
             base-type: type/DateTime
             effective-type: type/DateTime
@@ -3057,13 +3057,13 @@ dashcards:
         breakout:
         - - field
           - temporal-unit: week
-            lib/uuid: 136c0079-c58e-4d5a-b134-c24c1fbe8750
+            lib/uuid: 4dbd99e9-62ae-490a-8d32-5cf9799a100e
             metabase.lib.query/transformation-added-base-type: true
             base-type: type/DateTime
             effective-type: type/DateTime
           - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_v2", "transaction_date_time_pacific") }
         - - field
-          - lib/uuid: 8c0395cf-4492-4c1e-86ca-d207ac443bca
+          - lib/uuid: c5fc6bfa-7172-41ec-b008-3f3d313c79e3
             metabase.lib.query/transformation-added-base-type: true
             base-type: type/Text
             effective-type: type/Text
@@ -3071,13 +3071,13 @@ dashcards:
         source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_v2") }
         aggregation:
         - - count
-          - lib/uuid: 45953a86-59f0-4842-b97c-9f8cdd91c809
+          - lib/uuid: 3a98367a-98bb-4349-8f8a-e1bf15bb10cd
         order-by:
         - - asc
-          - lib/uuid: ecee7a2e-79f9-4f9c-aecb-c13e6119f32d
+          - lib/uuid: f44f7d52-5a07-4620-81d6-64c7e9b356ad
           - - aggregation
-            - lib/uuid: 8d5438d8-741a-452b-8634-c01f7dc95b3f
-            - 45953a86-59f0-4842-b97c-9f8cdd91c809
+            - lib/uuid: b8ac2b31-e506-4f84-8e64-8fff210368bb
+            - 3a98367a-98bb-4349-8f8a-e1bf15bb10cd
       database: ${ database_id }
       lib.convert/converted?: true
     parameter_mappings: []
@@ -3160,21 +3160,21 @@ dashcards:
       - lib/type: mbql.stage/mbql
         order-by:
         - - asc
-          - lib/uuid: 836e8027-85c9-41e6-a315-12a6fe8b62c4
+          - lib/uuid: cfa6a347-e0f5-4fa4-9b89-c12e8397b1f4
           - - aggregation
-            - lib/uuid: e5343371-df4d-47b0-8d9c-f60ff0e26f9b
-            - 3e461e6f-310f-43a8-9a20-4a66eedfe6c4
+            - lib/uuid: 537ac353-408b-4b67-a821-67039fdfc9e5
+            - 84bfa55b-0f42-4a6c-a527-064a556429a2
         source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_v2") }
         aggregation:
         - - '*'
-          - lib/uuid: 3e461e6f-310f-43a8-9a20-4a66eedfe6c4
+          - lib/uuid: 84bfa55b-0f42-4a6c-a527-064a556429a2
             name: Change in Revenue
             display-name: Change in Revenue
           - -1
           - - sum
-            - lib/uuid: fb07afbd-146b-4f21-a647-7f8ba278da39
+            - lib/uuid: 2307bdfa-b461-4188-8193-26718cdd9eb7
             - - field
-              - lib/uuid: 98e08f2a-36b4-4948-9943-ef3a8786c7ff
+              - lib/uuid: da18d9ca-402a-44ab-ac3e-e2975de9e411
                 metabase.lib.query/transformation-added-base-type: true
                 base-type: type/Decimal
                 effective-type: type/Decimal
@@ -3182,22 +3182,22 @@ dashcards:
         breakout:
         - - field
           - temporal-unit: week
-            lib/uuid: 09047be3-c526-4afb-a750-dd4d506f9c11
+            lib/uuid: d3e6ae20-c25a-488e-b388-54016eb16175
             metabase.lib.query/transformation-added-base-type: true
             base-type: type/DateTime
             effective-type: type/DateTime
           - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_v2", "transaction_date_time_pacific") }
         - - field
-          - lib/uuid: 949a4d42-4d9d-4686-b989-433372659d94
+          - lib/uuid: 4950ef4a-f0e9-45dc-b869-5c681ca50b4f
             metabase.lib.query/transformation-added-base-type: true
             base-type: type/Text
             effective-type: type/Text
           - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_v2", "adjustment_description") }
         filters:
         - - not-empty
-          - lib/uuid: efab3d2e-22f7-47a8-ab19-cd2d0427187e
+          - lib/uuid: 9090cf7e-4d21-49ca-956e-e8751b6b1b3a
           - - field
-            - lib/uuid: edf70b3e-9ebf-43e1-8ec1-738a78d121b5
+            - lib/uuid: f920c62d-aecf-4d21-9322-af9a50bdb022
               metabase.lib.query/transformation-added-base-type: true
               base-type: type/Text
               effective-type: type/Text
@@ -3263,22 +3263,22 @@ dashcards:
       - lib/type: mbql.stage/mbql
         order-by:
         - - desc
-          - lib/uuid: 0814d7cb-a526-415a-9597-3b7f5181b580
+          - lib/uuid: b5c7f3c8-7f3d-4dee-90ae-78431546befb
           - - aggregation
-            - lib/uuid: 3e941f00-144a-4a85-9e7f-d9ee0ee04ed4
-            - 1d314ef2-71c2-4d2b-9bda-8f2dcfa73ec1
+            - lib/uuid: efa850e1-85f6-4486-9b8a-67c27429fe79
+            - cf740531-b187-4ea3-a25d-926747e655e4
         aggregation:
         - - count
-          - lib/uuid: 1d314ef2-71c2-4d2b-9bda-8f2dcfa73ec1
+          - lib/uuid: cf740531-b187-4ea3-a25d-926747e655e4
         breakout:
         - - field
-          - lib/uuid: e1134238-3d7b-4e55-bdf9-5a96e94e0689
+          - lib/uuid: 1b0ac01a-a235-46c8-9a30-6341934f7b77
             metabase.lib.query/transformation-added-base-type: true
             base-type: type/Text
             effective-type: type/Text
           - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_v2", "adjustment_description") }
         - - field
-          - lib/uuid: ec97effd-b009-4dc7-afa4-32b3df2f2101
+          - lib/uuid: d8bf89df-c552-4d5b-aa63-f11b16491086
             metabase.lib.query/transformation-added-base-type: true
             base-type: type/Text
             effective-type: type/Text
@@ -3351,7 +3351,7 @@ dashcards:
       - lib/type: mbql.stage/mbql
         breakout:
         - - field
-          - lib/uuid: a4d1aa78-c9cf-4b3d-bb35-cc43306c4af1
+          - lib/uuid: 0d363c41-c181-461c-a25b-f9392593e949
             metabase.lib.query/transformation-added-base-type: true
             base-type: type/Text
             effective-type: type/Text
@@ -3359,13 +3359,13 @@ dashcards:
         source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_v2") }
         aggregation:
         - - count
-          - lib/uuid: f40b4c91-e40f-4cb3-8a17-bc2f99b27d9f
+          - lib/uuid: 60a818f3-e8f5-4b79-bb15-2f9e0d4c6eb8
         order-by:
         - - desc
-          - lib/uuid: 750ff565-7205-4d60-aa85-eaf6cee457e3
+          - lib/uuid: 98a82320-ad0a-4a0d-918d-f7bf3f381030
           - - aggregation
-            - lib/uuid: 32a7f193-4c51-4bcb-be2e-515cea5dea5b
-            - f40b4c91-e40f-4cb3-8a17-bc2f99b27d9f
+            - lib/uuid: 75dd13c2-0963-4935-bc4a-8d537953744d
+            - 60a818f3-e8f5-4b79-bb15-2f9e0d4c6eb8
       database: ${ database_id }
       lib.convert/converted?: true
     parameter_mappings: []
@@ -3425,7 +3425,7 @@ dashcards:
             type: dimension
             dimension:
             - field
-            - lib/uuid: 3e065841-e9c6-48c4-b158-c9bf2817c01e
+            - lib/uuid: cdebf556-3db0-4ab4-a66f-c1d5532269af
               metabase.lib.query/transformation-added-base-type: true
               base-type: type/DateTime
               effective-type: type/DateTime
@@ -3520,9 +3520,9 @@ dashcards:
       - lib/type: mbql.stage/mbql
         aggregation:
         - - sum
-          - lib/uuid: c4e1af62-e42a-44fe-b1ce-48be55dcbf57
+          - lib/uuid: 89c056cf-c32a-4b1c-9398-3a6778442a80
           - - field
-            - lib/uuid: a9f851e1-503a-4570-b66e-87164a1d376c
+            - lib/uuid: 31af7e77-14f9-4cbc-a5d7-9c11441e285c
               metabase.lib.query/transformation-added-base-type: true
               base-type: type/Decimal
               effective-type: type/Decimal
@@ -3531,7 +3531,7 @@ dashcards:
         breakout:
         - - field
           - temporal-unit: day
-            lib/uuid: 3404be41-c869-4987-912e-c91640665d20
+            lib/uuid: f895dab7-47fb-40da-9dc7-49e5c845ab79
             metabase.lib.query/transformation-added-base-type: true
             base-type: type/DateTimeWithLocalTZ
             effective-type: type/DateTimeWithLocalTZ

@@ -374,11 +374,11 @@ dashcards:
         source-table: ${ get_table_id(database_id, "mart_payments.fct_elavon__transactions") }
         aggregation:
         - - max
-          - lib/uuid: e79fc8eb-fd5d-4016-9dfd-056557b736c2
+          - lib/uuid: f28b1e73-db5e-43e0-8cbe-34feacc2303f
           - - field
             - base-type: type/Date
               temporal-unit: day
-              lib/uuid: a9868a3a-313a-4fe8-bb5b-9f94d52431c7
+              lib/uuid: 73e5414a-5913-4156-a2cb-4c08a50f3b71
               effective-type: type/Date
             - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
       database: ${ database_id }
@@ -422,126 +422,126 @@ dashcards:
       - lib/type: mbql.stage/mbql
         aggregation:
         - - /
-          - lib/uuid: af1a0b0b-54cd-4799-a3a0-f930324e0cf0
+          - lib/uuid: d64c499a-7607-46c6-a9ae-80aa13f77eb2
             name: Other Fees as % of Net Sales
             display-name: Other Fees as % of Net Sales
           - - '*'
-            - lib/uuid: 1b88c6b9-6e47-4b94-bc31-76dca4bda33a
+            - lib/uuid: e3b3cce6-6f65-4860-b1ab-5b07a4f39f66
             - -1
             - - +
-              - lib/uuid: bf391518-d931-46a0-9823-543945d5ce0f
+              - lib/uuid: 0d16bc6e-f0cf-4b83-a546-b5607a335e7d
               - - sum-where
-                - lib/uuid: b068ac8b-cb39-4922-9159-190cb63625f0
+                - lib/uuid: e35b01f3-d9b3-4666-b592-aa47991ce658
                 - - field
                   - base-type: type/Decimal
-                    lib/uuid: 7596484a-0034-41c9-8bcd-7fbdfdf91562
+                    lib/uuid: 2f5404ec-9295-46e5-b34d-aa61104bc52f
                     effective-type: type/Decimal
                   - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
                 - - and
-                  - lib/uuid: 58204db3-ef2c-41ac-aa76-385a3576ce23
+                  - lib/uuid: 84b51d41-b79b-4152-8303-b770742c3bd3
                   - - '='
-                    - lib/uuid: fc52fb1f-c879-48a7-a790-78d78e60c655
+                    - lib/uuid: 7ced26a3-f4a8-4fc8-9f34-12e85506e182
                     - - field
                       - base-type: type/Text
-                        lib/uuid: 48b65dc8-8a8a-4b8a-b04d-b4771e72cfee
+                        lib/uuid: e8f7347d-c30e-4dcd-bdee-175dc55ac957
                         effective-type: type/Text
                       - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
                     - B
                   - - '='
-                    - lib/uuid: df5840cc-cb82-4079-a32a-6e7bd3b76aa0
+                    - lib/uuid: 7144a1d9-5759-43de-a8b8-86c322090081
                     - - field
                       - base-type: type/Text
-                        lib/uuid: d331deb5-0d3f-41ca-9578-1848bb1387ad
+                        lib/uuid: 00ae30ed-e27b-439e-a925-c24008a0f49a
                         effective-type: type/Text
                       - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "card_plan") }
                     - MSEQ
               - - sum-where
-                - lib/uuid: e2696c27-7d69-49fe-b4eb-d85645d024b6
+                - lib/uuid: 4869cfef-14d1-41a5-bb85-096def1bc807
                 - - field
                   - base-type: type/Decimal
-                    lib/uuid: aab87eb7-949a-4a8d-98e4-5aeb479fd277
+                    lib/uuid: c66db602-2004-4722-b6cd-a6784f6180b8
                     effective-type: type/Decimal
                   - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
                 - - and
-                  - lib/uuid: bc5ffac3-1746-457d-ac36-d2cd2d921b1c
+                  - lib/uuid: 918c4eff-f1d6-4faf-ae40-ba89a62f51c7
                   - - '='
-                    - lib/uuid: 80813255-42e4-4a80-a6b3-46044603c150
+                    - lib/uuid: 45f1336d-fb54-4761-9345-efa2d82d578e
                     - - field
                       - base-type: type/Text
-                        lib/uuid: 4a43dfd1-d530-4d69-8e0b-cee1e8a11ff9
+                        lib/uuid: 78ca76a8-5bf3-4cfd-a57c-cd9781457eb5
                         effective-type: type/Text
                       - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
                     - B
                   - - '='
-                    - lib/uuid: 3b899422-6128-489c-a192-e0f0f121a6bf
+                    - lib/uuid: 2baacb8b-90bd-44a6-a1d6-8e83d57ff43a
                     - - field
                       - base-type: type/Text
-                        lib/uuid: 99db1092-37d0-49bd-a7da-35f04601bba8
+                        lib/uuid: 74403ceb-5ebf-4bae-8b99-343c5dc791d5
                         effective-type: type/Text
                       - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "card_plan") }
                     - OTHR
               - - sum-where
-                - lib/uuid: 92e2546c-8d54-4e04-82e5-e03e0f981955
+                - lib/uuid: b7e481bf-60d3-434a-9537-4c5848e450ba
                 - - field
                   - base-type: type/Decimal
-                    lib/uuid: b5fc22a7-a02c-442c-a615-2178109a6152
+                    lib/uuid: cc20c76d-518a-48f5-914a-c911b397544d
                     effective-type: type/Decimal
                   - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
                 - - and
-                  - lib/uuid: d8b8665e-ca55-410b-aa8a-dad501ba17af
+                  - lib/uuid: 27cf1d6f-b5df-40d8-8530-9c9b6364a9d6
                   - - '='
-                    - lib/uuid: f56560a7-bec7-46b9-b6a4-22fc38b96649
+                    - lib/uuid: c55bb5dd-1332-470b-b4d6-9b0d78b9dc18
                     - - field
                       - base-type: type/Text
-                        lib/uuid: 63531e57-728d-41a4-9072-e97daeca9a8b
+                        lib/uuid: 58220fbc-b163-49db-a72d-10ed571c0e72
                         effective-type: type/Text
                       - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
                     - B
                   - - '='
-                    - lib/uuid: 121fb8d3-e141-47d9-81c1-39f3159c9b3c
+                    - lib/uuid: 7f5bd486-88e7-41f5-8e53-cafc0a5b108d
                     - - field
                       - base-type: type/Text
-                        lib/uuid: ebd9f06b-ed5b-44f3-bdcc-bccdb5ad070c
+                        lib/uuid: cd825dd7-4a72-4147-9b08-f81e14570106
                         effective-type: type/Text
                       - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "card_type") }
                     - '9'
               - - sum-where
-                - lib/uuid: 52429173-e10b-4e9b-92cb-ff3fe566f43a
+                - lib/uuid: 60149fbe-0c84-478c-90fe-a454f24fd139
                 - - field
                   - base-type: type/Decimal
-                    lib/uuid: b1a52841-a794-42d3-a7d0-b708efea445f
+                    lib/uuid: da331b74-e49e-4597-89cd-e4e24c8dff11
                     effective-type: type/Decimal
                   - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
                 - - and
-                  - lib/uuid: 5152b062-81ac-4ed8-b847-b1611abfef22
+                  - lib/uuid: e4dcc8f2-c4f6-49c9-a890-fcc449e20742
                   - - '='
-                    - lib/uuid: d75f230c-4687-4ef3-a840-d7d647ae409a
+                    - lib/uuid: caf8240e-0da7-4390-b41f-338cdef18fcd
                     - - field
                       - base-type: type/Text
-                        lib/uuid: 943196cb-a318-420a-8650-dc6065e677a0
+                        lib/uuid: b47f1ed8-63e5-46d6-894a-ad085888f2ec
                         effective-type: type/Text
                       - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
                     - B
                   - - '='
-                    - lib/uuid: b56ad1bc-cd25-41a9-a2bb-6e7cabc9802d
+                    - lib/uuid: 640e537e-18f7-4d7d-b29c-26a019ea2d89
                     - - field
                       - base-type: type/Text
-                        lib/uuid: 3019f0fd-c900-4e65-b5ba-846c559ad5e0
+                        lib/uuid: 41c55ed5-4280-405b-bca8-e34827647876
                         effective-type: type/Text
                       - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "card_type") }
                     - '29'
           - - sum-where
-            - lib/uuid: 196556ed-286a-4680-ae8c-a485308b96a6
+            - lib/uuid: af3ea1a9-a99a-4558-b34a-8c42e57f63a8
             - - field
               - base-type: type/Decimal
-                lib/uuid: f9fbf7a3-ecac-4647-93fa-62705c2e266d
+                lib/uuid: 4f35a9ba-2888-4414-acbe-6b31491586cd
                 effective-type: type/Decimal
               - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
             - - '='
-              - lib/uuid: 3a42461e-261d-4135-8631-e39ad7233f5f
+              - lib/uuid: fa31dc0b-d665-4f96-a265-a94e9bf8e61d
               - - field
                 - base-type: type/Text
-                  lib/uuid: 30108c9e-ce74-49bc-94b4-068f3f1c84aa
+                  lib/uuid: bce291a6-fc6c-41af-846c-3313179e4cea
                   effective-type: type/Text
                 - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
               - D
@@ -549,16 +549,16 @@ dashcards:
         - - field
           - base-type: type/Date
             temporal-unit: month
-            lib/uuid: 57d2e89e-a263-461c-a668-3ec9df867b60
+            lib/uuid: 33521c4a-8ccb-46a7-9c7a-77b1fa878bf7
             effective-type: type/Date
           - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
         source-table: ${ get_table_id(database_id, "mart_payments.fct_elavon__transactions") }
         filters:
         - - '>'
-          - lib/uuid: 3a44a717-ed03-4529-a1fb-144ff81fc7d0
+          - lib/uuid: 0851cc57-580b-4ec5-b6cf-82496eb2d487
           - - field
             - base-type: type/Date
-              lib/uuid: 266190b1-61b6-49ab-be56-e1940c96f8a1
+              lib/uuid: f37cc6c2-b7d1-4395-8641-0db7d4eb0f09
               effective-type: type/Date
             - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
           - '2023-03-01'
@@ -695,41 +695,41 @@ dashcards:
         source-table: ${ get_table_id(database_id, "mart_payments.fct_elavon__transactions") }
         aggregation:
         - - /
-          - lib/uuid: e60c816e-b01c-406c-a408-9382bf2e4abf
+          - lib/uuid: 97114361-fc79-4626-97c0-6c07050121c8
             display-name: Charges and Fees as % of Net Sales
             name: Charges and Fees as % of Net Sales
           - - '*'
-            - lib/uuid: 0802c500-7913-42df-b470-ccecee8013e0
+            - lib/uuid: 729ebfc1-f2e1-4769-a1ec-c557ba421085
             - -1
             - - sum-where
-              - lib/uuid: a222e0b8-58f7-44b4-8a19-de345f7ed390
+              - lib/uuid: 1c353481-39ac-4497-b197-ad92d88e88b2
               - - field
-                - lib/uuid: f6beb40a-978d-4e55-b8c7-b088c8730e7e
+                - lib/uuid: 88664b06-17dc-488b-aca6-62940d8c3713
                   metabase.lib.query/transformation-added-base-type: true
                   base-type: type/Decimal
                   effective-type: type/Decimal
                 - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
               - - '='
-                - lib/uuid: 2686cdfc-b6f8-4d3a-abf4-705870192039
+                - lib/uuid: a2d54443-064b-47a2-b2ee-c09b75b529af
                 - - field
-                  - lib/uuid: d99d3d60-9009-47eb-9edc-e8e367913133
+                  - lib/uuid: 78c14c3b-5c83-47dd-8b43-5f459b7d5e12
                     metabase.lib.query/transformation-added-base-type: true
                     base-type: type/Text
                     effective-type: type/Text
                   - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
                 - B
           - - sum-where
-            - lib/uuid: 319b7a3b-7b8d-4f85-b378-03f4746c35cf
+            - lib/uuid: 98c9dd1c-5664-4bdd-a0e1-1a5148d7b4d8
             - - field
-              - lib/uuid: aa3f1cd3-524e-4563-ae61-e130f222c0e6
+              - lib/uuid: 667c17fa-8eab-49cd-8808-efe9faa840e5
                 metabase.lib.query/transformation-added-base-type: true
                 base-type: type/Decimal
                 effective-type: type/Decimal
               - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
             - - '='
-              - lib/uuid: dd5a0c1c-ee68-4e10-b882-d9bcc62685c8
+              - lib/uuid: 603811c7-48f2-4ad2-8db2-4f64468d7a8c
               - - field
-                - lib/uuid: 0a50cb83-e532-467c-9cfe-066185051728
+                - lib/uuid: 634b260b-c007-4221-b2d7-e6ef795bcc56
                   metabase.lib.query/transformation-added-base-type: true
                   base-type: type/Text
                   effective-type: type/Text
@@ -739,15 +739,15 @@ dashcards:
         - - field
           - base-type: type/Date
             temporal-unit: month
-            lib/uuid: 11856a55-8b74-4456-aeaa-ed9d84e9b99e
+            lib/uuid: 26728342-b59e-4f44-91cf-47ff2f8cfe90
             effective-type: type/Date
           - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
         filters:
         - - '>'
-          - lib/uuid: b0d2e7d6-b420-47b9-81ac-8c645249b8be
+          - lib/uuid: c6397307-fd64-48af-baf9-ac3510a22c9e
           - - field
             - base-type: type/Date
-              lib/uuid: 29300567-318d-4caf-ae4c-7972c25210df
+              lib/uuid: 5c4d73f5-c7af-4f08-995c-516813f0f101
               effective-type: type/Date
             - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
           - '2023-03-01'
@@ -837,82 +837,82 @@ dashcards:
         source-table: ${ get_table_id(database_id, "mart_payments.fct_elavon__transactions") }
         aggregation:
         - - /
-          - lib/uuid: f0989da2-bdf9-4492-b653-fd3b43f7c466
+          - lib/uuid: 0c7ad5e4-c356-4c79-a946-bc4f8a4a4a31
             display-name: Assessment Fees as % of Net Sales
             name: Assessment Fees as % of Net Sales
           - - '*'
-            - lib/uuid: 7e9507bf-6898-4316-a4f0-fbdc539f2daa
+            - lib/uuid: cca77bed-0034-4317-ab37-bcb37735e2b6
             - -1
             - - +
-              - lib/uuid: 7dd61445-5cd7-4150-adbf-a2464b448851
+              - lib/uuid: ba17d295-47cc-47cc-887d-4c89425bcf57
               - - sum-where
-                - lib/uuid: cefaa505-9434-4ab0-a3bd-ecb92f7b19bd
+                - lib/uuid: 7383a488-ac81-46bf-80b1-643ecfaff182
                 - - field
-                  - lib/uuid: f0b10faf-dc8a-45d0-a1fb-26398c5aa609
+                  - lib/uuid: 595eea01-3639-48bf-b392-5a1154e1e147
                     metabase.lib.query/transformation-added-base-type: true
                     base-type: type/Decimal
                     effective-type: type/Decimal
                   - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
                 - - and
-                  - lib/uuid: 54ec2b7f-4f88-4f28-9aeb-da0c66eaccf2
+                  - lib/uuid: 62dfa7c0-102e-4888-99a9-161b3b3cb4b8
                   - - '='
-                    - lib/uuid: 57bcdce2-612d-41b5-8736-fb6ae7ff2bcb
+                    - lib/uuid: a82698e9-ba8a-4904-98ee-3ac9cf2a415a
                     - - field
-                      - lib/uuid: 09698be4-e806-4432-bda9-1315ebe2889e
+                      - lib/uuid: 8e3913b3-9795-48b7-b622-e00890d7757d
                         metabase.lib.query/transformation-added-base-type: true
                         base-type: type/Text
                         effective-type: type/Text
                       - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
                     - B
                   - - '='
-                    - lib/uuid: d68d0cc9-5d2b-4656-8e3f-829d28287737
+                    - lib/uuid: ebc96347-4ef7-407b-8c54-f75b2149da27
                     - - field
-                      - lib/uuid: e1ecf1c1-806b-4076-9bd4-b4a38d3a6d0a
+                      - lib/uuid: bc49a959-ac0d-46a7-97d7-33838861474f
                         metabase.lib.query/transformation-added-base-type: true
                         base-type: type/Text
                         effective-type: type/Text
                       - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "card_plan") }
                     - MCCF
               - - sum-where
-                - lib/uuid: 793599d3-8c59-4045-9374-d6972e27e873
+                - lib/uuid: c568677c-037a-4df7-a473-41b7794f0f3c
                 - - field
-                  - lib/uuid: c4910aba-3e8c-4cca-9ef7-aaf27d00d753
+                  - lib/uuid: e2d1b411-29c5-418a-9d72-d05b9d12e836
                     metabase.lib.query/transformation-added-base-type: true
                     base-type: type/Decimal
                     effective-type: type/Decimal
                   - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
                 - - and
-                  - lib/uuid: fc2cc8d6-0026-4f5c-8f73-4879a7a44302
+                  - lib/uuid: 04313d43-53ff-409f-b180-530c522cddf3
                   - - '='
-                    - lib/uuid: a3b2e68b-17c1-42e6-8f43-3e093f288b7c
+                    - lib/uuid: bc7853bb-bdef-403d-a31e-7fff0ca3e707
                     - - field
-                      - lib/uuid: c4cb17cb-4f9c-4ea7-b862-2d766253b5c7
+                      - lib/uuid: b354e733-29e4-48d6-bbde-5e6dee3122db
                         metabase.lib.query/transformation-added-base-type: true
                         base-type: type/Text
                         effective-type: type/Text
                       - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
                     - B
                   - - '='
-                    - lib/uuid: 44d4b91a-8dc6-4ba4-8dda-eb46d63fdbf0
+                    - lib/uuid: 478f16be-59d9-4806-8f79-80acc7862d57
                     - - field
-                      - lib/uuid: d92e0a4b-d1ea-46c2-bbd2-96394350f22f
+                      - lib/uuid: da6b3c03-f8c8-4408-8656-0337efc09313
                         metabase.lib.query/transformation-added-base-type: true
                         base-type: type/Text
                         effective-type: type/Text
                       - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "card_plan") }
                     - VICF
           - - sum-where
-            - lib/uuid: 5b46dbd8-04d6-4c27-9c20-33460cb4fd00
+            - lib/uuid: 6fb397b8-20a3-4f70-bf6a-8426f905b4c2
             - - field
-              - lib/uuid: 335e84d6-665b-45b1-bbf3-a5f54b720666
+              - lib/uuid: 99b2e3c7-30fd-443e-826b-3cf7e512e91a
                 metabase.lib.query/transformation-added-base-type: true
                 base-type: type/Decimal
                 effective-type: type/Decimal
               - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
             - - '='
-              - lib/uuid: 1b9f8071-47d3-4e6e-ab0e-be2ba1c68f6e
+              - lib/uuid: 33995717-74de-473d-adb4-5e7dc08493a1
               - - field
-                - lib/uuid: 6eeea4a1-8eea-4b17-b3ec-c195c9b71123
+                - lib/uuid: 66a8c9c8-cb77-4e1f-bc92-d5d14b44f928
                   metabase.lib.query/transformation-added-base-type: true
                   base-type: type/Text
                   effective-type: type/Text
@@ -922,15 +922,15 @@ dashcards:
         - - field
           - base-type: type/Date
             temporal-unit: month
-            lib/uuid: 57ed349f-feaf-40b5-8d8f-aee12ffcff70
+            lib/uuid: 535fd9a0-23c6-45d3-a7ea-12e533a9e6d2
             effective-type: type/Date
           - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
         filters:
         - - '>'
-          - lib/uuid: e9a9c513-c971-4676-a681-03a41a9957b2
+          - lib/uuid: 33cc8b92-fb5a-4468-924d-11cc27dc956d
           - - field
             - base-type: type/Date
-              lib/uuid: ab89d83b-fe4e-48e1-bd1e-d003cb670cdb
+              lib/uuid: fa57e2ac-fa29-4a4e-ba69-fc2349a98983
               effective-type: type/Date
             - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
           - '2023-03-01'
@@ -1019,44 +1019,44 @@ dashcards:
       - lib/type: mbql.stage/mbql
         aggregation:
         - - /
-          - lib/uuid: 89ff435d-3df0-48fe-a131-d4aebb4ad064
+          - lib/uuid: 481abce0-36cd-4f5d-b112-14e43227289e
             name: Charges and Fees per transaction
             display-name: Charges and Fees per transaction
           - - '*'
-            - lib/uuid: 446c1df1-1e78-4d6b-98aa-41f8ffba1eb2
+            - lib/uuid: 742d49fa-f9b9-4885-8da5-e203da2fd531
             - -1
             - - sum-where
-              - lib/uuid: e0802d2c-46eb-4bd1-bf11-764a9e4b0aaa
+              - lib/uuid: 5a0a6008-844e-4b55-b849-bfb640b427e1
               - - field
                 - base-type: type/Decimal
-                  lib/uuid: 7fabc5c6-3c51-4a51-bc98-1fb53c3674e6
+                  lib/uuid: fad8c5b2-90a8-4900-b7d6-e765403df5c5
                   effective-type: type/Decimal
                 - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
               - - '='
-                - lib/uuid: 665fcdab-d8e8-48e6-ad8d-c430b0ea3d84
+                - lib/uuid: c4b0898c-0453-43e9-8c62-7af9424f5a2a
                 - - field
                   - base-type: type/Text
-                    lib/uuid: b60f8618-e325-44a7-a7d6-c0b92010f54b
+                    lib/uuid: 18d80353-88f8-48ff-875b-f24c87129735
                     effective-type: type/Text
                   - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
                 - B
           - - count-where
-            - lib/uuid: a677c219-c6d1-4d27-8c68-d702f1f11783
+            - lib/uuid: 30182e83-836b-47fa-b729-661c171f3566
             - - and
-              - lib/uuid: dc120e44-91fd-4868-a3ec-03e9fdcdd371
+              - lib/uuid: c6db5ce1-dba7-4a7e-a5ca-0ec47fb9dfe3
               - - '='
-                - lib/uuid: e5aaa88f-be4f-478d-878d-140a0630f1df
+                - lib/uuid: 67ba4010-060b-4f21-b392-b848c9dd2b4c
                 - - field
                   - base-type: type/Text
-                    lib/uuid: 29ee1f38-e0d7-41ea-951d-edffcd594b44
+                    lib/uuid: 6f062a4f-4447-4e9e-bbbd-736a2549832a
                     effective-type: type/Text
                   - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
                 - D
               - - '>'
-                - lib/uuid: e93db4a2-956f-4c32-befe-e8138d58d17e
+                - lib/uuid: f3a06c9d-1bc6-4bcb-864d-47ab3e352153
                 - - field
                   - base-type: type/Decimal
-                    lib/uuid: 2d65ea39-f140-448c-a24e-2218502a0d56
+                    lib/uuid: 2507e009-fe32-40c5-83bf-1d911e95ea84
                     effective-type: type/Decimal
                   - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
                 - 0
@@ -1065,15 +1065,15 @@ dashcards:
         - - field
           - base-type: type/Date
             temporal-unit: month
-            lib/uuid: 6477a71b-435c-4aeb-bed7-9835d5150742
+            lib/uuid: 020ac00f-8f41-4704-b206-afbf285f45dd
             effective-type: type/Date
           - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
         filters:
         - - '>'
-          - lib/uuid: 43da0342-4344-44e3-b3fe-c404d0e827a2
+          - lib/uuid: eee29f5e-ef85-4e6a-b294-d313f7e535ab
           - - field
             - base-type: type/Date
-              lib/uuid: 8b86f907-9d29-4d1c-8b13-9db6d9a58de6
+              lib/uuid: d8cb1661-2903-4936-b0d5-a83c7dd60144
               effective-type: type/Date
             - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
           - '2023-03-01'
@@ -1141,23 +1141,23 @@ dashcards:
       - lib/type: mbql.stage/mbql
         aggregation:
         - - /
-          - lib/uuid: 0b3f67cc-1f79-4248-932f-bc0635da9b83
+          - lib/uuid: dbd900d6-9167-4d8f-9b33-8d9cd3dbeb35
             name: Average Transaction Value
             display-name: Average Transaction Value
           - - sum
-            - lib/uuid: a1e2dca4-3951-4891-8b71-d5577d26db93
+            - lib/uuid: 51b2b59a-591c-4fae-8517-4af00390a208
             - - field
-              - lib/uuid: a5f1a5f2-267b-48af-9259-7babdd469827
+              - lib/uuid: de35a0a3-e493-4cd0-8d35-d3150337c14b
                 metabase.lib.query/transformation-added-base-type: true
                 base-type: type/Decimal
                 effective-type: type/Decimal
               - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
           - - count-where
-            - lib/uuid: 556ac60b-d17b-42d2-a47e-905bc52ad0fa
+            - lib/uuid: a5b096c5-adff-4948-92a5-cabb7caedad9
             - - '>'
-              - lib/uuid: 81345cfc-b580-40b0-8b6d-51cd9bf0d905
+              - lib/uuid: 0aad6eb2-6117-4712-9860-1abd28cca96f
               - - field
-                - lib/uuid: 85c462b2-410c-4ecb-a237-84e833b00fc1
+                - lib/uuid: a3a4967e-54d7-4c5e-bcd8-610ef3ec21e4
                   metabase.lib.query/transformation-added-base-type: true
                   base-type: type/Decimal
                   effective-type: type/Decimal
@@ -1168,31 +1168,31 @@ dashcards:
         - - field
           - base-type: type/Date
             temporal-unit: month
-            lib/uuid: f5674975-47fb-41bb-9c2d-c7e06f89131a
+            lib/uuid: 4ee8a651-47d6-46ee-aef9-f47e0689d298
             effective-type: type/Date
           - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
         filters:
         - - '!='
-          - lib/uuid: 41af00d0-a9b9-401b-ba5a-0af84acc242a
+          - lib/uuid: 91b4a2e1-38a1-4e84-a658-e2ae3f076562
           - - field
             - base-type: type/Text
-              lib/uuid: 9ee018e0-99d4-46b3-99bb-d0048a70e445
+              lib/uuid: 551e2c58-ee0c-4919-bc53-ad657f2c49a4
               effective-type: type/Text
             - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_reference") }
           - '0'
         - - '='
-          - lib/uuid: d816d0e7-23cd-432d-9ae4-dc1a62111d3d
+          - lib/uuid: 29b7787a-f4ca-4437-94da-a471a26650c7
           - - field
             - base-type: type/Text
-              lib/uuid: 4195eaf8-831c-40f0-91cf-01cbd6c240d0
+              lib/uuid: 8138e210-4742-409b-ab45-7f9e1c7ca07c
               effective-type: type/Text
             - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
           - D
         - - '>'
-          - lib/uuid: 9380818d-aa8c-4a2e-9c9f-e161c5137d57
+          - lib/uuid: 60895d3a-b480-45f3-84bc-7194548ded29
           - - field
             - base-type: type/Date
-              lib/uuid: 4496fd4a-857b-4aad-922a-dc4dfb691820
+              lib/uuid: 590e7056-1bea-4f76-9a09-ff16152d65b7
               effective-type: type/Date
             - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
           - '2023-03-01'
@@ -1273,53 +1273,53 @@ dashcards:
       - lib/type: mbql.stage/mbql
         order-by:
         - - asc
-          - lib/uuid: e6f949f2-a1de-4f06-bd58-799cd2e05139
+          - lib/uuid: 583ff65f-882c-4441-9421-0041b4d27757
           - - field
             - base-type: type/Date
               temporal-unit: month
-              lib/uuid: cbe1dd71-f95e-42bf-9138-b06496c4af04
+              lib/uuid: d176f277-a9dd-4e9f-9b3f-3df61d315093
               effective-type: type/Date
             - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
         source-table: ${ get_table_id(database_id, "mart_payments.fct_elavon__transactions") }
         aggregation:
         - - sum
-          - lib/uuid: 4600e639-38f3-4e09-a016-a8a1952ba0f9
+          - lib/uuid: 78bb0c48-46b0-4237-a4ab-a24c04b0197e
           - - field
             - base-type: type/Decimal
-              lib/uuid: 66c3733f-5522-4654-8693-7531bfd0a27f
+              lib/uuid: f4267fb6-b3b4-48ce-8d92-92cc1bb2d4f8
               effective-type: type/Decimal
             - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
         breakout:
         - - field
           - base-type: type/Date
             temporal-unit: month
-            lib/uuid: 0028207f-036f-4ec1-8fa9-8d47ba26b6d6
+            lib/uuid: c00d1411-6328-41e0-aa94-f40d5d9201d9
             effective-type: type/Date
           - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
         - - field
           - base-type: type/Text
-            lib/uuid: a22ceb1f-db8b-445b-93ba-927443c1e565
+            lib/uuid: 752047d2-2828-40ef-94ae-d30a964f5c40
             effective-type: type/Text
           - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "card_plan") }
         - - field
           - base-type: type/Text
-            lib/uuid: 0812f0d0-96cc-4091-9de7-c1428e1ac8a7
+            lib/uuid: f34d5e21-496a-4b3a-96ac-32723f7ac23d
             effective-type: type/Text
           - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "charge_type_description") }
         filters:
         - - '='
-          - lib/uuid: 91ea30b8-4e38-4988-9141-f5a3ea80be2a
+          - lib/uuid: c009a6e3-5d25-47fb-b9c3-6353b11fe19d
           - - field
             - base-type: type/Text
-              lib/uuid: d7348073-bcae-4d9c-8bff-5413e88970ac
+              lib/uuid: 63a7201a-4657-40c3-bd3a-9c6c5ca53758
               effective-type: type/Text
             - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
           - B
         - - '>'
-          - lib/uuid: 088437f7-df24-44a0-8d2a-23e3435f0cf8
+          - lib/uuid: 2a6e2798-ad87-4f22-ad15-d3dec1ffb7a0
           - - field
             - base-type: type/Date
-              lib/uuid: 0d35906a-3125-468e-b6b0-ca66f30d9a13
+              lib/uuid: d2f7a00f-d7f7-41b5-a09c-c57940199031
               effective-type: type/Date
             - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
           - '2023-03-31'
@@ -1401,10 +1401,10 @@ dashcards:
       - lib/type: mbql.stage/mbql
         aggregation:
         - - sum
-          - lib/uuid: 0bee650a-ec9d-4878-a4c4-60bd66b800bd
+          - lib/uuid: e9451a6b-5d75-4648-91d2-95eb90c2c47b
           - - field
             - base-type: type/Decimal
-              lib/uuid: fab065a6-4529-4cba-b1d4-a2e80876eb5e
+              lib/uuid: bef8c029-0f29-4157-803c-c7451994e9d2
               effective-type: type/Decimal
             - ${ get_field_id(database_id, "mart_payments.fct_payments_chargeback_transactions", "amount") }
         source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_chargeback_transactions") }
@@ -1412,7 +1412,7 @@ dashcards:
         - - field
           - base-type: type/Date
             temporal-unit: month
-            lib/uuid: fdadebd2-7c7a-45a0-b5bc-1d4604ca12d2
+            lib/uuid: a279f181-ccde-4bfa-bc18-7ec0a8695446
             effective-type: type/Date
           - ${ get_field_id(database_id, "mart_payments.fct_payments_chargeback_transactions", "payment_date") }
       database: ${ database_id }
@@ -1478,13 +1478,13 @@ dashcards:
       - lib/type: mbql.stage/mbql
         aggregation:
         - - count
-          - lib/uuid: 5bfd5d56-9588-4b9a-a248-966e42e81ae1
+          - lib/uuid: 3d7bab04-ceef-42f3-ad78-6dc4a14f6f07
         source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_chargeback_transactions") }
         breakout:
         - - field
           - base-type: type/Date
             temporal-unit: month
-            lib/uuid: febc9819-707c-4d47-a5e9-f994f25f0958
+            lib/uuid: adf440e5-3695-40e4-bf5d-93edb7b10902
             effective-type: type/Date
           - ${ get_field_id(database_id, "mart_payments.fct_payments_chargeback_transactions", "payment_date") }
       database: ${ database_id }
@@ -1557,35 +1557,35 @@ dashcards:
         - - field
           - base-type: type/Date
             temporal-unit: month
-            lib/uuid: ca16143f-e79b-47fa-a3a4-966c88738c82
+            lib/uuid: be5c5fcf-0b1c-42d2-96e8-29aead175753
             effective-type: type/Date
           - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
         source-table: ${ get_table_id(database_id, "mart_payments.fct_elavon__transactions") }
         aggregation:
         - - count
-          - lib/uuid: a34047bf-9669-4b53-a87d-220757507a21
+          - lib/uuid: ceb621f8-9aba-49c1-ac6c-04259aff6d37
         filters:
         - - '!='
-          - lib/uuid: c51d6ad3-6fda-4649-be8b-7c021c2123e9
+          - lib/uuid: 971d7d73-c711-4ca9-8907-9f85908d7a95
           - - field
             - base-type: type/Text
-              lib/uuid: 2aa6125d-3b13-43e8-879e-8045288f6b3a
+              lib/uuid: 61b71a1b-5654-4173-87ef-806b240adac0
               effective-type: type/Text
             - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_reference") }
           - '0'
         - - '='
-          - lib/uuid: 5661294e-063f-4c50-8f9b-ed34bdb4539d
+          - lib/uuid: 9099cd98-2ec3-4eb9-8cdb-4be2e22a725d
           - - field
             - base-type: type/Text
-              lib/uuid: 7f4ed3d1-49eb-489a-8cf0-e155408114a8
+              lib/uuid: 216cd94a-8eff-433f-b2db-b1dd68393131
               effective-type: type/Text
             - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
           - D
         - - '>'
-          - lib/uuid: f63a5b1b-23fc-46c6-97bc-85199010091f
+          - lib/uuid: 4cd78953-bb30-41b3-8bc8-bb38cfc02edb
           - - field
             - base-type: type/Date
-              lib/uuid: 97c7541c-5b1c-4d7d-9ea3-0114d003f3f4
+              lib/uuid: 0eede490-5dad-4285-b678-f42cd1d74c4f
               effective-type: type/Date
             - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
           - '2023-03-01'
@@ -1747,92 +1747,92 @@ dashcards:
       - lib/type: mbql.stage/mbql
         aggregation:
         - - /
-          - lib/uuid: 8f763304-c131-4732-bf54-ddb1ed2f0065
+          - lib/uuid: 71df9691-1524-439f-802c-3e0f11be94ae
             name: Interchange Fees as % of Net Sales
             display-name: Interchange Fees as % of Net Sales
           - - '*'
-            - lib/uuid: 1c593c8a-75d6-474b-a850-f34c559f9c6d
+            - lib/uuid: b8a6f227-244b-43f4-9640-080bc3b9d57c
             - -1
             - - +
-              - lib/uuid: a1a5d72b-e53b-428f-854a-83d66dd5d1f9
+              - lib/uuid: cdcfe62a-0390-4b80-ae63-37eb8bce2efe
               - - sum-where
-                - lib/uuid: 24c863d0-584f-4612-8867-20e811bf4b18
+                - lib/uuid: 9ebe8bb5-dd31-4656-8d28-d70e8e7eac68
                 - - field
                   - base-type: type/Decimal
-                    lib/uuid: 6f3b0044-e5c9-4616-af5d-e26dcf749923
+                    lib/uuid: 9cf3de85-2afa-49e6-ba11-14dcf7c2d690
                     effective-type: type/Decimal
                   - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
                 - - and
-                  - lib/uuid: f47279de-56c0-4dc5-8fe6-225ced4d6e19
+                  - lib/uuid: 932ec876-9883-4946-b7d1-d41ecfa264c2
                   - - '='
-                    - lib/uuid: 2d506964-36b4-431c-9212-3a5f8b6e545e
+                    - lib/uuid: 586de1fc-70b7-41b5-9b41-a68b878fd96a
                     - - field
                       - base-type: type/Text
-                        lib/uuid: 9ee8d0e0-1a67-40a2-b24e-7bcbef0917f4
+                        lib/uuid: 83defaa3-0951-4675-a1a0-84090915cb78
                         effective-type: type/Text
                       - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
                     - B
                   - - '='
-                    - lib/uuid: 725017d4-27e2-47a2-b6cd-6661dd7a10ad
+                    - lib/uuid: a16659d5-f87c-49bc-bfcf-d7f2be95de0d
                     - - field
                       - base-type: type/Text
-                        lib/uuid: ea4cb0e9-ae36-40aa-9873-4b6203cf2ddc
+                        lib/uuid: d582e5e3-70c4-4816-953f-309a6cb90838
                         effective-type: type/Text
                       - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "card_plan") }
                     - M/C
                   - - '!='
-                    - lib/uuid: 0ad99b4a-1fb4-434b-af07-6abe4402b205
+                    - lib/uuid: 9f324513-af21-4a6b-9d26-9b58a4420aab
                     - - field
                       - base-type: type/Text
-                        lib/uuid: f03de491-6e65-4c52-818c-ea0ff044106d
+                        lib/uuid: 6aca5b55-143b-4527-abff-667b3eca3bbc
                         effective-type: type/Text
                       - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "card_type") }
                     - '29'
               - - sum-where
-                - lib/uuid: 730e0865-e17f-4682-bc62-d87809031806
+                - lib/uuid: 36750bf3-385c-4609-a151-68f0f550d747
                 - - field
                   - base-type: type/Decimal
-                    lib/uuid: d83fe752-d3b7-4868-adaa-5cbb662029a9
+                    lib/uuid: fe636648-2f00-4b6e-962c-e415f2d9854c
                     effective-type: type/Decimal
                   - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
                 - - and
-                  - lib/uuid: 31d867b1-9d58-49b7-91d1-045f0d4a00d2
+                  - lib/uuid: 00b88ea3-4339-4bd2-b297-644fbb3fe546
                   - - '='
-                    - lib/uuid: b04867bf-26a3-4f46-a670-495b75ebb08b
+                    - lib/uuid: a5f4a226-c7f2-4eb9-8fa8-0daed19e504e
                     - - field
                       - base-type: type/Text
-                        lib/uuid: 0ab61d50-8c1b-4fd9-a42d-faf68b193c98
+                        lib/uuid: fc1e7921-f094-4247-bef3-c0040c278d90
                         effective-type: type/Text
                       - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
                     - B
                   - - '='
-                    - lib/uuid: b632e7e8-ad2d-482e-b202-355bde477b92
+                    - lib/uuid: dcc82c34-d227-4938-87f0-92101eba360b
                     - - field
                       - base-type: type/Text
-                        lib/uuid: a2ba35c8-b8f7-4521-ac74-d7e5506baaf2
+                        lib/uuid: 1d6ad3b8-cc46-42f6-8f2f-3e575ca88140
                         effective-type: type/Text
                       - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "card_plan") }
                     - VISA
                   - - '!='
-                    - lib/uuid: d7547bf4-e787-4327-92f6-9400df22f2d5
+                    - lib/uuid: f64a8259-8ba5-4931-884b-651b2f44af9b
                     - - field
                       - base-type: type/Text
-                        lib/uuid: fdd17daf-5086-40ab-b0c4-1b1c74217c97
+                        lib/uuid: 59b5f0a0-792d-4e29-b107-e60d4a88e4ee
                         effective-type: type/Text
                       - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "card_type") }
                     - '9'
           - - sum-where
-            - lib/uuid: 79b95116-00dc-466d-a925-0dbc4302585b
+            - lib/uuid: b816f25e-ed59-4436-92b3-c71c59223829
             - - field
               - base-type: type/Decimal
-                lib/uuid: 2ee9e869-0621-448d-a3ce-d878080dd4b1
+                lib/uuid: 420732c7-9398-420f-9d93-e6118569120a
                 effective-type: type/Decimal
               - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
             - - '='
-              - lib/uuid: 9e5426d4-897b-4693-bf99-c3ea8a44d479
+              - lib/uuid: 01fd9105-fe44-4161-968b-ab1b70a1e86b
               - - field
                 - base-type: type/Text
-                  lib/uuid: 3d5efd51-4aeb-4b93-869d-398dd3a168ce
+                  lib/uuid: c1bd9299-d5f7-4561-9dd3-0f2fa1ab1ba9
                   effective-type: type/Text
                 - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
               - D
@@ -1841,15 +1841,15 @@ dashcards:
         - - field
           - base-type: type/Date
             temporal-unit: month
-            lib/uuid: 1b5a4807-b2ed-41fe-ba5d-0479d54016ca
+            lib/uuid: 0ece517a-e016-4101-a9fb-93a6964a0455
             effective-type: type/Date
           - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
         filters:
         - - '>'
-          - lib/uuid: d1241d78-b806-41a1-9e32-a1d8d3bd05b7
+          - lib/uuid: 0575171a-bd9b-44d8-8f08-e1bd58976a5c
           - - field
             - base-type: type/Date
-              lib/uuid: 2a80fa82-7c63-43bd-9cdd-eacc1b3cb377
+              lib/uuid: e02de014-33db-4d65-add3-db99b370e1f7
               effective-type: type/Date
             - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
           - '2023-03-01'
@@ -1981,40 +1981,40 @@ dashcards:
         - - field
           - base-type: type/Date
             temporal-unit: month
-            lib/uuid: d58a9aaf-aebc-48e9-ba6a-5c08e673a1ca
+            lib/uuid: 7f62f302-6822-4fb3-b1b9-ec0e85349aed
             effective-type: type/Date
           - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
         source-table: ${ get_table_id(database_id, "mart_payments.fct_elavon__transactions") }
         aggregation:
         - - sum
-          - lib/uuid: 009b9e7e-761e-4b55-9c62-2c03a9332432
+          - lib/uuid: 81223074-698c-4768-b9ed-5bba0f801a40
           - - field
             - base-type: type/Decimal
-              lib/uuid: 592a3c3a-2914-40aa-a724-ec1385cb52f0
+              lib/uuid: 446830b9-bd83-4fb6-8506-2c01c7121113
               effective-type: type/Decimal
             - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
         filters:
         - - '!='
-          - lib/uuid: 1b01d23c-26a7-4c07-b002-03a8ad05dda5
+          - lib/uuid: e430444f-6cc3-4369-9120-fb5b2cd4f15d
           - - field
             - base-type: type/Text
-              lib/uuid: da3dece6-3547-47d4-896b-1e37189b36ae
+              lib/uuid: a9d7ca81-a424-4c63-bd30-e8ff9b4f0027
               effective-type: type/Text
             - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_reference") }
           - '0'
         - - '='
-          - lib/uuid: 64abbefa-c340-484f-992e-2eca0047f89f
+          - lib/uuid: f326c4c1-6c73-4df9-9f34-fddba067b89e
           - - field
             - base-type: type/Text
-              lib/uuid: 1f5e58d2-c0cf-4bd2-9928-96e4b410fc9e
+              lib/uuid: 9cae3095-eaae-406e-b5d1-6143ef51f174
               effective-type: type/Text
             - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
           - D
         - - '>'
-          - lib/uuid: 8952fa2c-90f4-439d-94cf-919031525624
+          - lib/uuid: ff4cbcb5-5bf2-4c11-9a20-5e1f2b7a49a6
           - - field
             - base-type: type/Date
-              lib/uuid: 47a56a0b-3849-44fd-a5e9-f793a55a0d07
+              lib/uuid: 2180ded3-1238-48f5-8e5d-9d4fa2c86c3b
               effective-type: type/Date
             - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
           - '2023-03-01'
