@@ -13,7 +13,7 @@ template_dashboards:
   #   template_dashboard_new_name_no_prefix: "Benefits Dashboard"
   enghouse_contactless_payments_metrics_dashboard:
     template_dashboard_prod_id: 362
-    template_dashboard_new_name_no_prefix: "Contactless Payments Metrics Dashboard (eh)"
+    template_dashboard_new_name_no_prefix: "Contactless Payments Metrics Dashboard"
 agencies:
   test_agency:
     #acronym: "MST" ignore for now

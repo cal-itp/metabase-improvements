@@ -1,0 +1,2075 @@
+description: Merchant Service Charges tracking dashboard, based on the Elavon data
+  feed.
+archived: false
+collection_position: 2
+dashcards:
+- size_x: 5
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '### Average transaction value (USD/trx) per month
+
+
+      Average transaction value = net sales / sales transaction volume'
+  size_y: 4
+  row: 12
+- size_x: 17
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '# Merchant Service Charge tracking dashboard
+
+      * **Important:** Data is only available from 2023 April onwards.
+
+      * **Data:** Only Elavon data is used on this dashboard and data is updated automatically
+      every day. There is a ~2-day delay for sales-related information, the last day
+      available is always shown in the top right corner. Fees (merchant service charges)
+      only appear on the last day of the month, therefore monthly.
+
+      * **Filters:** Select either a custom date range or an absolute month in the
+      top left of the dashboard. The default selection is the previous 6 months. Charge
+      type and card plan filters are only applied on the detailed table at the bottom
+      of the dashboard (section 4).
+
+      * **Negative/positive values:** Negative values mean costs to transit agencies
+      by default on this dashboard. In case a charge/fee is positive, it should be
+      considered a rebate/refund.'
+  size_y: 3
+  row: 0
+- size_x: 5
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '### Sales (# of trx) per month'
+  size_y: 4
+  row: 8
+- size_x: 24
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '# 1 - Net sales, number of transactions and average transaction value for
+      each agency across months'
+  size_y: 1
+  row: 3
+- size_x: 24
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '# 4 - Details'
+  size_y: 1
+  row: 42
+- size_x: 24
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '# 2 - Charges and Fees'
+  size_y: 1
+  row: 16
+- size_x: 5
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '### Other Fees as % of Net Sales (%) per month'
+  size_y: 4
+  row: 33
+- size_x: 5
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '### Net sales (USD) per month
+
+
+      Net sales = Sales - Refunds'
+  size_y: 4
+  row: 4
+- size_x: 5
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '### Assessment Fees as % of Net Sales (%) per month'
+  size_y: 4
+  row: 29
+- size_x: 5
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '### Interchange Fees as % of Net Sales (%) per month'
+  size_y: 4
+  row: 25
+- size_x: 5
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '### Charges and Fees per transaction (USD/trx) per month'
+  size_y: 4
+  row: 17
+- size_x: 5
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '### Charges and Fees as % of Net Sales (%) per month'
+  size_y: 4
+  row: 21
+- size_x: 5
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '### Chargebacks (USD and # of chargebacks)'
+  size_y: 4
+  row: 38
+- size_x: 24
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '# 3 - Chargebacks'
+  size_y: 1
+  row: 37
+- size_x: 24
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '# 5 - Raw Elavon data'
+  size_y: 1
+  row: 50
+- size_x: 5
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '### D - Deposits (sales and refund transactions)'
+  size_y: 4
+  row: 63
+- size_x: 5
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '### Detailed data on charge types across months'
+  size_y: 7
+  row: 43
+- size_x: 5
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '### B - Billing (charges and fees)'
+  size_y: 4
+  row: 55
+- size_x: 5
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '### A - Adjustments'
+  size_y: 4
+  row: 51
+- size_x: 5
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '### C - Chargebacks'
+  size_y: 4
+  row: 59
+- size_x: 7
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  card:
+    description: 'Data: fct_elavon_transactions
+
+
+      Summarize: Max of Payment Date (DAY)'
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_elavon__transactions") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: ()msc_Last day in dataset
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_elavon__transactions") }
+        aggregation:
+        - - max
+          - lib/uuid: e79fc8eb-fd5d-4016-9dfd-056557b736c2
+          - - field
+            - base-type: type/Date
+              temporal-unit: day
+              lib/uuid: a9868a3a-313a-4fe8-bb5b-9f94d52431c7
+              effective-type: type/Date
+            - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: scalar
+    collection_preview: true
+    visualization_settings: {}
+    parameters: []
+  col: 17
+  parameter_mappings: []
+  visualization_settings: {}
+  size_y: 3
+  row: 0
+- size_x: 19
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  card:
+    description: "Data: fct_elavon_transactions\n\nFilter: Payment Date after 2023-03-01\n\
+      \nSummarize: Custom Expression by Payment Date (MONTH):\n-1 * (SumIf([Amount],\
+      \ [Batch Type] = \"B\" AND [Card Plan] = \"MSEQ\") + SumIf([Amount], [Batch\
+      \ Type] = \"B\" AND [Card Plan] = \"OTHR\") + SumIf([Amount], [Batch Type] =\
+      \ \"B\" AND [Card Type] = \"9\") + SumIf([Amount], [Batch Type] = \"B\" AND\
+      \ [Card Type] = \"29\")) / SumIf([Amount], [Batch Type] = \"D\")\n  "
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_elavon__transactions") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: ()msc_Other Fees as % of Net Sales - per month
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - /
+          - lib/uuid: af1a0b0b-54cd-4799-a3a0-f930324e0cf0
+            name: Other Fees as % of Net Sales
+            display-name: Other Fees as % of Net Sales
+          - - '*'
+            - lib/uuid: 1b88c6b9-6e47-4b94-bc31-76dca4bda33a
+            - -1
+            - - +
+              - lib/uuid: bf391518-d931-46a0-9823-543945d5ce0f
+              - - sum-where
+                - lib/uuid: b068ac8b-cb39-4922-9159-190cb63625f0
+                - - field
+                  - base-type: type/Decimal
+                    lib/uuid: 7596484a-0034-41c9-8bcd-7fbdfdf91562
+                    effective-type: type/Decimal
+                  - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
+                - - and
+                  - lib/uuid: 58204db3-ef2c-41ac-aa76-385a3576ce23
+                  - - '='
+                    - lib/uuid: fc52fb1f-c879-48a7-a790-78d78e60c655
+                    - - field
+                      - base-type: type/Text
+                        lib/uuid: 48b65dc8-8a8a-4b8a-b04d-b4771e72cfee
+                        effective-type: type/Text
+                      - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
+                    - B
+                  - - '='
+                    - lib/uuid: df5840cc-cb82-4079-a32a-6e7bd3b76aa0
+                    - - field
+                      - base-type: type/Text
+                        lib/uuid: d331deb5-0d3f-41ca-9578-1848bb1387ad
+                        effective-type: type/Text
+                      - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "card_plan") }
+                    - MSEQ
+              - - sum-where
+                - lib/uuid: e2696c27-7d69-49fe-b4eb-d85645d024b6
+                - - field
+                  - base-type: type/Decimal
+                    lib/uuid: aab87eb7-949a-4a8d-98e4-5aeb479fd277
+                    effective-type: type/Decimal
+                  - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
+                - - and
+                  - lib/uuid: bc5ffac3-1746-457d-ac36-d2cd2d921b1c
+                  - - '='
+                    - lib/uuid: 80813255-42e4-4a80-a6b3-46044603c150
+                    - - field
+                      - base-type: type/Text
+                        lib/uuid: 4a43dfd1-d530-4d69-8e0b-cee1e8a11ff9
+                        effective-type: type/Text
+                      - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
+                    - B
+                  - - '='
+                    - lib/uuid: 3b899422-6128-489c-a192-e0f0f121a6bf
+                    - - field
+                      - base-type: type/Text
+                        lib/uuid: 99db1092-37d0-49bd-a7da-35f04601bba8
+                        effective-type: type/Text
+                      - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "card_plan") }
+                    - OTHR
+              - - sum-where
+                - lib/uuid: 92e2546c-8d54-4e04-82e5-e03e0f981955
+                - - field
+                  - base-type: type/Decimal
+                    lib/uuid: b5fc22a7-a02c-442c-a615-2178109a6152
+                    effective-type: type/Decimal
+                  - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
+                - - and
+                  - lib/uuid: d8b8665e-ca55-410b-aa8a-dad501ba17af
+                  - - '='
+                    - lib/uuid: f56560a7-bec7-46b9-b6a4-22fc38b96649
+                    - - field
+                      - base-type: type/Text
+                        lib/uuid: 63531e57-728d-41a4-9072-e97daeca9a8b
+                        effective-type: type/Text
+                      - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
+                    - B
+                  - - '='
+                    - lib/uuid: 121fb8d3-e141-47d9-81c1-39f3159c9b3c
+                    - - field
+                      - base-type: type/Text
+                        lib/uuid: ebd9f06b-ed5b-44f3-bdcc-bccdb5ad070c
+                        effective-type: type/Text
+                      - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "card_type") }
+                    - '9'
+              - - sum-where
+                - lib/uuid: 52429173-e10b-4e9b-92cb-ff3fe566f43a
+                - - field
+                  - base-type: type/Decimal
+                    lib/uuid: b1a52841-a794-42d3-a7d0-b708efea445f
+                    effective-type: type/Decimal
+                  - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
+                - - and
+                  - lib/uuid: 5152b062-81ac-4ed8-b847-b1611abfef22
+                  - - '='
+                    - lib/uuid: d75f230c-4687-4ef3-a840-d7d647ae409a
+                    - - field
+                      - base-type: type/Text
+                        lib/uuid: 943196cb-a318-420a-8650-dc6065e677a0
+                        effective-type: type/Text
+                      - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
+                    - B
+                  - - '='
+                    - lib/uuid: b56ad1bc-cd25-41a9-a2bb-6e7cabc9802d
+                    - - field
+                      - base-type: type/Text
+                        lib/uuid: 3019f0fd-c900-4e65-b5ba-846c559ad5e0
+                        effective-type: type/Text
+                      - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "card_type") }
+                    - '29'
+          - - sum-where
+            - lib/uuid: 196556ed-286a-4680-ae8c-a485308b96a6
+            - - field
+              - base-type: type/Decimal
+                lib/uuid: f9fbf7a3-ecac-4647-93fa-62705c2e266d
+                effective-type: type/Decimal
+              - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
+            - - '='
+              - lib/uuid: 3a42461e-261d-4135-8631-e39ad7233f5f
+              - - field
+                - base-type: type/Text
+                  lib/uuid: 30108c9e-ce74-49bc-94b4-068f3f1c84aa
+                  effective-type: type/Text
+                - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
+              - D
+        breakout:
+        - - field
+          - base-type: type/Date
+            temporal-unit: month
+            lib/uuid: 57d2e89e-a263-461c-a668-3ec9df867b60
+            effective-type: type/Date
+          - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_elavon__transactions") }
+        filters:
+        - - '>'
+          - lib/uuid: 3a44a717-ed03-4529-a1fb-144ff81fc7d0
+          - - field
+            - base-type: type/Date
+              lib/uuid: 266190b1-61b6-49ab-be56-e1940c96f8a1
+              effective-type: type/Date
+            - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
+          - '2023-03-01'
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: bar
+    collection_preview: true
+    visualization_settings:
+      graph.dimensions:
+      - payment_date
+      graph.show_values: true
+      column_settings:
+        '["name","Assessment Fees as % of Net Sales"]':
+          number_style: percent
+        '["name","Charges and Fees as % of Net Sales"]':
+          number_style: percent
+        '["name","Charges and Fees per transaction"]':
+          number_style: currency
+        '["name","Interchange Fees as % of Net Sales"]':
+          number_style: percent
+        '["name","Other Fees as % of Net Sales"]':
+          number_style: percent
+          decimals: 2
+      graph.metrics:
+      - Other Fees as % of Net Sales
+    parameters: []
+  col: 5
+  parameter_mappings:
+  - parameter_id: 8384e6e8
+    card_id: 3936
+    target:
+    - dimension
+    - - field
+      - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
+      - null
+    - stage-number: 0
+  visualization_settings:
+    graph.show_values: true
+    graph.dimensions:
+    - payment_date
+    graph.x_axis.labels_enabled: false
+    column_settings:
+      '["name","Charges and Fees per transaction"]':
+        number_style: currency
+      '["name","Charges and Fees as % of Net Sales"]':
+        number_style: percent
+      '["name","Interchange Fees as % of Net Sales"]':
+        number_style: percent
+      '["name","Assessment Fees as % of Net Sales"]':
+        number_style: percent
+      '["name","Other Fees as % of Net Sales"]':
+        number_style: percent
+    graph.metrics:
+    - Other Fees as % of Net Sales
+  size_y: 4
+  row: 33
+- size_x: 19
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  card:
+    description: 'Data: fct_payments_chargeback_transactions'
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_payments_chargeback_transactions") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: ()msc_Elavon Chargeback Transactions
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_chargeback_transactions") }
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: table
+    collection_preview: true
+    visualization_settings:
+      table.pivot_column: organization_name
+      table.cell_column: fund_amt
+    parameters: []
+  col: 5
+  parameter_mappings:
+  - parameter_id: 8384e6e8
+    card_id: 3937
+    target:
+    - dimension
+    - - field
+      - ${ get_field_id(database_id, "mart_payments.fct_payments_chargeback_transactions", "payment_date") }
+      - null
+    - stage-number: 0
+  visualization_settings: {}
+  size_y: 4
+  row: 59
+- size_x: 19
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  card:
+    description: 'Data: fct_elavon_transactions
+
+
+      Filter: Payment Date after 2023-03-01
+
+
+      Summarize: Custom Expression by Payment Date (MONTH):
+
+      -1 * SumIf([Amount], [Batch Type] = "B") / SumIf([Amount], [Batch Type] = "D")
+      "Charges and Fees as % of Net Sales"'
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_elavon__transactions") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: ()msc_Charges and Fees as % of Net Sales - per month
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_elavon__transactions") }
+        aggregation:
+        - - /
+          - lib/uuid: e60c816e-b01c-406c-a408-9382bf2e4abf
+            display-name: Charges and Fees as % of Net Sales
+            name: Charges and Fees as % of Net Sales
+          - - '*'
+            - lib/uuid: 0802c500-7913-42df-b470-ccecee8013e0
+            - -1
+            - - sum-where
+              - lib/uuid: a222e0b8-58f7-44b4-8a19-de345f7ed390
+              - - field
+                - lib/uuid: f6beb40a-978d-4e55-b8c7-b088c8730e7e
+                  metabase.lib.query/transformation-added-base-type: true
+                  base-type: type/Decimal
+                  effective-type: type/Decimal
+                - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
+              - - '='
+                - lib/uuid: 2686cdfc-b6f8-4d3a-abf4-705870192039
+                - - field
+                  - lib/uuid: d99d3d60-9009-47eb-9edc-e8e367913133
+                    metabase.lib.query/transformation-added-base-type: true
+                    base-type: type/Text
+                    effective-type: type/Text
+                  - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
+                - B
+          - - sum-where
+            - lib/uuid: 319b7a3b-7b8d-4f85-b378-03f4746c35cf
+            - - field
+              - lib/uuid: aa3f1cd3-524e-4563-ae61-e130f222c0e6
+                metabase.lib.query/transformation-added-base-type: true
+                base-type: type/Decimal
+                effective-type: type/Decimal
+              - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
+            - - '='
+              - lib/uuid: dd5a0c1c-ee68-4e10-b882-d9bcc62685c8
+              - - field
+                - lib/uuid: 0a50cb83-e532-467c-9cfe-066185051728
+                  metabase.lib.query/transformation-added-base-type: true
+                  base-type: type/Text
+                  effective-type: type/Text
+                - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
+              - D
+        breakout:
+        - - field
+          - base-type: type/Date
+            temporal-unit: month
+            lib/uuid: 11856a55-8b74-4456-aeaa-ed9d84e9b99e
+            effective-type: type/Date
+          - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
+        filters:
+        - - '>'
+          - lib/uuid: b0d2e7d6-b420-47b9-81ac-8c645249b8be
+          - - field
+            - base-type: type/Date
+              lib/uuid: 29300567-318d-4caf-ae4c-7972c25210df
+              effective-type: type/Date
+            - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
+          - '2023-03-01'
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: bar
+    collection_preview: true
+    visualization_settings:
+      graph.dimensions:
+      - payment_date
+      graph.show_values: true
+      column_settings:
+        '["name","Charges and Fees as % of Net Sales"]':
+          number_style: percent
+          decimals: 2
+        '["name","Charges and Fees per transaction"]':
+          number_style: currency
+      graph.metrics:
+      - Charges and Fees as % of Net Sales
+    parameters: []
+  col: 5
+  parameter_mappings:
+  - parameter_id: 8384e6e8
+    card_id: 3938
+    target:
+    - dimension
+    - - field
+      - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
+      - null
+    - stage-number: 0
+  visualization_settings:
+    graph.show_values: true
+    graph.dimensions:
+    - payment_date
+    graph.x_axis.labels_enabled: false
+    column_settings:
+      '["name","Charges and Fees per transaction"]':
+        number_style: currency
+      '["name","Charges and Fees as % of Net Sales"]':
+        number_style: percent
+    graph.metrics:
+    - Charges and Fees as % of Net Sales
+  size_y: 4
+  row: 21
+- size_x: 19
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: fct_elavon_transactions
+
+
+      **filter**: Payment Date after 2023-03-01
+
+
+      **summarize**: Custom Expression by Payment Data (MONTH):
+
+      "Assessment Fees as % of Net Sales"
+
+      -1 * (SumIf([Amount], [Batch Type] = "B" AND [Card Plan] = "MCCF") + SumIf([Amount],
+      [Batch Type] = "B" AND [Card Plan] = "VICF")) / SumIf([Amount], [Batch Type]
+      = "D")
+
+
+      **visual**: bar
+
+
+
+      '
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_elavon__transactions") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: ()msc_Assessment Fees as % of Net Sales - per month
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_elavon__transactions") }
+        aggregation:
+        - - /
+          - lib/uuid: f0989da2-bdf9-4492-b653-fd3b43f7c466
+            display-name: Assessment Fees as % of Net Sales
+            name: Assessment Fees as % of Net Sales
+          - - '*'
+            - lib/uuid: 7e9507bf-6898-4316-a4f0-fbdc539f2daa
+            - -1
+            - - +
+              - lib/uuid: 7dd61445-5cd7-4150-adbf-a2464b448851
+              - - sum-where
+                - lib/uuid: cefaa505-9434-4ab0-a3bd-ecb92f7b19bd
+                - - field
+                  - lib/uuid: f0b10faf-dc8a-45d0-a1fb-26398c5aa609
+                    metabase.lib.query/transformation-added-base-type: true
+                    base-type: type/Decimal
+                    effective-type: type/Decimal
+                  - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
+                - - and
+                  - lib/uuid: 54ec2b7f-4f88-4f28-9aeb-da0c66eaccf2
+                  - - '='
+                    - lib/uuid: 57bcdce2-612d-41b5-8736-fb6ae7ff2bcb
+                    - - field
+                      - lib/uuid: 09698be4-e806-4432-bda9-1315ebe2889e
+                        metabase.lib.query/transformation-added-base-type: true
+                        base-type: type/Text
+                        effective-type: type/Text
+                      - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
+                    - B
+                  - - '='
+                    - lib/uuid: d68d0cc9-5d2b-4656-8e3f-829d28287737
+                    - - field
+                      - lib/uuid: e1ecf1c1-806b-4076-9bd4-b4a38d3a6d0a
+                        metabase.lib.query/transformation-added-base-type: true
+                        base-type: type/Text
+                        effective-type: type/Text
+                      - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "card_plan") }
+                    - MCCF
+              - - sum-where
+                - lib/uuid: 793599d3-8c59-4045-9374-d6972e27e873
+                - - field
+                  - lib/uuid: c4910aba-3e8c-4cca-9ef7-aaf27d00d753
+                    metabase.lib.query/transformation-added-base-type: true
+                    base-type: type/Decimal
+                    effective-type: type/Decimal
+                  - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
+                - - and
+                  - lib/uuid: fc2cc8d6-0026-4f5c-8f73-4879a7a44302
+                  - - '='
+                    - lib/uuid: a3b2e68b-17c1-42e6-8f43-3e093f288b7c
+                    - - field
+                      - lib/uuid: c4cb17cb-4f9c-4ea7-b862-2d766253b5c7
+                        metabase.lib.query/transformation-added-base-type: true
+                        base-type: type/Text
+                        effective-type: type/Text
+                      - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
+                    - B
+                  - - '='
+                    - lib/uuid: 44d4b91a-8dc6-4ba4-8dda-eb46d63fdbf0
+                    - - field
+                      - lib/uuid: d92e0a4b-d1ea-46c2-bbd2-96394350f22f
+                        metabase.lib.query/transformation-added-base-type: true
+                        base-type: type/Text
+                        effective-type: type/Text
+                      - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "card_plan") }
+                    - VICF
+          - - sum-where
+            - lib/uuid: 5b46dbd8-04d6-4c27-9c20-33460cb4fd00
+            - - field
+              - lib/uuid: 335e84d6-665b-45b1-bbf3-a5f54b720666
+                metabase.lib.query/transformation-added-base-type: true
+                base-type: type/Decimal
+                effective-type: type/Decimal
+              - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
+            - - '='
+              - lib/uuid: 1b9f8071-47d3-4e6e-ab0e-be2ba1c68f6e
+              - - field
+                - lib/uuid: 6eeea4a1-8eea-4b17-b3ec-c195c9b71123
+                  metabase.lib.query/transformation-added-base-type: true
+                  base-type: type/Text
+                  effective-type: type/Text
+                - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
+              - D
+        breakout:
+        - - field
+          - base-type: type/Date
+            temporal-unit: month
+            lib/uuid: 57ed349f-feaf-40b5-8d8f-aee12ffcff70
+            effective-type: type/Date
+          - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
+        filters:
+        - - '>'
+          - lib/uuid: e9a9c513-c971-4676-a681-03a41a9957b2
+          - - field
+            - base-type: type/Date
+              lib/uuid: ab89d83b-fe4e-48e1-bd1e-d003cb670cdb
+              effective-type: type/Date
+            - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
+          - '2023-03-01'
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: bar
+    collection_preview: true
+    visualization_settings:
+      graph.dimensions:
+      - payment_date
+      graph.show_values: true
+      column_settings:
+        '["name","Assessment Fees as % of Net Sales"]':
+          number_style: percent
+          decimals: 2
+        '["name","Charges and Fees as % of Net Sales"]':
+          number_style: percent
+        '["name","Charges and Fees per transaction"]':
+          number_style: currency
+        '["name","Interchange Fees as % of Net Sales"]':
+          number_style: percent
+      graph.metrics:
+      - Assessment Fees as % of Net Sales
+    parameters: []
+  col: 5
+  parameter_mappings:
+  - parameter_id: 8384e6e8
+    card_id: 3939
+    target:
+    - dimension
+    - - field
+      - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
+      - null
+    - stage-number: 0
+  visualization_settings:
+    graph.show_values: true
+    graph.dimensions:
+    - payment_date
+    graph.x_axis.labels_enabled: false
+    column_settings:
+      '["name","Charges and Fees per transaction"]':
+        number_style: currency
+      '["name","Charges and Fees as % of Net Sales"]':
+        number_style: percent
+      '["name","Interchange Fees as % of Net Sales"]':
+        number_style: percent
+      '["name","Assessment Fees as % of Net Sales"]':
+        number_style: percent
+    graph.metrics:
+    - Assessment Fees as % of Net Sales
+  size_y: 4
+  row: 29
+- size_x: 19
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  card:
+    description: '**Data**: fct_elavon_transactions
+
+
+      **Filter**: Payment Date after 2023-03-01
+
+
+      **Summarize**: Custom Expression by Payment Date (MONTH):
+
+      -1 * SumIf([Amount], [Batch Type] = "B") / CountIf([Batch Type] = "D" AND [Amount]
+      > 0) "Charges and Fees per transaction"
+
+      '
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_elavon__transactions") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: ()msc_Charges and Fees per transaction (USD/trx) - per month
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - /
+          - lib/uuid: 89ff435d-3df0-48fe-a131-d4aebb4ad064
+            name: Charges and Fees per transaction
+            display-name: Charges and Fees per transaction
+          - - '*'
+            - lib/uuid: 446c1df1-1e78-4d6b-98aa-41f8ffba1eb2
+            - -1
+            - - sum-where
+              - lib/uuid: e0802d2c-46eb-4bd1-bf11-764a9e4b0aaa
+              - - field
+                - base-type: type/Decimal
+                  lib/uuid: 7fabc5c6-3c51-4a51-bc98-1fb53c3674e6
+                  effective-type: type/Decimal
+                - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
+              - - '='
+                - lib/uuid: 665fcdab-d8e8-48e6-ad8d-c430b0ea3d84
+                - - field
+                  - base-type: type/Text
+                    lib/uuid: b60f8618-e325-44a7-a7d6-c0b92010f54b
+                    effective-type: type/Text
+                  - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
+                - B
+          - - count-where
+            - lib/uuid: a677c219-c6d1-4d27-8c68-d702f1f11783
+            - - and
+              - lib/uuid: dc120e44-91fd-4868-a3ec-03e9fdcdd371
+              - - '='
+                - lib/uuid: e5aaa88f-be4f-478d-878d-140a0630f1df
+                - - field
+                  - base-type: type/Text
+                    lib/uuid: 29ee1f38-e0d7-41ea-951d-edffcd594b44
+                    effective-type: type/Text
+                  - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
+                - D
+              - - '>'
+                - lib/uuid: e93db4a2-956f-4c32-befe-e8138d58d17e
+                - - field
+                  - base-type: type/Decimal
+                    lib/uuid: 2d65ea39-f140-448c-a24e-2218502a0d56
+                    effective-type: type/Decimal
+                  - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
+                - 0
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_elavon__transactions") }
+        breakout:
+        - - field
+          - base-type: type/Date
+            temporal-unit: month
+            lib/uuid: 6477a71b-435c-4aeb-bed7-9835d5150742
+            effective-type: type/Date
+          - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
+        filters:
+        - - '>'
+          - lib/uuid: 43da0342-4344-44e3-b3fe-c404d0e827a2
+          - - field
+            - base-type: type/Date
+              lib/uuid: 8b86f907-9d29-4d1c-8b13-9db6d9a58de6
+              effective-type: type/Date
+            - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
+          - '2023-03-01'
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: bar
+    collection_preview: true
+    visualization_settings:
+      graph.show_values: true
+      graph.dimensions:
+      - payment_date
+      column_settings:
+        '["name","Charges and Fees per transaction"]':
+          number_style: currency
+      graph.metrics:
+      - Charges and Fees per transaction
+    parameters: []
+  col: 5
+  parameter_mappings:
+  - parameter_id: 8384e6e8
+    card_id: 3940
+    target:
+    - dimension
+    - - field
+      - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
+      - null
+    - stage-number: 0
+  visualization_settings:
+    graph.show_values: true
+    graph.dimensions:
+    - payment_date
+    graph.x_axis.labels_enabled: false
+    column_settings:
+      '["name","Charges and Fees per transaction"]':
+        number_style: currency
+    graph.metrics:
+    - Charges and Fees per transaction
+  size_y: 4
+  row: 17
+- size_x: 19
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  card:
+    description: "**Data**: fct_elavon_transactions\n\n**Filter**: \n- Batch Reference\
+      \ is not 0\n- Batch Type is \"D\"\n- Payment Date after 2023-03-01\n\n**Summarize**:\
+      \ custom expression \"Average Transaction Value\" =\nSum([Amount]) / CountIf([Amount]\
+      \ > 0) BY payment date month\n\n**visual**: bar"
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_elavon__transactions") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: ()msc_Average transaction value (USD) - per month
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - /
+          - lib/uuid: 0b3f67cc-1f79-4248-932f-bc0635da9b83
+            name: Average Transaction Value
+            display-name: Average Transaction Value
+          - - sum
+            - lib/uuid: a1e2dca4-3951-4891-8b71-d5577d26db93
+            - - field
+              - lib/uuid: a5f1a5f2-267b-48af-9259-7babdd469827
+                metabase.lib.query/transformation-added-base-type: true
+                base-type: type/Decimal
+                effective-type: type/Decimal
+              - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
+          - - count-where
+            - lib/uuid: 556ac60b-d17b-42d2-a47e-905bc52ad0fa
+            - - '>'
+              - lib/uuid: 81345cfc-b580-40b0-8b6d-51cd9bf0d905
+              - - field
+                - lib/uuid: 85c462b2-410c-4ecb-a237-84e833b00fc1
+                  metabase.lib.query/transformation-added-base-type: true
+                  base-type: type/Decimal
+                  effective-type: type/Decimal
+                - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
+              - 0
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_elavon__transactions") }
+        breakout:
+        - - field
+          - base-type: type/Date
+            temporal-unit: month
+            lib/uuid: f5674975-47fb-41bb-9c2d-c7e06f89131a
+            effective-type: type/Date
+          - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
+        filters:
+        - - '!='
+          - lib/uuid: 41af00d0-a9b9-401b-ba5a-0af84acc242a
+          - - field
+            - base-type: type/Text
+              lib/uuid: 9ee018e0-99d4-46b3-99bb-d0048a70e445
+              effective-type: type/Text
+            - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_reference") }
+          - '0'
+        - - '='
+          - lib/uuid: d816d0e7-23cd-432d-9ae4-dc1a62111d3d
+          - - field
+            - base-type: type/Text
+              lib/uuid: 4195eaf8-831c-40f0-91cf-01cbd6c240d0
+              effective-type: type/Text
+            - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
+          - D
+        - - '>'
+          - lib/uuid: 9380818d-aa8c-4a2e-9c9f-e161c5137d57
+          - - field
+            - base-type: type/Date
+              lib/uuid: 4496fd4a-857b-4aad-922a-dc4dfb691820
+              effective-type: type/Date
+            - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
+          - '2023-03-01'
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: bar
+    collection_preview: true
+    visualization_settings:
+      graph.show_values: true
+      graph.dimensions:
+      - payment_date
+      column_settings:
+        '["name","Average Transaction Value"]':
+          number_style: currency
+      graph.metrics:
+      - Average Transaction Value
+    parameters: []
+  col: 5
+  parameter_mappings:
+  - parameter_id: 8384e6e8
+    card_id: 3941
+    target:
+    - dimension
+    - - field
+      - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
+      - null
+    - stage-number: 0
+  visualization_settings:
+    graph.show_values: true
+    graph.dimensions:
+    - payment_date
+    graph.x_axis.labels_enabled: false
+    graph.metrics:
+    - count
+  size_y: 4
+  row: 12
+- size_x: 19
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  card:
+    description: '**Data**: fct_elavon_transactions
+
+
+      **Filter**:
+
+      - Batch Type is B
+
+      - Payment Date after 2023-03-01
+
+
+      **Summarize**: Sum of Amount by:
+
+      - Payment Date (MONTH)
+
+      - Card Plan
+
+      - Charge Type Description
+
+
+      ***Sort by***: Payment Date (MONTH)'
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_elavon__transactions") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: ()msc_Charges and Fees (USD) - detailed charge type per month
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        order-by:
+        - - asc
+          - lib/uuid: e6f949f2-a1de-4f06-bd58-799cd2e05139
+          - - field
+            - base-type: type/Date
+              temporal-unit: month
+              lib/uuid: cbe1dd71-f95e-42bf-9138-b06496c4af04
+              effective-type: type/Date
+            - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_elavon__transactions") }
+        aggregation:
+        - - sum
+          - lib/uuid: 4600e639-38f3-4e09-a016-a8a1952ba0f9
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: 66c3733f-5522-4654-8693-7531bfd0a27f
+              effective-type: type/Decimal
+            - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
+        breakout:
+        - - field
+          - base-type: type/Date
+            temporal-unit: month
+            lib/uuid: 0028207f-036f-4ec1-8fa9-8d47ba26b6d6
+            effective-type: type/Date
+          - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
+        - - field
+          - base-type: type/Text
+            lib/uuid: a22ceb1f-db8b-445b-93ba-927443c1e565
+            effective-type: type/Text
+          - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "card_plan") }
+        - - field
+          - base-type: type/Text
+            lib/uuid: 0812f0d0-96cc-4091-9de7-c1428e1ac8a7
+            effective-type: type/Text
+          - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "charge_type_description") }
+        filters:
+        - - '='
+          - lib/uuid: 91ea30b8-4e38-4988-9141-f5a3ea80be2a
+          - - field
+            - base-type: type/Text
+              lib/uuid: d7348073-bcae-4d9c-8bff-5413e88970ac
+              effective-type: type/Text
+            - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
+          - B
+        - - '>'
+          - lib/uuid: 088437f7-df24-44a0-8d2a-23e3435f0cf8
+          - - field
+            - base-type: type/Date
+              lib/uuid: 0d35906a-3125-468e-b6b0-ca66f30d9a13
+              effective-type: type/Date
+            - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
+          - '2023-03-31'
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: pivot
+    collection_preview: true
+    visualization_settings:
+      pivot_table.column_split:
+        rows:
+        - - field
+          - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "card_plan") }
+          - base-type: type/Text
+        - - field
+          - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "charge_type_description") }
+          - base-type: type/Text
+        columns:
+        - - field
+          - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
+          - base-type: type/Date
+            temporal-unit: month
+        values:
+        - - aggregation
+          - 0
+      pivot_table.column_widths:
+        leftHeaderWidths:
+        - 93
+        - 240
+        totalLeftHeaderWidths: 333
+        valueHeaderWidths: {}
+    parameters: []
+  col: 5
+  parameter_mappings:
+  - parameter_id: 8384e6e8
+    card_id: 3942
+    target:
+    - dimension
+    - - field
+      - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
+      - null
+    - stage-number: 0
+  visualization_settings:
+    pivot_table.column_widths:
+      leftHeaderWidths:
+      - 93
+      - 240
+      totalLeftHeaderWidths: 333
+      valueHeaderWidths: {}
+  size_y: 7
+  row: 43
+- size_x: 8
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  card:
+    description: '**Data**: fct_payments_chargeback_transactions
+
+
+      **Summarize**: Sum of "Amount" **by** payment date: month
+
+
+      **visual**: bar'
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_payments_chargeback_transactions") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: ()msc_Chargebacks (USD) - per month
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - sum
+          - lib/uuid: 0bee650a-ec9d-4878-a4c4-60bd66b800bd
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: fab065a6-4529-4cba-b1d4-a2e80876eb5e
+              effective-type: type/Decimal
+            - ${ get_field_id(database_id, "mart_payments.fct_payments_chargeback_transactions", "amount") }
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_chargeback_transactions") }
+        breakout:
+        - - field
+          - base-type: type/Date
+            temporal-unit: month
+            lib/uuid: fdadebd2-7c7a-45a0-b5bc-1d4604ca12d2
+            effective-type: type/Date
+          - ${ get_field_id(database_id, "mart_payments.fct_payments_chargeback_transactions", "payment_date") }
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: bar
+    collection_preview: true
+    visualization_settings:
+      graph.dimensions:
+      - payment_date
+      graph.show_values: true
+      column_settings:
+        '["name","sum"]':
+          number_style: currency
+      graph.metrics:
+      - sum
+    parameters: []
+  col: 16
+  parameter_mappings:
+  - parameter_id: 8384e6e8
+    card_id: 3943
+    target:
+    - dimension
+    - - field
+      - ${ get_field_id(database_id, "mart_payments.fct_payments_chargeback_transactions", "payment_date") }
+      - null
+    - stage-number: 0
+  visualization_settings:
+    graph.dimensions:
+    - payment_date
+    graph.x_axis.labels_enabled: false
+    graph.metrics:
+    - sum
+  size_y: 4
+  row: 38
+- size_x: 11
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  card:
+    description: '**Data**: fct_payments_chargeback_transactions
+
+
+      **Summarize**: Count of Rows by Payment Date (MONTH)
+
+
+      **visual**: bar'
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_payments_chargeback_transactions") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: ()msc_Chargebacks (# of trx) - per month
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - count
+          - lib/uuid: 5bfd5d56-9588-4b9a-a248-966e42e81ae1
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_chargeback_transactions") }
+        breakout:
+        - - field
+          - base-type: type/Date
+            temporal-unit: month
+            lib/uuid: febc9819-707c-4d47-a5e9-f994f25f0958
+            effective-type: type/Date
+          - ${ get_field_id(database_id, "mart_payments.fct_payments_chargeback_transactions", "payment_date") }
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: bar
+    collection_preview: true
+    visualization_settings:
+      graph.dimensions:
+      - payment_date
+      graph.show_values: true
+      graph.metrics:
+      - count
+    parameters: []
+  col: 5
+  parameter_mappings:
+  - parameter_id: 8384e6e8
+    card_id: 3945
+    target:
+    - dimension
+    - - field
+      - ${ get_field_id(database_id, "mart_payments.fct_payments_chargeback_transactions", "payment_date") }
+      - null
+    - stage-number: 0
+  visualization_settings:
+    graph.dimensions:
+    - payment_date
+    graph.x_axis.labels_enabled: false
+    graph.metrics:
+    - count
+  size_y: 4
+  row: 38
+- size_x: 19
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  card:
+    description: 'Data: fct_elavon_transactions
+
+
+      Filter:
+
+      - Batch Reference is not 0
+
+      - Batch Type is "D"
+
+      - Payment Date after 2023-03-01
+
+
+      Summarize:
+
+      Count by Payment Date (MONTH)'
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_elavon__transactions") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: ()msc_Sales (# of trx) per month
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        breakout:
+        - - field
+          - base-type: type/Date
+            temporal-unit: month
+            lib/uuid: ca16143f-e79b-47fa-a3a4-966c88738c82
+            effective-type: type/Date
+          - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_elavon__transactions") }
+        aggregation:
+        - - count
+          - lib/uuid: a34047bf-9669-4b53-a87d-220757507a21
+        filters:
+        - - '!='
+          - lib/uuid: c51d6ad3-6fda-4649-be8b-7c021c2123e9
+          - - field
+            - base-type: type/Text
+              lib/uuid: 2aa6125d-3b13-43e8-879e-8045288f6b3a
+              effective-type: type/Text
+            - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_reference") }
+          - '0'
+        - - '='
+          - lib/uuid: 5661294e-063f-4c50-8f9b-ed34bdb4539d
+          - - field
+            - base-type: type/Text
+              lib/uuid: 7f4ed3d1-49eb-489a-8cf0-e155408114a8
+              effective-type: type/Text
+            - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
+          - D
+        - - '>'
+          - lib/uuid: f63a5b1b-23fc-46c6-97bc-85199010091f
+          - - field
+            - base-type: type/Date
+              lib/uuid: 97c7541c-5b1c-4d7d-9ea3-0114d003f3f4
+              effective-type: type/Date
+            - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
+          - '2023-03-01'
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: bar
+    collection_preview: true
+    visualization_settings:
+      graph.show_values: true
+      graph.dimensions:
+      - payment_date
+      graph.metrics:
+      - count
+    parameters: []
+  col: 5
+  parameter_mappings:
+  - parameter_id: 8384e6e8
+    card_id: 3946
+    target:
+    - dimension
+    - - field
+      - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
+      - null
+    - stage-number: 0
+  visualization_settings:
+    graph.show_values: true
+    graph.dimensions:
+    - payment_date
+    graph.x_axis.labels_enabled: false
+    graph.metrics:
+    - sum
+  size_y: 4
+  row: 8
+- size_x: 19
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  card:
+    description: 'Data: fct_payments_billing_transactions'
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_payments_billing_transactions") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: ()msc_Elavon Billing Transactions
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_billing_transactions") }
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: table
+    collection_preview: true
+    visualization_settings:
+      table.pivot_column: organization_name
+      table.cell_column: fund_amt
+    parameters: []
+  col: 5
+  parameter_mappings:
+  - parameter_id: 8384e6e8
+    card_id: 3947
+    target:
+    - dimension
+    - - field
+      - ${ get_field_id(database_id, "mart_payments.fct_payments_billing_transactions", "payment_date") }
+      - null
+    - stage-number: 0
+  visualization_settings: {}
+  size_y: 4
+  row: 55
+- size_x: 19
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  card:
+    description: 'Data: fct_payments_deposit_transactions'
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_payments_deposit_transactions") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: ()msc_Elavon Deposit Transactions
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_deposit_transactions") }
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: table
+    collection_preview: true
+    visualization_settings:
+      table.pivot_column: organization_name
+      table.cell_column: fund_amt
+    parameters: []
+  col: 5
+  parameter_mappings:
+  - parameter_id: 8384e6e8
+    card_id: 3948
+    target:
+    - dimension
+    - - field
+      - ${ get_field_id(database_id, "mart_payments.fct_payments_deposit_transactions", "payment_date") }
+      - null
+    - stage-number: 0
+  visualization_settings: {}
+  size_y: 4
+  row: 63
+- size_x: 19
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  card:
+    description: 'Data: fct_elavon_transactions
+
+
+      Filter: Payment Date after 2023-03-01
+
+
+      Summarize: Custom Expression by Payment Date (MONTH):
+
+
+      -1 * (SumIf([Amount], [Batch Type] = "B" AND [Card Plan] = "M/C" AND [Card Type]
+      != "29") + SumIf([Amount], [Batch Type] = "B" AND [Card Plan] = "VISA" AND [Card
+      Type] != "9")) / SumIf([Amount], [Batch Type] = "D")
+
+      '
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_elavon__transactions") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: ()msc_Interchange Fees as % of Net Sales - per month
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - /
+          - lib/uuid: 8f763304-c131-4732-bf54-ddb1ed2f0065
+            name: Interchange Fees as % of Net Sales
+            display-name: Interchange Fees as % of Net Sales
+          - - '*'
+            - lib/uuid: 1c593c8a-75d6-474b-a850-f34c559f9c6d
+            - -1
+            - - +
+              - lib/uuid: a1a5d72b-e53b-428f-854a-83d66dd5d1f9
+              - - sum-where
+                - lib/uuid: 24c863d0-584f-4612-8867-20e811bf4b18
+                - - field
+                  - base-type: type/Decimal
+                    lib/uuid: 6f3b0044-e5c9-4616-af5d-e26dcf749923
+                    effective-type: type/Decimal
+                  - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
+                - - and
+                  - lib/uuid: f47279de-56c0-4dc5-8fe6-225ced4d6e19
+                  - - '='
+                    - lib/uuid: 2d506964-36b4-431c-9212-3a5f8b6e545e
+                    - - field
+                      - base-type: type/Text
+                        lib/uuid: 9ee8d0e0-1a67-40a2-b24e-7bcbef0917f4
+                        effective-type: type/Text
+                      - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
+                    - B
+                  - - '='
+                    - lib/uuid: 725017d4-27e2-47a2-b6cd-6661dd7a10ad
+                    - - field
+                      - base-type: type/Text
+                        lib/uuid: ea4cb0e9-ae36-40aa-9873-4b6203cf2ddc
+                        effective-type: type/Text
+                      - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "card_plan") }
+                    - M/C
+                  - - '!='
+                    - lib/uuid: 0ad99b4a-1fb4-434b-af07-6abe4402b205
+                    - - field
+                      - base-type: type/Text
+                        lib/uuid: f03de491-6e65-4c52-818c-ea0ff044106d
+                        effective-type: type/Text
+                      - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "card_type") }
+                    - '29'
+              - - sum-where
+                - lib/uuid: 730e0865-e17f-4682-bc62-d87809031806
+                - - field
+                  - base-type: type/Decimal
+                    lib/uuid: d83fe752-d3b7-4868-adaa-5cbb662029a9
+                    effective-type: type/Decimal
+                  - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
+                - - and
+                  - lib/uuid: 31d867b1-9d58-49b7-91d1-045f0d4a00d2
+                  - - '='
+                    - lib/uuid: b04867bf-26a3-4f46-a670-495b75ebb08b
+                    - - field
+                      - base-type: type/Text
+                        lib/uuid: 0ab61d50-8c1b-4fd9-a42d-faf68b193c98
+                        effective-type: type/Text
+                      - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
+                    - B
+                  - - '='
+                    - lib/uuid: b632e7e8-ad2d-482e-b202-355bde477b92
+                    - - field
+                      - base-type: type/Text
+                        lib/uuid: a2ba35c8-b8f7-4521-ac74-d7e5506baaf2
+                        effective-type: type/Text
+                      - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "card_plan") }
+                    - VISA
+                  - - '!='
+                    - lib/uuid: d7547bf4-e787-4327-92f6-9400df22f2d5
+                    - - field
+                      - base-type: type/Text
+                        lib/uuid: fdd17daf-5086-40ab-b0c4-1b1c74217c97
+                        effective-type: type/Text
+                      - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "card_type") }
+                    - '9'
+          - - sum-where
+            - lib/uuid: 79b95116-00dc-466d-a925-0dbc4302585b
+            - - field
+              - base-type: type/Decimal
+                lib/uuid: 2ee9e869-0621-448d-a3ce-d878080dd4b1
+                effective-type: type/Decimal
+              - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
+            - - '='
+              - lib/uuid: 9e5426d4-897b-4693-bf99-c3ea8a44d479
+              - - field
+                - base-type: type/Text
+                  lib/uuid: 3d5efd51-4aeb-4b93-869d-398dd3a168ce
+                  effective-type: type/Text
+                - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
+              - D
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_elavon__transactions") }
+        breakout:
+        - - field
+          - base-type: type/Date
+            temporal-unit: month
+            lib/uuid: 1b5a4807-b2ed-41fe-ba5d-0479d54016ca
+            effective-type: type/Date
+          - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
+        filters:
+        - - '>'
+          - lib/uuid: d1241d78-b806-41a1-9e32-a1d8d3bd05b7
+          - - field
+            - base-type: type/Date
+              lib/uuid: 2a80fa82-7c63-43bd-9cdd-eacc1b3cb377
+              effective-type: type/Date
+            - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
+          - '2023-03-01'
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: bar
+    collection_preview: true
+    visualization_settings:
+      graph.show_values: true
+      graph.dimensions:
+      - payment_date
+      column_settings:
+        '["name","Charges and Fees per transaction"]':
+          number_style: currency
+        '["name","Charges and Fees as % of Net Sales"]':
+          number_style: percent
+        '["name","Interchange Fees as % of Net Sales"]':
+          number_style: percent
+      graph.metrics:
+      - Interchange Fees as % of Net Sales
+    parameters: []
+  col: 5
+  parameter_mappings:
+  - parameter_id: 8384e6e8
+    card_id: 3949
+    target:
+    - dimension
+    - - field
+      - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
+      - null
+    - stage-number: 0
+  visualization_settings:
+    graph.show_values: true
+    graph.dimensions:
+    - payment_date
+    graph.x_axis.labels_enabled: false
+    column_settings:
+      '["name","Charges and Fees per transaction"]':
+        number_style: currency
+      '["name","Charges and Fees as % of Net Sales"]':
+        number_style: percent
+      '["name","Interchange Fees as % of Net Sales"]':
+        number_style: percent
+    graph.metrics:
+    - Interchange Fees as % of Net Sales
+  size_y: 4
+  row: 25
+- size_x: 19
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  card:
+    description: 'Data: fct_payments_adjustment_transactions'
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_payments_adjustment_transactions") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: ()msc_Elavon Adjustment Transactions
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_adjustment_transactions") }
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: table
+    collection_preview: true
+    visualization_settings:
+      table.pivot_column: end_of_month_date
+      table.cell_column: fund_amt
+    parameters: []
+  col: 5
+  parameter_mappings:
+  - parameter_id: 8384e6e8
+    card_id: 3950
+    target:
+    - dimension
+    - - field
+      - ${ get_field_id(database_id, "mart_payments.fct_payments_adjustment_transactions", "payment_date") }
+      - null
+    - stage-number: 0
+  visualization_settings: {}
+  size_y: 4
+  row: 51
+- size_x: 19
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  card:
+    description: 'Data: fct_elavon_transactions
+
+
+      Filter:
+
+      - Batch Reference is not 0
+
+      - Batch Type is D
+
+      - Payment Date after 2023-03-01
+
+
+      Summarize: Sum of Amount by Payment Date (MONTH)'
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_elavon__transactions") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: ()msc_Net sales (USD) - per month
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        breakout:
+        - - field
+          - base-type: type/Date
+            temporal-unit: month
+            lib/uuid: d58a9aaf-aebc-48e9-ba6a-5c08e673a1ca
+            effective-type: type/Date
+          - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_elavon__transactions") }
+        aggregation:
+        - - sum
+          - lib/uuid: 009b9e7e-761e-4b55-9c62-2c03a9332432
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: 592a3c3a-2914-40aa-a724-ec1385cb52f0
+              effective-type: type/Decimal
+            - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "amount") }
+        filters:
+        - - '!='
+          - lib/uuid: 1b01d23c-26a7-4c07-b002-03a8ad05dda5
+          - - field
+            - base-type: type/Text
+              lib/uuid: da3dece6-3547-47d4-896b-1e37189b36ae
+              effective-type: type/Text
+            - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_reference") }
+          - '0'
+        - - '='
+          - lib/uuid: 64abbefa-c340-484f-992e-2eca0047f89f
+          - - field
+            - base-type: type/Text
+              lib/uuid: 1f5e58d2-c0cf-4bd2-9928-96e4b410fc9e
+              effective-type: type/Text
+            - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "batch_type") }
+          - D
+        - - '>'
+          - lib/uuid: 8952fa2c-90f4-439d-94cf-919031525624
+          - - field
+            - base-type: type/Date
+              lib/uuid: 47a56a0b-3849-44fd-a5e9-f793a55a0d07
+              effective-type: type/Date
+            - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
+          - '2023-03-01'
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: bar
+    collection_preview: true
+    visualization_settings:
+      graph.show_values: true
+      graph.dimensions:
+      - payment_date
+      column_settings:
+        '["name","sum"]':
+          number_style: currency
+      graph.metrics:
+      - sum
+    parameters: []
+  col: 5
+  parameter_mappings:
+  - parameter_id: 8384e6e8
+    card_id: 3951
+    target:
+    - dimension
+    - - field
+      - ${ get_field_id(database_id, "mart_payments.fct_elavon__transactions", "payment_date") }
+      - null
+    - stage-number: 0
+  visualization_settings:
+    graph.show_values: true
+    graph.dimensions:
+    - payment_date
+    graph.y_axis.labels_enabled: true
+    graph.x_axis.labels_enabled: false
+    graph.metrics:
+    - sum
+  size_y: 4
+  row: 4
+embedding_type: null
+tabs: []
+enable_embedding: false
+collection_id: ${ collection_id }
+show_in_getting_started: false
+name: ${ dashboard_name | tojson }
+width: fixed
+caveats: null
+embedding_params: null
+cache_ttl: null
+position: null
+parameters:
+- name: Date Filter
+  slug: date_filter
+  id: 8384e6e8
+  type: date/all-options
+  sectionId: date
+  default: past6months
+auto_apply_filters: true
+points_of_interest: null

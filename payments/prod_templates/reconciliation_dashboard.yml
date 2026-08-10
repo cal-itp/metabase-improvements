@@ -1,0 +1,4638 @@
+description: null
+archived: false
+collection_position: 1
+dashcards:
+- size_x: 5
+  dashboard_tab_id: 120
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: main sales reconciliation table (SQL)
+
+
+      **filter**: charge_amount is equal to 0
+
+
+      **summarize**: sum of nominal_amount
+
+
+      **visual**: number
+
+      '
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Nominal amount (only zero-dollar value trx)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - sum
+          - lib/uuid: 7770ea7c-d67c-4946-ba5b-904b75143f9e
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: 950f5eed-0231-4618-bc8a-850f410c96a6
+            - Nominal_Amount
+        filters:
+        - - '='
+          - lib/uuid: ef5e7464-0b2d-46a5-868c-b3ff85fbfbfe
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: 7ecc0f7d-967c-4a70-866c-af4d067acddc
+            - Charge_Amount
+          - 0
+        source-card-name: Main Sales Reconciliation Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: scalar
+    collection_preview: true
+    visualization_settings:
+      table.pivot_column: RRN
+      table.cell_column: Micropayments_in_Aggregation
+      column_settings:
+        '["name","sum"]':
+          number_style: decimal
+    parameters: []
+  col: 0
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4037
+    target:
+    - dimension
+    - - field
+      - Partipicant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: 1548c464
+    card_id: 4037
+    target:
+    - dimension
+    - - field
+      - Transaction_Date_Pacific
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: 6831c7df
+    card_id: 4037
+    target:
+    - dimension
+    - - field
+      - card_scheme
+      - base-type: type/Text
+    - stage-number: 0
+  visualization_settings:
+    table.pivot_column: RRN
+    table.cell_column: Micropayments_in_Aggregation
+    card.title: Nominal amount (only zero-dollar value trx)
+    column_settings:
+      '["name","sum"]':
+        number_style: decimal
+  size_y: 3
+  row: 3
+- size_x: 4
+  dashboard_tab_id: 119
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: All Settlements Table (SQL)
+
+
+      **filter**: settlement_type is debit
+
+
+      **summarize**: sum of elavon_amount
+
+
+      **visual**: number
+
+      '
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Elavon Amount (Sales)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - sum
+          - lib/uuid: b9e3fc2c-44ea-4f70-9992-cc0e2107cc46
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: 9b5e0b2a-0105-43c6-988d-5d0083c44707
+            - Elavon_Amount
+        filters:
+        - - '='
+          - lib/uuid: ce17419f-70d4-4ae2-ad19-f479e94503c8
+          - - field
+            - base-type: type/Text
+              lib/uuid: 3d34276b-6608-4590-85be-561c0674c824
+            - Settlement_Type
+          - DEBIT
+        source-card-name: All Settlements Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: scalar
+    collection_preview: true
+    visualization_settings:
+      table.pivot_column: RRN
+      table.cell_column: Micropayments_in_Aggregation
+      column_settings:
+        '["name","sum"]':
+          number_style: decimal
+    parameters: []
+  col: 20
+  parameter_mappings:
+  - parameter_id: f66d760a
+    card_id: 4023
+    target:
+    - dimension
+    - - field
+      - Elavon_Payment_Date
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: f6819e93
+    card_id: 4023
+    target:
+    - dimension
+    - - field
+      - Participant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  visualization_settings:
+    table.pivot_column: RRN
+    table.cell_column: Micropayments_in_Aggregation
+    card.title: ''
+    column_settings:
+      '["name","sum"]':
+        number_style: decimal
+  size_y: 2
+  row: 7
+- size_x: 4
+  dashboard_tab_id: 119
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: main refunds reconciliation table (SQL)
+
+
+      **filter**:
+
+
+      **summarize**: sum of requested_for_settlement_amount
+
+
+      **visual**: number'
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Req. for Settlement Amount (Refunds)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - sum
+          - lib/uuid: 6ec196bc-0156-4505-8529-b88b68760da5
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: b4dd1d87-779c-4d88-82f1-b55962eba0f9
+            - Requested_for_Settlement_Amount
+        source-card-name: Main Refunds Reconciliation Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: scalar
+    collection_preview: true
+    visualization_settings:
+      table.pivot_column: RRN
+      table.cell_column: Micropayments_in_Aggregation
+    parameters: []
+  col: 12
+  parameter_mappings:
+  - parameter_id: f66d760a
+    card_id: 4024
+    target:
+    - dimension
+    - - field
+      - Requested_for_Settlement_Date
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: f6819e93
+    card_id: 4024
+    target:
+    - dimension
+    - - field
+      - Participant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  visualization_settings:
+    table.pivot_column: RRN
+    table.cell_column: Micropayments_in_Aggregation
+    card.title: ''
+    column_settings:
+      '["name","sum"]':
+        number_style: decimal
+  size_y: 2
+  row: 9
+- size_x: 4
+  dashboard_tab_id: 119
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: All Settlements Table (SQL)
+
+
+      **filter**: settlement_type is debit
+
+
+      **summarize**: sum of elavon_amount
+
+
+      **visual**: number
+
+      '
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Elavon Amount (Sales)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - sum
+          - lib/uuid: b9e3fc2c-44ea-4f70-9992-cc0e2107cc46
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: 9b5e0b2a-0105-43c6-988d-5d0083c44707
+            - Elavon_Amount
+        filters:
+        - - '='
+          - lib/uuid: ce17419f-70d4-4ae2-ad19-f479e94503c8
+          - - field
+            - base-type: type/Text
+              lib/uuid: 3d34276b-6608-4590-85be-561c0674c824
+            - Settlement_Type
+          - DEBIT
+        source-card-name: All Settlements Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: scalar
+    collection_preview: true
+    visualization_settings:
+      table.pivot_column: RRN
+      table.cell_column: Micropayments_in_Aggregation
+      column_settings:
+        '["name","sum"]':
+          number_style: decimal
+    parameters: []
+  col: 16
+  parameter_mappings:
+  - parameter_id: f66d760a
+    card_id: 4023
+    target:
+    - dimension
+    - - field
+      - Elavon_Settlement_Date
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: f6819e93
+    card_id: 4023
+    target:
+    - dimension
+    - - field
+      - Participant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  visualization_settings:
+    table.pivot_column: RRN
+    table.cell_column: Micropayments_in_Aggregation
+    card.title: ''
+    column_settings:
+      '["name","sum"]':
+        number_style: decimal
+  size_y: 2
+  row: 7
+- size_x: 5
+  dashboard_tab_id: 119
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: main sales reconciliation table (SQL)
+
+
+      **filter**:
+
+
+      **summarize**: max of transaction data pacific: day
+
+
+      **visual**: number
+
+      '
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Last day in dataset (LittlePay Journeys)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - max
+          - lib/uuid: f6704931-dc44-45aa-9c56-5ddab3fbe186
+          - - field
+            - base-type: type/Date
+              temporal-unit: day
+              lib/uuid: 1fcdbdc5-0478-46e1-bbb9-abd224078753
+            - Transaction_Date_Pacific
+        source-card-name: Main Sales Reconciliation Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: scalar
+    collection_preview: true
+    visualization_settings: {}
+    parameters: []
+  col: 14
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4027
+    target:
+    - dimension
+    - - field
+      - Partipicant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  visualization_settings:
+    card.title: Last day in dataset (LittlePay Journeys)
+  size_y: 2
+  row: 1
+- size_x: 4
+  dashboard_tab_id: 119
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: main sales reconciliation table (SQL)
+
+
+      **filter**:
+
+
+      **summarize**: sum of nominal_amount
+
+
+      **visual**: number
+
+      '
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Nominal amount
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - sum
+          - lib/uuid: a8dd0dc0-62de-419d-9caa-92f60c47279e
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: ff5c7b2f-511d-46ab-b0ce-f88a07f3b354
+            - Nominal_Amount
+        source-card-name: Main Sales Reconciliation Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: scalar
+    collection_preview: true
+    visualization_settings: {}
+    parameters: []
+  col: 4
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4044
+    target:
+    - dimension
+    - - field
+      - Partipicant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: f66d760a
+    card_id: 4044
+    target:
+    - dimension
+    - - field
+      - Transaction_Date_Pacific
+      - base-type: type/Date
+    - stage-number: 0
+  visualization_settings:
+    table.pivot_column: RRN
+    table.cell_column: Micropayments_in_Aggregation
+    card.title: ''
+    column_settings:
+      '["name","sum"]':
+        number_style: decimal
+  size_y: 2
+  row: 7
+- size_x: 4
+  dashboard_tab_id: 119
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: Main Refunds Reconciliation Table (SQL)
+
+
+      **filter**:
+
+
+      **summarize**: sum of elavon_amount
+
+
+      **visual**:
+
+      '
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Elavon Amount (Refunds)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - sum
+          - lib/uuid: 45b88d76-c196-48a2-a22d-d698c2de3cab
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: 436a6c04-4cfc-4867-8a59-8f8036743896
+            - Elavon_Amount
+        source-card-name: Main Refunds Reconciliation Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: scalar
+    collection_preview: true
+    visualization_settings:
+      table.pivot_column: RRN
+      table.cell_column: Micropayments_in_Aggregation
+      column_settings:
+        '["name","sum"]':
+          number_style: decimal
+    parameters: []
+  col: 16
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4018
+    target:
+    - dimension
+    - - field
+      - Participant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: f66d760a
+    card_id: 4018
+    target:
+    - dimension
+    - - field
+      - Elavon_Settlement_Date
+      - base-type: type/Date
+    - stage-number: 0
+  visualization_settings:
+    table.pivot_column: RRN
+    table.cell_column: Micropayments_in_Aggregation
+    card.title: ''
+    column_settings:
+      '["name","sum"]':
+        number_style: decimal
+  size_y: 2
+  row: 9
+- size_x: 4
+  dashboard_tab_id: 119
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: Main Refunds Reconciliation Table (SQL)
+
+
+      **filter**:
+
+
+      **summarize**: sum of elavon_amount
+
+
+      **visual**:
+
+      '
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Elavon Amount (Refunds)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - sum
+          - lib/uuid: 45b88d76-c196-48a2-a22d-d698c2de3cab
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: 436a6c04-4cfc-4867-8a59-8f8036743896
+            - Elavon_Amount
+        source-card-name: Main Refunds Reconciliation Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: scalar
+    collection_preview: true
+    visualization_settings:
+      table.pivot_column: RRN
+      table.cell_column: Micropayments_in_Aggregation
+      column_settings:
+        '["name","sum"]':
+          number_style: decimal
+    parameters: []
+  col: 20
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4018
+    target:
+    - dimension
+    - - field
+      - Participant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: f66d760a
+    card_id: 4018
+    target:
+    - dimension
+    - - field
+      - Elavon_Payment_Date
+      - base-type: type/Date
+    - stage-number: 0
+  visualization_settings:
+    table.pivot_column: RRN
+    table.cell_column: Micropayments_in_Aggregation
+    card.title: ''
+    column_settings:
+      '["name","sum"]':
+        number_style: decimal
+  size_y: 2
+  row: 9
+- size_x: 4
+  dashboard_tab_id: 119
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: all settlements table (SQL)
+
+
+      **filter**:
+
+
+      **summarize**: sum of requested_for_settlement_amount
+
+
+      **visual**: number
+
+      '
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Req. for Settlement Amount (Net Sales)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - sum
+          - lib/uuid: f1227cd4-b1bc-493a-821d-603d5a1da9b5
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: 2290c9f0-ad73-4684-8ccc-d3caf9b701da
+            - Requested_for_Settlement_Amount
+        source-card-name: All Settlements Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: scalar
+    collection_preview: true
+    visualization_settings:
+      table.pivot_column: RRN
+      table.cell_column: Micropayments_in_Aggregation
+      column_settings:
+        '["name","sum"]':
+          number_style: decimal
+    parameters: []
+  col: 12
+  parameter_mappings:
+  - parameter_id: f66d760a
+    card_id: 4025
+    target:
+    - dimension
+    - - field
+      - Requested_for_Settlement_Date
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: f6819e93
+    card_id: 4025
+    target:
+    - dimension
+    - - field
+      - Participant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  visualization_settings:
+    table.pivot_column: RRN
+    table.cell_column: Micropayments_in_Aggregation
+    card.title: ''
+    column_settings:
+      '["name","sum"]':
+        number_style: decimal
+  size_y: 2
+  row: 11
+- size_x: 5
+  dashboard_tab_id: 124
+  series: []
+  inline_parameters: null
+  card:
+    description: "**data**: Main Refunds Reconciliation Tables (SQL) \n\n**filter**:\
+      \  settlement_status is SETTLED\n\n**summarize**: sum of elavon_amount\n\n**visual**:\
+      \ number\n"
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Elavon Amount (Settled refunds)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - sum
+          - lib/uuid: aa66fb41-3e57-474e-bfeb-d05cb116b77d
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: 3f17ad5b-5374-4d60-b742-fd9424b9a7af
+            - Elavon_Amount
+        filters:
+        - - '='
+          - lib/uuid: 8529c48c-bd84-494d-8ccd-c732eb9453b1
+          - - field
+            - base-type: type/Text
+              lib/uuid: adb8e194-0c57-4b50-8b84-ef31e67d7634
+            - Settlement_Status
+          - SETTLED
+        source-card-name: Main Refunds Reconciliation Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: scalar
+    collection_preview: true
+    visualization_settings:
+      table.cell_column: Requested_for_Settlement_Amount
+      table.pivot_column: Settlement_Type
+    parameters: []
+  col: 5
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4043
+    target:
+    - dimension
+    - - field
+      - Participant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: 96ce9265
+    card_id: 4043
+    target:
+    - dimension
+    - - field
+      - Requested_for_Settlement_Date
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: 6b4ad0b7
+    card_id: 4043
+    target:
+    - dimension
+    - - field
+      - Elavon_Settlement_Date
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: ead38f4e
+    card_id: 4043
+    target:
+    - dimension
+    - - field
+      - Elavon_Payment_Date
+      - base-type: type/Date
+    - stage-number: 0
+  visualization_settings:
+    table.cell_column: Requested_for_Settlement_Amount
+    table.pivot_column: Settlement_Type
+    card.title: Elavon Amount (Settled refunds)
+  size_y: 3
+  row: 3
+- size_x: 5
+  dashboard_tab_id: 125
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: main refunds reconciliation table (SQL)
+
+
+      **filter**: settlement_status is note settled
+
+
+      **summarize**: sum of requested_for_settlement_amount
+
+
+      **visual**: number'
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Req. for Settlement Amount (Unsettled refunds)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - sum
+          - lib/uuid: 5a98b29e-6f83-429e-a66a-9f43758af448
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: 09ac17d4-785b-45c2-9aed-53d08bccbf2f
+            - Requested_for_Settlement_Amount
+        filters:
+        - - '!='
+          - lib/uuid: a1901959-9988-4e20-be40-da36dbb56bc9
+          - - field
+            - base-type: type/Text
+              lib/uuid: b4d703ed-a56c-4832-8236-6587b7e950ad
+            - Settlement_Status
+          - SETTLED
+        source-card-name: Main Refunds Reconciliation Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: scalar
+    collection_preview: true
+    visualization_settings:
+      table.cell_column: Requested_for_Settlement_Amount
+      table.pivot_column: Settlement_Type
+    parameters: []
+  col: 0
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4046
+    target:
+    - dimension
+    - - field
+      - Participant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: 96ce9265
+    card_id: 4046
+    target:
+    - dimension
+    - - field
+      - Requested_for_Settlement_Date
+      - base-type: type/Date
+    - stage-number: 0
+  visualization_settings:
+    table.cell_column: Requested_for_Settlement_Amount
+    table.pivot_column: Settlement_Type
+    card.title: Req. for Settlement Amount (Unsettled refunds)
+  size_y: 3
+  row: 3
+- size_x: 5
+  dashboard_tab_id: 122
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: main sales reconciliation table (SQL
+
+
+      **filter**: charge_amount is greater than 0, settlement_status is not settled,
+      latest_authorisation_status is not (declined, unreoverable, invalid, lost, unavailable)
+
+
+      **summarize**: sum or nominal_amount
+
+
+      **visual**:
+
+      '
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Nominal Amount (Unsettled non-zero sales)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - sum
+          - lib/uuid: 9a1a5a67-2878-480f-8b11-c05a0dbd5eb1
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: 1147782c-dea2-4b9f-b7c6-973409f5e987
+            - Nominal_Amount
+        filters:
+        - - '>'
+          - lib/uuid: 1084a43e-8020-4178-b3a3-5228aba56ab5
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: 7f804a6c-6be9-4bc3-83dc-e0b518dd6dac
+            - Charge_Amount
+          - 0
+        - - '!='
+          - lib/uuid: 6069884d-448e-4383-93da-11ceeb9696ef
+          - - field
+            - base-type: type/Text
+              lib/uuid: e77cc9a9-f614-4352-823d-7c257422bb1f
+            - Settlement_Status
+          - SETTLED
+        - - '!='
+          - lib/uuid: c00c6479-4c7f-4007-8f56-f9d42372e528
+          - - field
+            - base-type: type/Text
+              lib/uuid: 873ece96-4267-4acd-8400-debf77a047aa
+            - latest_authorisation_status
+          - DECLINED
+          - UNRECOVERABLE
+          - INVALID
+          - LOST
+          - UNAVAILABLE
+        source-card-name: Main Sales Reconciliation Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: scalar
+    collection_preview: true
+    visualization_settings:
+      table.cell_column: Micropayments_in_Aggregation
+      table.pivot_column: RRN
+      column_settings:
+        '["name","sum"]':
+          number_style: decimal
+    parameters: []
+  col: 0
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4038
+    target:
+    - dimension
+    - - field
+      - Partipicant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: 1548c464
+    card_id: 4038
+    target:
+    - dimension
+    - - field
+      - Transaction_Date_Pacific
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: 6831c7df
+    card_id: 4038
+    target:
+    - dimension
+    - - field
+      - card_scheme
+      - base-type: type/Text
+    - stage-number: 0
+  visualization_settings:
+    table.cell_column: Micropayments_in_Aggregation
+    table.pivot_column: RRN
+    card.title: Nominal Amount (Unsettled non-zero sales)
+    column_settings:
+      '["name","sum"]':
+        number_style: decimal
+  size_y: 3
+  row: 3
+- size_x: 24
+  dashboard_tab_id: 120
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    dashcard.background: false
+    virtual_card:
+      name: null
+      dataset_query: {}
+      display: heading
+      visualization_settings: {}
+      archived: false
+    text: Zero-dollar value sales transactions
+  size_y: 1
+  row: 0
+- size_x: 24
+  dashboard_tab_id: 120
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      dataset_query: {}
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: This tab displays transactions with a zero-dollar charge (e.g., due to reaching
+      a fare cap). Although the Nominal Amount shows the fare value, there is no actual
+      settlement or payment since these transactions are not sent to the acquirer.
+  size_y: 2
+  row: 1
+- size_x: 4
+  dashboard_tab_id: 119
+  series: []
+  inline_parameters: null
+  col: 16
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      dataset_query: {}
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: '### Settled Amount ###
+
+      Elavon data, based on settlement date'
+  size_y: 2
+  row: 5
+- size_x: 4
+  dashboard_tab_id: 119
+  series: []
+  inline_parameters: null
+  col: 12
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      dataset_query: {}
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: '### Requested for Settlement Amount ###
+
+      LittlePay data, based on requested for settlement date'
+  size_y: 2
+  row: 5
+- size_x: 4
+  dashboard_tab_id: 119
+  series: []
+  inline_parameters: null
+  col: 8
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      dataset_query: {}
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: '### Charge Amount ###
+
+      LittlePay data, based on journey date'
+  size_y: 2
+  row: 5
+- size_x: 4
+  dashboard_tab_id: 119
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      dataset_query: {}
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: '### Elavon Adjustments ###'
+  size_y: 2
+  row: 15
+- size_x: 4
+  dashboard_tab_id: 119
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      dataset_query: {}
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: '### Refunds ###'
+  size_y: 2
+  row: 9
+- size_x: 4
+  dashboard_tab_id: 119
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      dataset_query: {}
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: ''
+  size_y: 2
+  row: 5
+- size_x: 4
+  dashboard_tab_id: 119
+  series: []
+  inline_parameters: null
+  col: 20
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      dataset_query: {}
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: '### Payment Amount ###
+
+      Payment to the Agency, Elavon data, based on payment date'
+  size_y: 2
+  row: 5
+- size_x: 4
+  dashboard_tab_id: 119
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      dataset_query: {}
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: '### Merchant Service Charges ###
+
+      (Fees)'
+  size_y: 2
+  row: 17
+- size_x: 24
+  dashboard_tab_id: 119
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    dashcard.background: false
+    virtual_card:
+      name: null
+      dataset_query: {}
+      display: heading
+      visualization_settings: {}
+      archived: false
+    text: Monthly summary of the reconciliation of contactless transactions (LittlePay
+      to Elavon)
+  size_y: 1
+  row: 0
+- size_x: 14
+  dashboard_tab_id: 119
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      dataset_query: {}
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: '### Important notes ###
+
+
+      - This dashboard supports the reconciliation between LittlePay and Elavon for
+      contactless transactions and related refunds.
+
+      - This tab ("Summary") provides an overview for the selected period. For example,
+      selecting February 2025 will show totals based on the date each transaction
+      belongs to: Nominal Amount and Charge Amount are based on Journey Date, while
+      the other columns refer to different date fields (detailed in the column headers).
+
+      - The subsequent tabs offer detailed breakdowns for each subset (e.g., settled
+      sales), where date filters can be adjusted as needed.
+
+      - Only transactions from 01/01/2024 onwards are included. The last available
+      day in the dataset is displayed on the right (fees are charged monthly; other
+      datasets have a 1–2 day delay).
+
+      - Note: For fee details, please refer to the Merchant Service Charge Tracking
+      Dashboard.
+
+      '
+  size_y: 4
+  row: 1
+- size_x: 4
+  dashboard_tab_id: 119
+  series: []
+  inline_parameters: null
+  col: 4
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      dataset_query: {}
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: '### Nominal Amount ###
+
+      LittlePay data, based on journey date'
+  size_y: 2
+  row: 5
+- size_x: 4
+  dashboard_tab_id: 119
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      dataset_query: {}
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: '### Sales ###
+
+      (Journeys)'
+  size_y: 2
+  row: 7
+- size_x: 4
+  dashboard_tab_id: 119
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      dataset_query: {}
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: '### Net Sales ###
+
+      (Sales - Refunds)'
+  size_y: 2
+  row: 11
+- size_x: 4
+  dashboard_tab_id: 119
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      dataset_query: {}
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: '### Chargebacks ###'
+  size_y: 2
+  row: 13
+- size_x: 24
+  dashboard_tab_id: 121
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    dashcard.background: false
+    virtual_card:
+      name: null
+      dataset_query: {}
+      display: heading
+      visualization_settings: {}
+      archived: false
+    text: Settled sales transactions (non-zero dollar value)
+  size_y: 1
+  row: 0
+- size_x: 24
+  dashboard_tab_id: 121
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      dataset_query: {}
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: This tab shows only settled sales transactions with a non-zero dollar value.
+      Nominal Amount and Charge Amount may differ due to discounts or capping. Each
+      transaction is detailed with LittlePay and Elavon data. Journey Date refers
+      to the last trip in an aggregation (if aggregation is enabled for the transit
+      agency).
+  size_y: 2
+  row: 1
+- size_x: 24
+  dashboard_tab_id: 123
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    dashcard.background: false
+    virtual_card:
+      name: null
+      dataset_query: {}
+      display: heading
+      visualization_settings: {}
+      archived: false
+    text: Declined sales transactions
+  size_y: 1
+  row: 0
+- size_x: 24
+  dashboard_tab_id: 124
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    dashcard.background: false
+    virtual_card:
+      name: null
+      dataset_query: {}
+      display: heading
+      visualization_settings: {}
+      archived: false
+    text: Settled refund transactions
+  size_y: 1
+  row: 0
+- size_x: 24
+  dashboard_tab_id: 125
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      dataset_query: {}
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: This tab displays refunds that were rejected (e.g., refunds initiated more
+      than 180 days after the journey). Very few transactions are expected here.
+  size_y: 2
+  row: 1
+- size_x: 24
+  dashboard_tab_id: 123
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      dataset_query: {}
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: This tab lists transactions where authorization failed (e.g., insufficient
+      balance, blocked cards). Recent declines may be recovered via scheduled or tap-driven
+      debt recovery, though recovery after 2 weeks is unlikely. "Unrecoverable" means
+      no debt recovery attempt will be made based on issuer instructions.
+  size_y: 2
+  row: 1
+- size_x: 24
+  dashboard_tab_id: 122
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      dataset_query: {}
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: This tab shows sales transactions with a non-zero dollar value that have
+      not yet settled. These transactions were not declined (declined sales appear
+      on a separate tab) but are still pending, usually due to timing—such as being
+      processed within the past 1–2 days. If you notice unsettled transactions that
+      are more than a week old, please contact the Payments Team or reach out directly
+      to LittlePay or Elavon. This may occur, for example, when a refund is initiated
+      before the original sale transaction has been settled.
+  size_y: 2
+  row: 1
+- size_x: 24
+  dashboard_tab_id: 125
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    dashcard.background: false
+    virtual_card:
+      name: null
+      dataset_query: {}
+      display: heading
+      visualization_settings: {}
+      archived: false
+    text: Unsettled refund transactions
+  size_y: 1
+  row: 0
+- size_x: 24
+  dashboard_tab_id: 124
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      dataset_query: {}
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: This tab shows refunds that have been successfully settled. Most refunds
+      settle as expected; unsettled refunds are listed separately on the "Unsettled
+      refunds" tab.
+  size_y: 2
+  row: 1
+- size_x: 24
+  dashboard_tab_id: 122
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    dashcard.background: false
+    virtual_card:
+      name: null
+      dataset_query: {}
+      display: heading
+      visualization_settings: {}
+      archived: false
+    text: Unsettled sales transactions (non-zero dollar value)
+  size_y: 1
+  row: 0
+- size_x: 5
+  dashboard_tab_id: 119
+  series: []
+  inline_parameters: null
+  card:
+    description: "**data**: Main Sales Reconciliation Table (SQL)\n\n**filter**: \n\
+      \n**summarize**: max of elavon_payment_date: day\n\n**visual**: number\n"
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Last day in dataset (Elavon Deposits)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - max
+          - lib/uuid: 48f543d0-a9e2-4796-b028-17ded7e02f58
+          - - field
+            - base-type: type/Date
+              temporal-unit: day
+              lib/uuid: afaf0713-f6f2-4659-a832-8c299e8b289b
+            - Elavon_Payment_Date
+        source-card-name: Main Sales Reconciliation Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: scalar
+    collection_preview: true
+    visualization_settings: {}
+    parameters: []
+  col: 19
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4019
+    target:
+    - dimension
+    - - field
+      - Partipicant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  visualization_settings:
+    card.title: Last day in dataset (Elavon Deposits)
+  size_y: 2
+  row: 1
+- size_x: 24
+  dashboard_tab_id: 123
+  series: []
+  inline_parameters: null
+  card:
+    description: "**data**:Main Sales Reconciliation Table (SQL)\n\n**filter**: latest_authorisation_status\
+      \ is not empty. latest_authroisation_status is not (authorised, verified)\n\n\
+      **summarize**: \n\n**visual**: number\n"
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Declined sales (transaction-level details)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        filters:
+        - - not-empty
+          - lib/uuid: 62391964-f203-4e07-94ca-0a28b9f99fc9
+          - - field
+            - base-type: type/Text
+              lib/uuid: 9ad11ca9-1147-4b51-b555-8f7f14ffe697
+            - latest_authorisation_status
+        - - '!='
+          - lib/uuid: c9daf4db-4f61-415c-b3bb-4bc9af8a0272
+          - - field
+            - base-type: type/Text
+              lib/uuid: 4e11bd0d-b2c8-49d7-bfac-37f38b6510e2
+            - latest_authorisation_status
+          - AUTHORISED
+          - VERIFIED
+        source-card-name: Main Sales Reconciliation Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: table
+    collection_preview: true
+    visualization_settings:
+      table.pivot_column: Latest_Authorization_Status
+      table.cell_column: Micropayments_in_Aggregation
+    parameters: []
+  col: 0
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4020
+    target:
+    - dimension
+    - - field
+      - Partipicant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: 1548c464
+    card_id: 4020
+    target:
+    - dimension
+    - - field
+      - Transaction_Date_Pacific
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: 6831c7df
+    card_id: 4020
+    target:
+    - dimension
+    - - field
+      - card_scheme
+      - base-type: type/Text
+    - stage-number: 0
+  visualization_settings: {}
+  size_y: 8
+  row: 6
+- size_x: 4
+  dashboard_tab_id: 119
+  series: []
+  inline_parameters: null
+  card:
+    description: "**data**: fct payments adjustments transactions\n\n**filter**: payment\
+      \ date is after dec 31, 2023\n\n**summarize**: \n1. sum of amount by payment\
+      \ data: day, littlepay participant id, customer name\n2. sum of sum of amounts\n\
+      \n**visual**: number\n"
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_payments_adjustment_transactions") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Adjustments
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      database: ${ database_id }
+      stages:
+      - aggregation:
+        - - sum
+          - lib/uuid: 68b59266-9abe-4440-b4e0-7b2a260281c0
+          - - field
+            - lib/uuid: b2a4475b-a547-4cbf-84ee-0e450777efce
+              effective-type: type/Decimal
+              base-type: type/Decimal
+            - ${ get_field_id(database_id, "mart_payments.fct_payments_adjustment_transactions", "amount") }
+        filters:
+        - - '>'
+          - lib/uuid: 48c36c85-7022-4668-8156-d361858347a2
+          - - field
+            - effective-type: type/Date
+              lib/uuid: 24c34012-f4b1-4ac6-99ef-be62704415ab
+              base-type: type/Date
+            - ${ get_field_id(database_id, "mart_payments.fct_payments_adjustment_transactions", "payment_date") }
+          - '2023-12-31'
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_adjustment_transactions") }
+        lib/type: mbql.stage/mbql
+        breakout:
+        - - field
+          - effective-type: type/Date
+            base-type: type/Date
+            lib/uuid: 0b785bb7-8185-40f2-98fa-65cdd27ada7e
+            temporal-unit: day
+          - ${ get_field_id(database_id, "mart_payments.fct_payments_adjustment_transactions", "payment_date") }
+        - - field
+          - lib/uuid: 23d406b1-4d34-4176-9f26-d6d0e21aea38
+            effective-type: type/Text
+            base-type: type/Text
+          - ${ get_field_id(database_id, "mart_payments.fct_payments_adjustment_transactions", "littlepay_participant_id") }
+        - - field
+          - effective-type: type/Text
+            lib/uuid: fe9e4ae6-8738-431e-b4df-59ff5dbde20f
+            base-type: type/Text
+          - ${ get_field_id(database_id, "mart_payments.fct_payments_adjustment_transactions", "customer_name") }
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - sum
+          - lib/uuid: 0cf9d7cb-380a-4226-9f65-962bc70bdd3a
+          - - field
+            - lib/uuid: 93c50791-982e-4d60-989f-533234afb016
+              effective-type: type/Decimal
+              base-type: type/Decimal
+            - sum
+    parameter_mappings: []
+    display: scalar
+    collection_preview: true
+    visualization_settings: {}
+    parameters: []
+  col: 20
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4021
+    target:
+    - dimension
+    - - field
+      - littlepay_participant_id
+      - base-type: type/Text
+    - stage-number: 1
+  - parameter_id: f66d760a
+    card_id: 4021
+    target:
+    - dimension
+    - - field
+      - payment_date
+      - base-type: type/Date
+    - stage-number: 1
+  visualization_settings:
+    card.title: ''
+  size_y: 2
+  row: 15
+- size_x: 4
+  dashboard_tab_id: 120
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: Main Sales Reconciliation Table (SQL)
+
+
+      **filter**: charge_amount is equal to 0
+
+
+      **summarize**: sum of charge_amount
+
+
+      **visual**: number
+
+      '
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Charge amount (only zero-dollar value trx)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - sum
+          - lib/uuid: 9eb7b474-67ef-4a5e-a59c-47c71781968e
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: 210d6d2f-dbf3-44e1-bde3-e30d1cec1944
+            - Charge_Amount
+        filters:
+        - - '='
+          - lib/uuid: e41fe451-4286-4bdf-85ba-61218fce9e99
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: 07b6e470-fb8b-4b39-b689-315f0adf56df
+            - Charge_Amount
+          - 0
+        source-card-name: Main Sales Reconciliation Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: scalar
+    collection_preview: true
+    visualization_settings:
+      table.pivot_column: RRN
+      table.cell_column: Micropayments_in_Aggregation
+      column_settings:
+        '["name","sum"]':
+          number_style: decimal
+    parameters: []
+  col: 5
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4022
+    target:
+    - dimension
+    - - field
+      - Partipicant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: 1548c464
+    card_id: 4022
+    target:
+    - dimension
+    - - field
+      - Transaction_Date_Pacific
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: 6831c7df
+    card_id: 4022
+    target:
+    - dimension
+    - - field
+      - card_scheme
+      - base-type: type/Text
+    - stage-number: 0
+  visualization_settings:
+    table.pivot_column: RRN
+    table.cell_column: Micropayments_in_Aggregation
+    card.title: Charge amount (only zero-dollar value trx)
+    column_settings:
+      '["name","sum"]':
+        number_style: decimal
+  size_y: 3
+  row: 3
+- size_x: 5
+  dashboard_tab_id: 122
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: Main Sales Reconciliation Table (SQL)
+
+
+      **filter**: charge_amount is greater than 0, settlement_status is not settled,
+      latest_authorisation_status is not (declined, unrecoverable, invalid, lost,
+      unavailable
+
+
+      **summarize**: sum or charge amount
+
+
+      **visual**: number
+
+      '
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Charge Amount (Unsettled non-zero sales)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - sum
+          - lib/uuid: 75680e3c-8ca5-43d3-b586-f1b267ba1790
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: d9e912be-5e86-4b9b-a7ad-3323b047526c
+            - Charge_Amount
+        filters:
+        - - '>'
+          - lib/uuid: 643810e8-819d-4d19-aa8b-6b95f122e54e
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: 92186e1d-7329-419c-bd84-f0daacc99878
+            - Charge_Amount
+          - 0
+        - - '!='
+          - lib/uuid: 5c70319f-1ddd-486e-bb62-1a6ab34e8231
+          - - field
+            - base-type: type/Text
+              lib/uuid: 9ac76c11-fd01-4ff6-8628-695b615101ba
+            - Settlement_Status
+          - SETTLED
+        - - '!='
+          - lib/uuid: 86ddf411-488a-4501-99f0-2ef7ec59363f
+          - - field
+            - base-type: type/Text
+              lib/uuid: d880f7b9-a086-46cd-aba2-3880dab588a8
+            - latest_authorisation_status
+          - DECLINED
+          - UNRECOVERABLE
+          - INVALID
+          - LOST
+          - UNAVAILABLE
+        source-card-name: Main Sales Reconciliation Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: scalar
+    collection_preview: true
+    visualization_settings:
+      table.pivot_column: RRN
+      table.cell_column: Micropayments_in_Aggregation
+      column_settings:
+        '["name","sum"]':
+          number_style: decimal
+    parameters: []
+  col: 5
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4028
+    target:
+    - dimension
+    - - field
+      - Partipicant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: 1548c464
+    card_id: 4028
+    target:
+    - dimension
+    - - field
+      - Transaction_Date_Pacific
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: 6831c7df
+    card_id: 4028
+    target:
+    - dimension
+    - - field
+      - card_scheme
+      - base-type: type/Text
+    - stage-number: 0
+  visualization_settings:
+    table.pivot_column: RRN
+    table.cell_column: Micropayments_in_Aggregation
+    card.title: Charge Amount (Unsettled non-zero sales)
+    column_settings:
+      '["name","sum"]':
+        number_style: decimal
+  size_y: 3
+  row: 3
+- size_x: 5
+  dashboard_tab_id: 121
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: Main Sales Reconciliation Table (SQL)
+
+
+      **filter**: charge_amount is greater than 0, settlement_status is settled
+
+
+      **summarize**: sum of charge_amount
+
+
+      **visual**: number'
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Charge amount (settled, non-zero value trx)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - sum
+          - lib/uuid: 1cb4ff66-244d-4413-ac65-166f1ee21623
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: a8fae252-33ef-4fd2-ab94-e7a2c754dea8
+            - Charge_Amount
+        filters:
+        - - '>'
+          - lib/uuid: 8ff3754f-593c-4954-b07c-af8fd7005508
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: e7ca66b5-9f43-416b-bb3c-329546764e62
+            - Charge_Amount
+          - 0
+        - - '='
+          - lib/uuid: aa0924ee-c2f7-4e85-affb-093b918a19aa
+          - - field
+            - base-type: type/Text
+              lib/uuid: 37ef4190-31df-4a35-a700-0ad7cb6cd35c
+            - Settlement_Status
+          - SETTLED
+        source-card-name: Main Sales Reconciliation Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: scalar
+    collection_preview: true
+    visualization_settings:
+      table.pivot_column: RRN
+      table.cell_column: Micropayments_in_Aggregation
+      column_settings:
+        '["name","sum"]':
+          number_style: decimal
+    parameters: []
+  col: 5
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4029
+    target:
+    - dimension
+    - - field
+      - Partipicant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: 1548c464
+    card_id: 4029
+    target:
+    - dimension
+    - - field
+      - Transaction_Date_Pacific
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: 96ce9265
+    card_id: 4029
+    target:
+    - dimension
+    - - field
+      - Requested_for_Settlement_Date
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: 6b4ad0b7
+    card_id: 4029
+    target:
+    - dimension
+    - - field
+      - Elavon_Settlement_Date
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: ead38f4e
+    card_id: 4029
+    target:
+    - dimension
+    - - field
+      - Elavon_Payment_Date
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: 6831c7df
+    card_id: 4029
+    target:
+    - dimension
+    - - field
+      - card_scheme
+      - base-type: type/Text
+    - stage-number: 0
+  visualization_settings:
+    table.pivot_column: RRN
+    table.cell_column: Micropayments_in_Aggregation
+    card.title: Charge amount (settled, non-zero value trx)
+    column_settings:
+      '["name","sum"]':
+        number_style: decimal
+  size_y: 3
+  row: 3
+- size_x: 5
+  dashboard_tab_id: 119
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: main sales reconciliation table (SQL)
+
+
+      **filter**:
+
+
+      **summarize**: max of requested_for_settlement_date:day
+
+
+      **visual**: number
+
+      '
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Last day in dataset (LittlePay Settlement Requests)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - max
+          - lib/uuid: 89ff46fd-9ecd-4c75-8665-607a88413d30
+          - - field
+            - base-type: type/Date
+              temporal-unit: day
+              lib/uuid: 18d8f8a2-c8d2-4cf5-b4e2-59cdc20da2cd
+            - Requested_for_Settlement_Date
+        source-card-name: Main Sales Reconciliation Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: scalar
+    collection_preview: true
+    visualization_settings: {}
+    parameters: []
+  col: 14
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4030
+    target:
+    - dimension
+    - - field
+      - Partipicant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  visualization_settings:
+    card.title: Last day in dataset (LittlePay Settlement Requests)
+  size_y: 2
+  row: 3
+- size_x: 4
+  dashboard_tab_id: 123
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: main sales reconciliation table (SQL)
+
+
+      **filter**: latest_authorisation_status is not empty, latest_authorisation_status
+      is not (authorised, verified)
+
+
+      **summarize**: sum of nominal_amount
+
+
+      **visual**: number
+
+      '
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Nominal Amount (declined sales)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      database: ${ database_id }
+      stages:
+      - lib/type: mbql.stage/mbql
+        filters:
+        - - not-empty
+          - lib/uuid: 6922004a-b1c4-48d7-898d-1ba1b7c75aa6
+          - - field
+            - effective-type: type/Text
+              lib/uuid: d31b0c82-1b2c-4fd2-985d-304f1350bf51
+              base-type: type/Text
+            - latest_authorisation_status
+        - - not-in
+          - lib/uuid: bd285a49-65fe-42c0-91e4-1b5b83eb8a6e
+          - - field
+            - lib/uuid: ec2d6e05-42bb-42e1-b7fd-2608434b13ce
+              effective-type: type/Text
+              base-type: type/Text
+            - latest_authorisation_status
+          - AUTHORISED
+          - VERIFIED
+        aggregation:
+        - - sum
+          - lib/uuid: d3934f3b-ef6a-48bb-acd8-db2359d365e0
+          - - field
+            - effective-type: type/Decimal
+              lib/uuid: 815e68c6-0500-4162-999d-52ebe74ce142
+              base-type: type/Decimal
+            - Nominal_Amount
+        source-card-name: Main Sales Reconciliation Table (SQL)
+    parameter_mappings: []
+    display: scalar
+    collection_preview: true
+    visualization_settings:
+      table.cell_column: Micropayments_in_Aggregation
+      table.pivot_column: Latest_Authorization_Status
+    parameters: []
+  col: 0
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4032
+    target:
+    - dimension
+    - - field
+      - Partipicant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: 1548c464
+    card_id: 4032
+    target:
+    - dimension
+    - - field
+      - Transaction_Date_Pacific
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: 6831c7df
+    card_id: 4032
+    target:
+    - dimension
+    - - field
+      - card_scheme
+      - base-type: type/Text
+    - stage-number: 0
+  visualization_settings: {}
+  size_y: 3
+  row: 3
+- size_x: 4
+  dashboard_tab_id: 123
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: Main Sales Reconciliation Table (SQL)
+
+
+      **filter**: latest_authorisation_status is not empty, latest_authorisation_stat
+      is not (authorised, verified)
+
+
+      **summarize**: sum of charge_amount
+
+
+      **visual**: number
+
+      '
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Charge Amount (declined sales)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - sum
+          - lib/uuid: 72470507-1151-4ec2-853a-e6e0acccb30a
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: de4dad63-a5b2-45c9-969f-56868ed5f16c
+            - Charge_Amount
+        filters:
+        - - not-empty
+          - lib/uuid: fb1ee896-630b-4aa4-a9a1-c30c233c7aa4
+          - - field
+            - base-type: type/Text
+              lib/uuid: e16986aa-e1f7-43cf-bb83-4b17d5049e94
+            - latest_authorisation_status
+        - - '!='
+          - lib/uuid: 4be06b5a-176c-49f3-9326-17e266d5b425
+          - - field
+            - base-type: type/Text
+              lib/uuid: a6b58203-c4c6-4e99-befd-56ba535c1ff9
+            - latest_authorisation_status
+          - AUTHORISED
+          - VERIFIED
+        source-card-name: Main Sales Reconciliation Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: scalar
+    collection_preview: true
+    visualization_settings:
+      table.cell_column: Micropayments_in_Aggregation
+      table.pivot_column: Latest_Authorization_Status
+    parameters: []
+  col: 4
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4033
+    target:
+    - dimension
+    - - field
+      - Partipicant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: 1548c464
+    card_id: 4033
+    target:
+    - dimension
+    - - field
+      - Transaction_Date_Pacific
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: 6831c7df
+    card_id: 4033
+    target:
+    - dimension
+    - - field
+      - card_scheme
+      - base-type: type/Text
+    - stage-number: 0
+  visualization_settings:
+    table.cell_column: Micropayments_in_Aggregation
+    table.pivot_column: Latest_Authorization_Status
+    card.title: Charge Amount (declined sales)
+  size_y: 3
+  row: 3
+- size_x: 24
+  dashboard_tab_id: 120
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: main sales reconciliation table (SQL)
+
+
+      **filter**: charge_amount is equal to 0
+
+
+      **summarize**:
+
+
+      **visual**: table
+
+      '
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Zero-dollar value sales (transaction-level details)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        filters:
+        - - '='
+          - lib/uuid: 72b5dea7-bd5c-4a6e-9419-6b3a2e0b81b3
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: 9d4cc329-55fc-4c7d-bd65-33e3333cec68
+            - Charge_Amount
+          - 0
+        source-card-name: Main Sales Reconciliation Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: table
+    collection_preview: true
+    visualization_settings:
+      table.pivot_column: RRN
+      table.cell_column: Micropayments_in_Aggregation
+    parameters: []
+  col: 0
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4034
+    target:
+    - dimension
+    - - field
+      - Partipicant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: 1548c464
+    card_id: 4034
+    target:
+    - dimension
+    - - field
+      - Transaction_Date_Pacific
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: 6831c7df
+    card_id: 4034
+    target:
+    - dimension
+    - - field
+      - card_scheme
+      - base-type: type/Text
+    - stage-number: 0
+  visualization_settings: {}
+  size_y: 8
+  row: 6
+- size_x: 4
+  dashboard_tab_id: 119
+  series: []
+  inline_parameters: null
+  card:
+    description: "**data**: fct payments chargeback transaction\n\n**filter**: payment\
+      \ data is after dec 31, 2023\n\n**summarize**: \n1. sum or amount by payment\
+      \ date:day, littlepay participant Id, customer name\n2. sum of sum of amount\n\
+      \n**visual**: number"
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_payments_chargeback_transactions") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Chargebacks
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        breakout:
+        - - field
+          - base-type: type/Date
+            temporal-unit: day
+            lib/uuid: f59a3f49-6d33-4412-a0de-e2485004482b
+            effective-type: type/Date
+          - ${ get_field_id(database_id, "mart_payments.fct_payments_chargeback_transactions", "payment_date") }
+        - - field
+          - base-type: type/Text
+            lib/uuid: d82fd808-1048-4e46-9465-1d4a82524772
+            effective-type: type/Text
+          - ${ get_field_id(database_id, "mart_payments.fct_payments_chargeback_transactions", "littlepay_participant_id") }
+        - - field
+          - base-type: type/Text
+            lib/uuid: 16280981-94b0-419e-bc48-dd3ff40e5747
+            effective-type: type/Text
+          - ${ get_field_id(database_id, "mart_payments.fct_payments_chargeback_transactions", "customer_name") }
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_chargeback_transactions") }
+        aggregation:
+        - - sum
+          - lib/uuid: 5c15c6e8-8feb-4305-97d7-0e1b408451c8
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: 1b7d5f52-864b-4cda-bf7b-a5a8f6026ab7
+              effective-type: type/Decimal
+            - ${ get_field_id(database_id, "mart_payments.fct_payments_chargeback_transactions", "amount") }
+        filters:
+        - - '>'
+          - lib/uuid: b5ad3abc-2557-48bf-95fb-f3c131eb61aa
+          - - field
+            - base-type: type/Date
+              lib/uuid: 89071973-00f5-4399-ab5d-57f83836f7f2
+              effective-type: type/Date
+            - ${ get_field_id(database_id, "mart_payments.fct_payments_chargeback_transactions", "payment_date") }
+          - '2023-12-31'
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - sum
+          - lib/uuid: 723c71cf-6db5-489b-9a4f-ddc18aa9cbb9
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: 4fcc060d-a6e7-4884-8c6a-d08fbe4fd6da
+            - sum
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: scalar
+    collection_preview: true
+    visualization_settings: {}
+    parameters: []
+  col: 20
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4035
+    target:
+    - dimension
+    - - field
+      - littlepay_participant_id
+      - base-type: type/Text
+    - stage-number: 1
+  - parameter_id: f66d760a
+    card_id: 4035
+    target:
+    - dimension
+    - - field
+      - payment_date
+      - base-type: type/Date
+    - stage-number: 1
+  visualization_settings:
+    card.title: ''
+  size_y: 2
+  row: 13
+- size_x: 24
+  dashboard_tab_id: 124
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: main refunds reconciliation table ( SQL)
+
+
+      **filter**: settlement_status is settled
+
+
+      **summarize**:
+
+
+      **visual**: number
+
+      '
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Settled refunds (transaction-level details)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        filters:
+        - - '='
+          - lib/uuid: 0ac179dd-4686-4e8b-8279-c051118c24d4
+          - - field
+            - base-type: type/Text
+              lib/uuid: 9a58ef14-44bd-4eeb-89c7-a49ab33ab23a
+            - Settlement_Status
+          - SETTLED
+        source-card-name: Main Refunds Reconciliation Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: table
+    collection_preview: true
+    visualization_settings:
+      table.pivot_column: RRN
+      table.cell_column: Micropayments_in_Aggregation
+    parameters: []
+  col: 0
+  parameter_mappings:
+  - parameter_id: 96ce9265
+    card_id: 4036
+    target:
+    - dimension
+    - - field
+      - Requested_for_Settlement_Date
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: 6b4ad0b7
+    card_id: 4036
+    target:
+    - dimension
+    - - field
+      - Elavon_Settlement_Date
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: f6819e93
+    card_id: 4036
+    target:
+    - dimension
+    - - field
+      - Participant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: ead38f4e
+    card_id: 4036
+    target:
+    - dimension
+    - - field
+      - Elavon_Payment_Date
+      - base-type: type/Date
+    - stage-number: 0
+  visualization_settings: {}
+  size_y: 8
+  row: 6
+- size_x: 5
+  dashboard_tab_id: 124
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: main refunds reconciliation table (SQL)
+
+
+      **filter**: settlement_status is settled
+
+
+      **summarize**: sum of requested_for_settlement_amount
+
+
+      **visual**: number'
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Req. for Settlement Amount (Settled refunds)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - sum
+          - lib/uuid: 7c377722-dbd7-4d62-bad0-12ec12b8a787
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: 7fe1df15-1570-471d-90f0-54a0b1d2211e
+            - Requested_for_Settlement_Amount
+        filters:
+        - - '='
+          - lib/uuid: e2cbb999-3304-441c-a75d-a5ac23b25bc7
+          - - field
+            - base-type: type/Text
+              lib/uuid: c2f6fade-30a9-4bcb-9724-bfa615057f4f
+            - Settlement_Status
+          - SETTLED
+        source-card-name: Main Refunds Reconciliation Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: scalar
+    collection_preview: true
+    visualization_settings:
+      table.cell_column: Requested_for_Settlement_Amount
+      table.pivot_column: Settlement_Type
+    parameters: []
+  col: 0
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4031
+    target:
+    - dimension
+    - - field
+      - Participant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: 96ce9265
+    card_id: 4031
+    target:
+    - dimension
+    - - field
+      - Requested_for_Settlement_Date
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: 6b4ad0b7
+    card_id: 4031
+    target:
+    - dimension
+    - - field
+      - Elavon_Settlement_Date
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: ead38f4e
+    card_id: 4031
+    target:
+    - dimension
+    - - field
+      - Elavon_Payment_Date
+      - base-type: type/Date
+    - stage-number: 0
+  visualization_settings:
+    table.cell_column: Requested_for_Settlement_Amount
+    table.pivot_column: Settlement_Type
+    card.title: Req. for Settlement Amount (Settled refunds)
+  size_y: 3
+  row: 3
+- size_x: 24
+  dashboard_tab_id: 125
+  series: []
+  inline_parameters: null
+  card:
+    description: "**data**: main refunds reconciliation table (SQL)\n\n**filter**:\
+      \ settlement_status is not SETTLED\n\n**summarize**:\n\n**visual**: table\n "
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Unsettled refunds (transaction-level details)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        filters:
+        - - '!='
+          - lib/uuid: 76578f2c-6d2a-4981-bb47-42f9b3059c9d
+          - - field
+            - base-type: type/Text
+              lib/uuid: 012f48de-cfb3-48e3-86fc-dd834659a17c
+            - Settlement_Status
+          - SETTLED
+        source-card-name: Main Refunds Reconciliation Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: table
+    collection_preview: true
+    visualization_settings:
+      table.cell_column: Requested_for_Settlement_Amount
+      table.pivot_column: Settlement_Type
+    parameters: []
+  col: 0
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4039
+    target:
+    - dimension
+    - - field
+      - Participant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: 96ce9265
+    card_id: 4039
+    target:
+    - dimension
+    - - field
+      - Requested_for_Settlement_Date
+      - base-type: type/Date
+    - stage-number: 0
+  visualization_settings: {}
+  size_y: 8
+  row: 6
+- size_x: 4
+  dashboard_tab_id: 119
+  series: []
+  inline_parameters: null
+  card:
+    description: "**data**: fct payments billing transactions\n\n**filter**: payment\
+      \ date is after dec 31, 2023\n\n**summarize**: \n- sum of amount by payment\
+      \ date: day, littlepay participant ID, customer name\n\n-  sum of sum of amount\n\
+      \n**visual**:"
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_payments_billing_transactions") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Merchant Service Charges (Fees)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        breakout:
+        - - field
+          - base-type: type/Date
+            temporal-unit: day
+            lib/uuid: 6e20620f-78f2-40d3-b06e-7803a6efcc4c
+            effective-type: type/Date
+          - ${ get_field_id(database_id, "mart_payments.fct_payments_billing_transactions", "payment_date") }
+        - - field
+          - base-type: type/Text
+            lib/uuid: 55d35a4b-fb3b-4cb2-9d3d-5460615b7613
+            effective-type: type/Text
+          - ${ get_field_id(database_id, "mart_payments.fct_payments_billing_transactions", "littlepay_participant_id") }
+        - - field
+          - base-type: type/Text
+            lib/uuid: 71ef180c-4d19-4bbd-aeae-d03f691815eb
+            effective-type: type/Text
+          - ${ get_field_id(database_id, "mart_payments.fct_payments_billing_transactions", "customer_name") }
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_billing_transactions") }
+        aggregation:
+        - - sum
+          - lib/uuid: 1ecec61c-1e8d-4a9e-8b3f-4a0552e3aa1b
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: 764b5279-6116-4bce-80e4-01915673402a
+              effective-type: type/Decimal
+            - ${ get_field_id(database_id, "mart_payments.fct_payments_billing_transactions", "amount") }
+        filters:
+        - - '>'
+          - lib/uuid: 36ffb942-7b20-41d6-8070-284e84fdb092
+          - - field
+            - base-type: type/Date
+              lib/uuid: e2bf92b5-390a-4d17-a76d-8aa619d9b42d
+              effective-type: type/Date
+            - ${ get_field_id(database_id, "mart_payments.fct_payments_billing_transactions", "payment_date") }
+          - '2023-12-31'
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - sum
+          - lib/uuid: b3c367bd-62c5-4c9d-9d82-8519419530c5
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: 8d8b7d32-111d-46bd-b37c-1e201c96b35a
+            - sum
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: scalar
+    collection_preview: true
+    visualization_settings: {}
+    parameters: []
+  col: 20
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4041
+    target:
+    - dimension
+    - - field
+      - littlepay_participant_id
+      - base-type: type/Text
+    - stage-number: 1
+  - parameter_id: f66d760a
+    card_id: 4041
+    target:
+    - dimension
+    - - field
+      - payment_date
+      - base-type: type/Date
+    - stage-number: 1
+  visualization_settings:
+    card.title: ''
+  size_y: 2
+  row: 17
+- size_x: 5
+  dashboard_tab_id: 119
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: fct payments billing transactions
+
+
+      **filter**:
+
+
+      **summarize**: max of payment date: day
+
+
+      **visual**: number
+
+      '
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_payments_billing_transactions") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Last day in dataset (Elavon Fees)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_billing_transactions") }
+        aggregation:
+        - - max
+          - lib/uuid: 0c22e824-558e-47b4-945f-cc3f727837bc
+          - - field
+            - base-type: type/Date
+              temporal-unit: day
+              lib/uuid: 3026343d-f327-4649-baa6-092afde5e86f
+              effective-type: type/Date
+            - ${ get_field_id(database_id, "mart_payments.fct_payments_billing_transactions", "payment_date") }
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: scalar
+    collection_preview: true
+    visualization_settings: {}
+    parameters: []
+  col: 19
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4045
+    target:
+    - dimension
+    - - field
+      - ${ get_field_id(database_id, "mart_payments.fct_payments_billing_transactions", "littlepay_participant_id") }
+      - base-type: type/Text
+    - stage-number: 0
+  visualization_settings:
+    card.title: Last day in dataset (Elavon Fees)
+  size_y: 2
+  row: 3
+- size_x: 24
+  dashboard_tab_id: 121
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: main sales reconciliation table (SQL)
+
+
+      **filter**: charge_amount is greater than 0, settlement_status is settled
+
+
+      **summarize**:
+
+
+      **visual**: number'
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Settled non-zero sales (transaction-level details)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        filters:
+        - - '>'
+          - lib/uuid: c19ab4b2-2dc0-418b-8f85-6aad47b2a859
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: 4c854ff1-7c49-4244-8e88-f41f08e6181c
+            - Charge_Amount
+          - 0
+        - - '='
+          - lib/uuid: fe4112e6-a2eb-4bd4-8487-1cc12057f95a
+          - - field
+            - base-type: type/Text
+              lib/uuid: 8320cde4-6f8b-4a02-86c7-07c4a9da0b8b
+            - Settlement_Status
+          - SETTLED
+        source-card-name: Main Sales Reconciliation Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: table
+    collection_preview: true
+    visualization_settings:
+      table.pivot_column: RRN
+      table.cell_column: Micropayments_in_Aggregation
+    parameters: []
+  col: 0
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4047
+    target:
+    - dimension
+    - - field
+      - Partipicant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: 1548c464
+    card_id: 4047
+    target:
+    - dimension
+    - - field
+      - Transaction_Date_Pacific
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: 96ce9265
+    card_id: 4047
+    target:
+    - dimension
+    - - field
+      - Requested_for_Settlement_Date
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: 6b4ad0b7
+    card_id: 4047
+    target:
+    - dimension
+    - - field
+      - Elavon_Settlement_Date
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: ead38f4e
+    card_id: 4047
+    target:
+    - dimension
+    - - field
+      - Elavon_Payment_Date
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: 6831c7df
+    card_id: 4047
+    target:
+    - dimension
+    - - field
+      - card_scheme
+      - base-type: type/Text
+    - stage-number: 0
+  visualization_settings: {}
+  size_y: 8
+  row: 6
+- size_x: 24
+  dashboard_tab_id: 122
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: main sales reconciliation table (SQL)
+
+
+      **filter**: charge_amount is greater than 0, settlement_status is not settled,
+      latest_authorisation_status is not (declined, unrecoverable, invalid, lost,
+      unavilable)
+
+
+      **summarize**:
+
+
+      **visual**: number
+
+      '
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Unsettled non-zero sales (transaction-level details)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        filters:
+        - - '>'
+          - lib/uuid: b4d1a3bb-e24a-4d04-99ec-e60f079b1b7e
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: 65786780-67ea-43bb-9bb5-d73075eafd59
+            - Charge_Amount
+          - 0
+        - - '!='
+          - lib/uuid: d58c22d2-fdd5-4461-8ebb-807397e16d9e
+          - - field
+            - base-type: type/Text
+              lib/uuid: f246a100-7d85-4540-9b9c-b905b6dfaf26
+            - Settlement_Status
+          - SETTLED
+        - - '!='
+          - lib/uuid: 9b3cb22b-9259-4fd2-9bda-bb1d928d278c
+          - - field
+            - base-type: type/Text
+              lib/uuid: 156eaa04-d77e-492c-bbc2-606d15fb7611
+            - latest_authorisation_status
+          - DECLINED
+          - UNRECOVERABLE
+          - INVALID
+          - LOST
+          - UNAVAILABLE
+        source-card-name: Main Sales Reconciliation Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: table
+    collection_preview: true
+    visualization_settings:
+      table.cell_column: Micropayments_in_Aggregation
+      table.pivot_column: RRN
+    parameters: []
+  col: 0
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4049
+    target:
+    - dimension
+    - - field
+      - Partipicant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: 1548c464
+    card_id: 4049
+    target:
+    - dimension
+    - - field
+      - Transaction_Date_Pacific
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: 6831c7df
+    card_id: 4049
+    target:
+    - dimension
+    - - field
+      - card_scheme
+      - base-type: type/Text
+    - stage-number: 0
+  visualization_settings: {}
+  size_y: 8
+  row: 6
+- size_x: 4
+  dashboard_tab_id: 119
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: all settlements table (SQL
+
+
+      **filter**: Settlement_type is DEBIT
+
+
+      **summarize**: sum of requested_for_Settlement_amount
+
+
+      **visual**: number
+
+      '
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Req. for Settlement Amount (Sales)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - sum
+          - lib/uuid: 181bf26b-f3de-4a8b-9856-94c65a9206ab
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: a3df91bc-a5e5-4684-a5dd-589dd10db158
+            - Requested_for_Settlement_Amount
+        filters:
+        - - '='
+          - lib/uuid: a3845fce-015f-4cc4-9d0e-f385585f08eb
+          - - field
+            - base-type: type/Text
+              lib/uuid: 564fff94-2b05-44ae-a8ac-45fce0725443
+            - Settlement_Type
+          - DEBIT
+        source-card-name: All Settlements Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: scalar
+    collection_preview: true
+    visualization_settings:
+      table.pivot_column: RRN
+      table.cell_column: Micropayments_in_Aggregation
+      column_settings:
+        '["name","sum"]':
+          number_style: decimal
+    parameters: []
+  col: 12
+  parameter_mappings:
+  - parameter_id: f66d760a
+    card_id: 4048
+    target:
+    - dimension
+    - - field
+      - Requested_for_Settlement_Date
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: f6819e93
+    card_id: 4048
+    target:
+    - dimension
+    - - field
+      - Participant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  visualization_settings:
+    table.pivot_column: RRN
+    table.cell_column: Micropayments_in_Aggregation
+    card.title: ''
+    column_settings:
+      '["name","sum"]':
+        number_style: decimal
+  size_y: 2
+  row: 7
+- size_x: 5
+  dashboard_tab_id: 121
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: main sales reconciliation table (SQL)
+
+
+      **filter**: charge_amount is greater than 0, settlement_status is settled
+
+
+      **summarize**: sum or nominal_amount
+
+
+      **visual**:
+
+      '
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Nominal amount (settled, non-zero value trx)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - sum
+          - lib/uuid: 8520b583-74e6-4fb8-9add-1df5f1a467a1
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: 018d4193-6395-4818-a130-224602fd4c72
+            - Nominal_Amount
+        filters:
+        - - '>'
+          - lib/uuid: 2dba60b4-7be5-41cb-b076-651064921151
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: 5e419594-ff30-42dd-a9a8-cf6267aeb897
+            - Charge_Amount
+          - 0
+        - - '='
+          - lib/uuid: 18770189-d91c-4fef-8697-8fdeb7bd2173
+          - - field
+            - base-type: type/Text
+              lib/uuid: 3ab5f1cc-884d-434d-823d-197fdbeb8055
+            - Settlement_Status
+          - SETTLED
+        source-card-name: Main Sales Reconciliation Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: scalar
+    collection_preview: true
+    visualization_settings:
+      table.cell_column: Micropayments_in_Aggregation
+      table.pivot_column: RRN
+      column_settings:
+        '["name","sum"]':
+          number_style: decimal
+    parameters: []
+  col: 0
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4026
+    target:
+    - dimension
+    - - field
+      - Partipicant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: 1548c464
+    card_id: 4026
+    target:
+    - dimension
+    - - field
+      - Transaction_Date_Pacific
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: 96ce9265
+    card_id: 4026
+    target:
+    - dimension
+    - - field
+      - Requested_for_Settlement_Date
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: 6b4ad0b7
+    card_id: 4026
+    target:
+    - dimension
+    - - field
+      - Elavon_Settlement_Date
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: ead38f4e
+    card_id: 4026
+    target:
+    - dimension
+    - - field
+      - Elavon_Payment_Date
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: 6831c7df
+    card_id: 4026
+    target:
+    - dimension
+    - - field
+      - card_scheme
+      - base-type: type/Text
+    - stage-number: 0
+  visualization_settings:
+    table.cell_column: Micropayments_in_Aggregation
+    table.pivot_column: RRN
+    card.title: Nominal amount (settled, non-zero value trx)
+    column_settings:
+      '["name","sum"]':
+        number_style: decimal
+  size_y: 3
+  row: 3
+- size_x: 4
+  dashboard_tab_id: 119
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: main sales reconciliation table (SQL)
+
+
+      **filter**:
+
+
+      **summarize**: sum of charge amount
+
+
+      **visual**: number
+
+      '
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Charge amount
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - sum
+          - lib/uuid: 8233dfb6-bfd8-4c55-8e0a-8029801a7c7b
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: 910f1942-e573-4593-a76a-35cce71d5076
+            - Charge_Amount
+        source-card-name: Main Sales Reconciliation Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: scalar
+    collection_preview: true
+    visualization_settings:
+      table.pivot_column: RRN
+      table.cell_column: Micropayments_in_Aggregation
+      column_settings:
+        '["name","sum"]':
+          number_style: decimal
+    parameters: []
+  col: 8
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4040
+    target:
+    - dimension
+    - - field
+      - Partipicant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: f66d760a
+    card_id: 4040
+    target:
+    - dimension
+    - - field
+      - Transaction_Date_Pacific
+      - base-type: type/Date
+    - stage-number: 0
+  visualization_settings:
+    table.pivot_column: RRN
+    table.cell_column: Micropayments_in_Aggregation
+    card.title: ''
+    column_settings:
+      '["name","sum"]':
+        number_style: decimal
+  size_y: 2
+  row: 7
+- size_x: 4
+  dashboard_tab_id: 119
+  series: []
+  inline_parameters: null
+  card:
+    description: "**data**: All Settlements Table (SQL)\n\n**filter**: \n\n**summarize**:\
+      \ sum of elavon_amount\n\n**visual**: number\n"
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Elavon Amount (Net Sales)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - sum
+          - lib/uuid: 701ce710-c806-4b16-a633-5b676e27563e
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: fb26b7ff-e82c-42d1-ae5b-1967daa29190
+            - Elavon_Amount
+        source-card-name: All Settlements Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: scalar
+    collection_preview: true
+    visualization_settings:
+      table.pivot_column: RRN
+      table.cell_column: Micropayments_in_Aggregation
+      column_settings:
+        '["name","sum"]':
+          number_style: decimal
+    parameters: []
+  col: 16
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4042
+    target:
+    - dimension
+    - - field
+      - Participant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: f66d760a
+    card_id: 4042
+    target:
+    - dimension
+    - - field
+      - Elavon_Settlement_Date
+      - base-type: type/Date
+    - stage-number: 0
+  visualization_settings:
+    table.pivot_column: RRN
+    table.cell_column: Micropayments_in_Aggregation
+    card.title: ''
+    column_settings:
+      '["name","sum"]':
+        number_style: decimal
+  size_y: 2
+  row: 11
+- size_x: 4
+  dashboard_tab_id: 119
+  series: []
+  inline_parameters: null
+  card:
+    description: "**data**: All Settlements Table (SQL)\n\n**filter**: \n\n**summarize**:\
+      \ sum of elavon_amount\n\n**visual**: number\n"
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Elavon Amount (Net Sales)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - sum
+          - lib/uuid: 701ce710-c806-4b16-a633-5b676e27563e
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: fb26b7ff-e82c-42d1-ae5b-1967daa29190
+            - Elavon_Amount
+        source-card-name: All Settlements Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: scalar
+    collection_preview: true
+    visualization_settings:
+      table.pivot_column: RRN
+      table.cell_column: Micropayments_in_Aggregation
+      column_settings:
+        '["name","sum"]':
+          number_style: decimal
+    parameters: []
+  col: 20
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4042
+    target:
+    - dimension
+    - - field
+      - Participant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: f66d760a
+    card_id: 4042
+    target:
+    - dimension
+    - - field
+      - Elavon_Payment_Date
+      - base-type: type/Date
+    - stage-number: 0
+  visualization_settings:
+    table.pivot_column: RRN
+    table.cell_column: Micropayments_in_Aggregation
+    card.title: ''
+    column_settings:
+      '["name","sum"]':
+        number_style: decimal
+  size_y: 2
+  row: 11
+- size_x: 12
+  dashboard_tab_id: 214
+  series: []
+  inline_parameters: null
+  card:
+    description: "**data**\nmain sales reconciliation table (SQL)\n\n**summary**\n\
+      count \n\n**by**\nparticipant_id, reconciliation_category, transaction_date_pacific:month\n\
+      \n**visual**\nstacked bar chart"
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Time series overview (based on number of aggregations)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - count
+          - lib/uuid: 1d1f4b37-e873-4fe2-8a33-f35d40120e80
+        breakout:
+        - - field
+          - base-type: type/Text
+            lib/uuid: 75935dce-6ad1-4222-9f6b-12bc8d01f59b
+          - Partipicant_ID
+        - - field
+          - base-type: type/Text
+            lib/uuid: 4c6860a7-bb5d-4cab-bba5-d7906b46b564
+          - Reconciliation_Category
+        - - field
+          - base-type: type/Date
+            temporal-unit: month
+            lib/uuid: 8b91871a-8d7c-4f62-b4a2-2107fef92460
+          - Transaction_Date_Pacific
+        source-card-name: Main Sales Reconciliation Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: bar
+    collection_preview: true
+    visualization_settings:
+      graph.dimensions:
+      - Transaction_Date_Pacific
+      - Reconciliation_Category
+      graph.series_order_dimension: null
+      graph.series_order: null
+      graph.x_axis.labels_enabled: false
+      graph.y_axis.title_text: Charge Amount
+      graph.metrics:
+      - count
+    parameters: []
+  col: 12
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4697
+    target:
+    - dimension
+    - - field
+      - Partipicant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: 1548c464
+    card_id: 4697
+    target:
+    - dimension
+    - - field
+      - Transaction_Date_Pacific
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: 6831c7df
+    card_id: 4697
+    target:
+    - dimension
+    - - field
+      - card_scheme
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: '88871092'
+    card_id: 4697
+    target:
+    - dimension
+    - - field
+      - Reconciliation_Category
+      - base-type: type/Text
+    - stage-number: 0
+  visualization_settings:
+    graph.dimensions:
+    - Transaction_Date_Pacific
+    - Reconciliation_Category
+    graph.series_order_dimension: null
+    graph.series_order: null
+    graph.x_axis.labels_enabled: false
+    graph.y_axis.title_text: Number of Aggregations
+    card.description: '**data**main sales reconciliation table (SQL)**summary**count
+      **by**participant_id, reconciliation_category, transaction_date_pacific:month**visual**stacked
+      bar chart'
+    graph.metrics:
+    - count
+  size_y: 6
+  row: 12
+- size_x: 12
+  dashboard_tab_id: 214
+  series: []
+  inline_parameters: null
+  card:
+    description: "**data**:\nmain sales reconciliation table (SQL)\n\n**summarize**:\n\
+      sum of charge_amount \n\n**by**\n participant_id, reconciliation_category, pacific_date_pacific:month\n\
+      \n**visual**:\nbar chart"
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_High-level overview (based on Charge Amount)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        breakout:
+        - - field
+          - base-type: type/Text
+            lib/uuid: e1b7061b-7e21-4fb6-9429-480ba2a37e59
+          - Partipicant_ID
+        - - field
+          - base-type: type/Text
+            lib/uuid: 60c9504d-63b6-4f62-8aa1-0a2498f81d76
+          - Reconciliation_Category
+        - - field
+          - base-type: type/Date
+            temporal-unit: month
+            lib/uuid: 6b33aadd-ed46-4859-913f-038c305ed70a
+          - Transaction_Date_Pacific
+        aggregation:
+        - - sum
+          - lib/uuid: 14c06315-61c8-4d51-ac25-0f9b1556a313
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: 10fbe21e-056c-4629-b879-ef9295c3a441
+            - Charge_Amount
+        source-card-name: Main Sales Reconciliation Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: bar
+    collection_preview: true
+    visualization_settings:
+      graph.dimensions:
+      - Partipicant_ID
+      - Reconciliation_Category
+      graph.series_order_dimension: null
+      graph.series_order: null
+      graph.metrics:
+      - sum
+    parameters: []
+  col: 0
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4692
+    target:
+    - dimension
+    - - field
+      - Partipicant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: 1548c464
+    card_id: 4692
+    target:
+    - dimension
+    - - field
+      - Transaction_Date_Pacific
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: 6831c7df
+    card_id: 4692
+    target:
+    - dimension
+    - - field
+      - card_scheme
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: '88871092'
+    card_id: 4692
+    target:
+    - dimension
+    - - field
+      - Reconciliation_Category
+      - base-type: type/Text
+    - stage-number: 0
+  visualization_settings: {}
+  size_y: 6
+  row: 0
+- size_x: 12
+  dashboard_tab_id: 214
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**
+
+      main sales reconciliation table (SQL)
+
+
+      **summary**
+
+      sum of charge_amount
+
+
+      **by**
+
+      partipicant_id, reconciliation_category, transaction_date_pacific:month
+
+
+      **visual**
+
+      stacked bar chart'
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_High-level overview (based on Charge Amount) stacked
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        breakout:
+        - - field
+          - base-type: type/Text
+            lib/uuid: c26aa8bd-ea00-47b4-97f1-da1321ea0e28
+          - Partipicant_ID
+        - - field
+          - base-type: type/Text
+            lib/uuid: df662f45-9713-468a-b5dc-3749c9ba337e
+          - Reconciliation_Category
+        - - field
+          - base-type: type/Date
+            temporal-unit: month
+            lib/uuid: 761ba85e-097c-451a-a03c-4211f54c40b7
+          - Transaction_Date_Pacific
+        aggregation:
+        - - sum
+          - lib/uuid: 7f62682a-f720-4274-8d84-0c592924b4e5
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: cef05aa8-ab8e-41fa-b706-f66d93ae6731
+            - Charge_Amount
+        source-card-name: Main Sales Reconciliation Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: bar
+    collection_preview: true
+    visualization_settings:
+      graph.dimensions:
+      - Partipicant_ID
+      - Reconciliation_Category
+      graph.series_order_dimension: null
+      graph.series_order: null
+      graph.metrics:
+      - sum
+    parameters: []
+  col: 12
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4693
+    target:
+    - dimension
+    - - field
+      - Partipicant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: 1548c464
+    card_id: 4693
+    target:
+    - dimension
+    - - field
+      - Transaction_Date_Pacific
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: 6831c7df
+    card_id: 4693
+    target:
+    - dimension
+    - - field
+      - card_scheme
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: '88871092'
+    card_id: 4693
+    target:
+    - dimension
+    - - field
+      - Reconciliation_Category
+      - base-type: type/Text
+    - stage-number: 0
+  visualization_settings: {}
+  size_y: 6
+  row: 0
+- size_x: 12
+  dashboard_tab_id: 214
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**
+
+      main sales reconciliation table (SQL)
+
+
+      **summary**
+
+      count
+
+
+      **by**
+
+      partipicant_id, reconciliation_category, transaction_date_pacific:mont
+
+
+      **visual**
+
+      bar chart'
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_High-level overview (based on number of aggregations)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        breakout:
+        - - field
+          - base-type: type/Text
+            lib/uuid: 45776819-ac98-4280-805a-6aae260db9ee
+          - Partipicant_ID
+        - - field
+          - base-type: type/Text
+            lib/uuid: d5d5c2fc-9ed6-466d-9dd1-6b2481091e53
+          - Reconciliation_Category
+        - - field
+          - base-type: type/Date
+            temporal-unit: month
+            lib/uuid: 2b5253a4-33e7-4be3-869f-248e672a1f3f
+          - Transaction_Date_Pacific
+        aggregation:
+        - - count
+          - lib/uuid: 52766082-b937-47b1-be03-5dde65c1ea4d
+        source-card-name: Main Sales Reconciliation Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: bar
+    collection_preview: true
+    visualization_settings:
+      graph.dimensions:
+      - Partipicant_ID
+      - Reconciliation_Category
+      graph.series_order_dimension: null
+      graph.series_order: null
+      graph.metrics:
+      - count
+    parameters: []
+  col: 0
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4694
+    target:
+    - dimension
+    - - field
+      - Partipicant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: 1548c464
+    card_id: 4694
+    target:
+    - dimension
+    - - field
+      - Transaction_Date_Pacific
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: 6831c7df
+    card_id: 4694
+    target:
+    - dimension
+    - - field
+      - card_scheme
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: '88871092'
+    card_id: 4694
+    target:
+    - dimension
+    - - field
+      - Reconciliation_Category
+      - base-type: type/Text
+    - stage-number: 0
+  visualization_settings: {}
+  size_y: 6
+  row: 6
+- size_x: 12
+  dashboard_tab_id: 214
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**
+
+      main sales reconciliation tables (SQL)
+
+
+      **summary**
+
+      count
+
+
+      **by**
+
+      partipicant_id, reconciliation_category, transaction_date_pacific:month
+
+
+      **visual**
+
+      stacked bar chart'
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_High-level overview (based on number of aggregations)_stacked
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        breakout:
+        - - field
+          - base-type: type/Text
+            lib/uuid: 8cc87026-3cf8-413f-b279-b68f93a472a3
+          - Partipicant_ID
+        - - field
+          - base-type: type/Text
+            lib/uuid: 309616bc-cc0c-4420-9a0e-a19cd8ea111e
+          - Reconciliation_Category
+        - - field
+          - base-type: type/Date
+            temporal-unit: month
+            lib/uuid: acc013f3-7caa-4e08-839f-006d9bec192b
+          - Transaction_Date_Pacific
+        aggregation:
+        - - count
+          - lib/uuid: 13c8cc12-d7e9-4b61-aca8-a8a21095bf0c
+        source-card-name: Main Sales Reconciliation Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: bar
+    collection_preview: true
+    visualization_settings:
+      graph.dimensions:
+      - Partipicant_ID
+      - Reconciliation_Category
+      graph.series_order_dimension: null
+      graph.series_order: null
+      graph.metrics:
+      - count
+    parameters: []
+  col: 12
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4695
+    target:
+    - dimension
+    - - field
+      - Partipicant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: 1548c464
+    card_id: 4695
+    target:
+    - dimension
+    - - field
+      - Transaction_Date_Pacific
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: 6831c7df
+    card_id: 4695
+    target:
+    - dimension
+    - - field
+      - card_scheme
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: '88871092'
+    card_id: 4695
+    target:
+    - dimension
+    - - field
+      - Reconciliation_Category
+      - base-type: type/Text
+    - stage-number: 0
+  visualization_settings: {}
+  size_y: 6
+  row: 6
+- size_x: 12
+  dashboard_tab_id: 214
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**
+
+      main sales reconciliation (SQL)
+
+
+      **summary**
+
+      sum of charge_amount
+
+
+      **by**
+
+      participant_id, reconciliation_category, transaction_date_pacific:month
+
+
+      **visual**
+
+      bar chart'
+    archived: false
+    collection_position: null
+    table_id: null
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: reconciliation_Time series overview (based on Charge Amount)
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      stages:
+      - lib/type: mbql.stage/mbql
+        breakout:
+        - - field
+          - base-type: type/Text
+            lib/uuid: 1fcea797-68a3-4148-846b-751ccb6f29cc
+          - Partipicant_ID
+        - - field
+          - base-type: type/Text
+            lib/uuid: 7bd07b0f-d1a9-4277-a728-92fc084f9b51
+          - Reconciliation_Category
+        - - field
+          - base-type: type/Date
+            temporal-unit: month
+            lib/uuid: 5407b2f1-dde3-41d4-8fbd-bf17e22c6b0c
+          - Transaction_Date_Pacific
+        aggregation:
+        - - sum
+          - lib/uuid: c6397ee3-783f-438b-84cc-37b450747e5a
+          - - field
+            - base-type: type/Decimal
+              lib/uuid: 6145b8aa-667e-46c3-b12b-d66f99eb49d3
+            - Charge_Amount
+        source-card-name: Main Sales Reconciliation Table (SQL)
+      database: ${ database_id }
+      lib.convert/converted?: true
+    parameter_mappings: []
+    display: bar
+    collection_preview: true
+    visualization_settings:
+      graph.dimensions:
+      - Transaction_Date_Pacific
+      - Reconciliation_Category
+      graph.series_order_dimension: null
+      graph.series_order: null
+      graph.x_axis.labels_enabled: false
+      graph.y_axis.title_text: Charge Amount
+      graph.metrics:
+      - sum
+    parameters: []
+  col: 0
+  parameter_mappings:
+  - parameter_id: f6819e93
+    card_id: 4696
+    target:
+    - dimension
+    - - field
+      - Partipicant_ID
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: 1548c464
+    card_id: 4696
+    target:
+    - dimension
+    - - field
+      - Transaction_Date_Pacific
+      - base-type: type/Date
+    - stage-number: 0
+  - parameter_id: 6831c7df
+    card_id: 4696
+    target:
+    - dimension
+    - - field
+      - card_scheme
+      - base-type: type/Text
+    - stage-number: 0
+  - parameter_id: '88871092'
+    card_id: 4696
+    target:
+    - dimension
+    - - field
+      - Reconciliation_Category
+      - base-type: type/Text
+    - stage-number: 0
+  visualization_settings: {}
+  size_y: 6
+  row: 12
+embedding_type: null
+tabs:
+- id: 214
+  dashboard_id: 287
+  name: 'High-level sales overview '
+  position: 0
+  entity_id: HEOZMTkkYycYG_g2ypHnW
+  created_at: '2026-02-25T23:10:46.797301Z'
+  updated_at: '2026-02-25T23:10:46.797301Z'
+- id: 119
+  dashboard_id: 287
+  name: Summary
+  position: 1
+  entity_id: j03mYgE00zTxsnkMetJiv
+  created_at: '2025-10-10T15:24:24.185463Z'
+  updated_at: '2026-02-25T23:10:46.797301Z'
+- id: 120
+  dashboard_id: 287
+  name: Zero-dollar value sales
+  position: 2
+  entity_id: oujz_kWX-lBGhJ4kwlhJq
+  created_at: '2025-10-10T15:24:24.185463Z'
+  updated_at: '2026-02-25T23:10:46.797301Z'
+- id: 121
+  dashboard_id: 287
+  name: Settled sales
+  position: 3
+  entity_id: a6D-JpuSz0XXbQJZVGS3O
+  created_at: '2025-10-10T15:24:24.185463Z'
+  updated_at: '2026-02-25T23:10:46.797301Z'
+- id: 122
+  dashboard_id: 287
+  name: Unsettled sales
+  position: 4
+  entity_id: 29o8DYxZPDj0GhUSOPLDP
+  created_at: '2025-10-10T15:24:24.185463Z'
+  updated_at: '2026-02-25T23:10:46.797301Z'
+- id: 123
+  dashboard_id: 287
+  name: Declined sales
+  position: 5
+  entity_id: UlBJ7IfF5eK4CzO6japYH
+  created_at: '2025-10-10T15:24:24.185463Z'
+  updated_at: '2026-02-25T23:10:46.797301Z'
+- id: 124
+  dashboard_id: 287
+  name: Settled refunds
+  position: 6
+  entity_id: uQWRPOYYe5X9ix6U99Zis
+  created_at: '2025-10-10T15:24:24.185463Z'
+  updated_at: '2026-02-25T23:10:46.797301Z'
+- id: 125
+  dashboard_id: 287
+  name: Unsettled refunds
+  position: 7
+  entity_id: eDqr6FInrKbHzSYy0jlzP
+  created_at: '2025-10-10T15:24:24.185463Z'
+  updated_at: '2026-02-25T23:10:46.797301Z'
+enable_embedding: false
+collection_id: ${ collection_id }
+show_in_getting_started: false
+name: ${ dashboard_name | tojson }
+width: full
+caveats: null
+embedding_params: null
+cache_ttl: null
+position: null
+parameters:
+- name: Agency
+  slug: agency
+  id: f6819e93
+  type: string/=
+  sectionId: string
+  values_source_type: card
+  values_source_config:
+    value_field:
+    - field
+    - Partipicant_ID
+    - base-type: type/Text
+    card_name: Main Sales Reconciliation Table (SQL)
+- name: Date
+  slug: date
+  id: f66d760a
+  type: date/all-options
+  sectionId: date
+  default: past1months
+- name: Journey Date
+  slug: journey_date
+  id: 1548c464
+  type: date/all-options
+  sectionId: date
+  default: past1months
+- name: Req. for Settlement Date
+  slug: req._for_settlement_date
+  id: 96ce9265
+  type: date/all-options
+  sectionId: date
+  default: past1months
+- name: Settlement Date (Elavon)
+  slug: settlement_date_(elavon)
+  id: 6b4ad0b7
+  type: date/all-options
+  sectionId: date
+  default: past1months
+- name: Payment Date (Elavon)
+  slug: payment_date_(elavon)
+  id: ead38f4e
+  type: date/all-options
+  sectionId: date
+  default: past1months
+- name: Scheme (card network)
+  slug: scheme_(card_network)
+  id: 6831c7df
+  type: string/=
+  sectionId: string
+- name: Recon. category
+  slug: recon._category
+  id: '88871092'
+  type: string/=
+  sectionId: string
+auto_apply_filters: true
+points_of_interest: null
+supporting_cards:
+- description: null
+  archived: false
+  collection_position: null
+  table_id: null
+  can_run_adhoc_query: true
+  embedding_type: null
+  creator:
+    email: akos.matzon@rebelgroup.com
+    first_name: Akos
+    last_login: '2026-06-24T13:16:18.673885Z'
+    is_qbnewb: false
+    is_superuser: true
+    id: 101
+    last_name: Matzon
+    tenant_id: null
+    date_joined: '2023-05-24T21:40:12.710732Z'
+    common_name: Akos Matzon
+  database_id: ${ database_id }
+  enable_embedding: false
+  collection_id: ${ collection_id }
+  query_type: native
+  name: All Settlements Table (SQL)
+  last_query_start: '2026-07-24T19:49:22.697831Z'
+  dashboard_count: 0
+  dashboard: null
+  type: question
+  average_query_time: 11188.491803278688
+  can_restore: false
+  embedding_params: null
+  cache_ttl: null
+  dataset_query:
+    lib/type: mbql/query
+    database: ${ database_id }
+    stages:
+    - lib/type: mbql.stage/native
+      native: "WITH all_settlements AS (\n    SELECT\n    CASE\n      WHEN settlement_type\
+        \ = 'DEBIT' THEN CONCAT(retrieval_reference_number, 'Sales')\n      WHEN settlement_type\
+        \ = 'CREDIT' THEN CONCAT(retrieval_reference_number, 'Refund')\n    END AS\
+        \ Retrieval_Reference_Number____Sales_Refund_,\n    participant_id,\n    customer_id,\n\
+        \    aggregation_id,\n    retrieval_reference_number,\n    settlement_type,\n\
+        \    TIMESTAMP_TRUNC(record_updated_timestamp_utc, DAY, 'America/Los_Angeles')\
+        \ AS record_updated_timestamp_utc,\n    settlement_status,\n    SUM(transaction_amount)\
+        \ AS sum\n  FROM\n    `mart_payments.fct_payments_settlements`\n  WHERE\n\
+        \    aggregation_id IS NOT NULL\n    AND aggregation_id <> ''\n    AND retrieval_reference_number\
+        \ IS NOT NULL\n    AND retrieval_reference_number <> ''\n    AND record_updated_timestamp_utc\
+        \ >= TIMESTAMP('2024-01-01 00:00:00-08:00')\n\n\n  GROUP BY\n    Retrieval_Reference_Number____Sales_Refund_,\n\
+        \    participant_id,\n    customer_id,\n    aggregation_id,\n    retrieval_reference_number,\n\
+        \    settlement_type,\n    record_updated_timestamp_utc,\n    settlement_status\n\
+        ),\n\nall_deposits AS (\n  SELECT\n    purch_id,\n    SUM(amount) AS amount,\n\
+        \    settlement_date,\n    payment_date,\n    CASE\n      WHEN amount > 0\
+        \ THEN CONCAT(purch_id, 'Sales')\n      WHEN amount < 0 THEN CONCAT(purch_id,\
+        \ 'Refund')\n    END AS Purch_ID____Sales_Refund_\n  FROM\n    `mart_payments.fct_payments_deposit_transactions`\n\
+        \  WHERE\n    purch_id IS NOT NULL\n    AND purch_id <> ''\n    \n    GROUP\
+        \ BY\n    Purch_ID____Sales_Refund_,\n    purch_id,\n    settlement_date,\n\
+        \    payment_date\n)\n\n\nSELECT\n  st.participant_id AS Participant_ID,\n\
+        \  st.retrieval_reference_number AS RRN,\n  DATE(st.record_updated_timestamp_utc)\
+        \ AS Requested_for_Settlement_Date,\n  st.settlement_type AS Settlement_Type,\n\
+        \  st.settlement_status AS Settlement_Status,\n  st.sum AS Requested_for_Settlement_Amount,\n\
+        \  \n  d.purch_id AS Elavon_Purch_ID,\n  d.amount AS Elavon_Amount,\n  d.settlement_date\
+        \ AS Elavon_Settlement_Date,\n  d.payment_date AS Elavon_Payment_Date\n\n\
+        FROM\n  all_settlements st\n\nLEFT JOIN\n  all_deposits d ON st.Retrieval_Reference_Number____Sales_Refund_\
+        \ = d.Purch_ID____Sales_Refund_\n  \nORDER BY\n  Requested_for_Settlement_Date\
+        \ ASC\n--LIMIT\n--  1048575"
+  parameter_mappings: []
+  can_manage_db: false
+  display: table
+  collection_preview: false
+  last-edit-info:
+    id: 107
+    email: christian.suyat@dot.ca.gov
+    first_name: Christian
+    last_name: Suyat
+    timestamp: '2026-04-23T16:57:40.063735Z'
+  visualization_settings:
+    table.pivot_column: Settlement_Type
+    table.cell_column: Settlement_Amount
+  collection:
+    authority_level: null
+    description: central
+    archived: false
+    slug: littlepay_to_elavon_reconciliation__contactless_only_
+    archive_operation_id: null
+    name: LittlePay to Elavon reconciliation (contactless only)
+    is_remote_synced: false
+    personal_owner_id: null
+    type: null
+    is_sample: false
+    id: 281
+    archived_directly: null
+    entity_id: GOhIp-TCl2x2NDMUtkqQq
+    location: /23/173/
+    namespace: null
+    is_personal: false
+    created_at: '2024-07-29T21:02:57.764657Z'
+  parameters: []
+  parameter_usage_count: 0
+  can_delete: false
+- description: null
+  archived: false
+  collection_position: null
+  table_id: null
+  can_run_adhoc_query: true
+  embedding_type: null
+  creator:
+    email: akos.matzon@rebelgroup.com
+    first_name: Akos
+    last_login: '2026-06-24T13:16:18.673885Z'
+    is_qbnewb: false
+    is_superuser: true
+    id: 101
+    last_name: Matzon
+    tenant_id: null
+    date_joined: '2023-05-24T21:40:12.710732Z'
+    common_name: Akos Matzon
+  database_id: ${ database_id }
+  enable_embedding: false
+  collection_id: ${ collection_id }
+  query_type: native
+  name: Main Refunds Reconciliation Table (SQL)
+  last_query_start: '2026-07-16T22:32:49.840481Z'
+  dashboard_count: 0
+  dashboard: null
+  type: question
+  average_query_time: 1601.1444444444444
+  can_restore: false
+  embedding_params: null
+  cache_ttl: null
+  dataset_query:
+    lib/type: mbql/query
+    database: ${ database_id }
+    stages:
+    - lib/type: mbql.stage/native
+      native: "WITH refund_settlements AS (\n    SELECT\n    CASE\n      WHEN settlement_type\
+        \ = 'DEBIT' THEN CONCAT(retrieval_reference_number, 'Sales')\n      WHEN settlement_type\
+        \ = 'CREDIT' THEN CONCAT(retrieval_reference_number, 'Refund')\n    END AS\
+        \ Retrieval_Reference_Number____Sales_Refund_,\n    participant_id,\n    customer_id,\n\
+        \    aggregation_id,\n    retrieval_reference_number,\n    settlement_type,\n\
+        \    TIMESTAMP_TRUNC(record_updated_timestamp_utc, DAY, 'America/Los_Angeles')\
+        \ AS record_updated_timestamp_utc,\n    settlement_status,\n    SUM(transaction_amount)\
+        \ AS sum\n  FROM\n    `mart_payments.fct_payments_settlements`\n  WHERE\n\
+        \    aggregation_id IS NOT NULL\n    AND aggregation_id <> ''\n    AND retrieval_reference_number\
+        \ IS NOT NULL\n    AND retrieval_reference_number <> ''\n    AND record_updated_timestamp_utc\
+        \ >= TIMESTAMP('2024-01-01 00:00:00-08:00')\n    AND settlement_type = \"\
+        CREDIT\"\n\n  GROUP BY\n    Retrieval_Reference_Number____Sales_Refund_,\n\
+        \    participant_id,\n    customer_id,\n    aggregation_id,\n    retrieval_reference_number,\n\
+        \    settlement_type,\n    record_updated_timestamp_utc,\n    settlement_status\n\
+        ),\n\nrefund_deposits AS (\n  SELECT\n    purch_id,\n    SUM(amount) AS amount,\n\
+        \    settlement_date,\n    payment_date,\n    CASE\n      WHEN amount > 0\
+        \ THEN CONCAT(purch_id, 'Sales')\n      WHEN amount < 0 THEN CONCAT(purch_id,\
+        \ 'Refund')\n    END AS Purch_ID____Sales_Refund_\n  FROM\n    `mart_payments.fct_payments_deposit_transactions`\n\
+        \  WHERE\n    purch_id IS NOT NULL\n    AND purch_id <> ''\n    AND amount\
+        \ < 0\n    \n  GROUP BY\n    Purch_ID____Sales_Refund_,\n    purch_id,\n \
+        \   settlement_date,\n    payment_date\n)\n\n\nSELECT\n  st.participant_id\
+        \ AS Participant_ID,\n  st.retrieval_reference_number AS RRN,\n  DATE(st.record_updated_timestamp_utc)\
+        \ AS Requested_for_Settlement_Date,\n  st.settlement_type AS Settlement_Type,\n\
+        \  st.settlement_status AS Settlement_Status,\n  st.sum AS Requested_for_Settlement_Amount,\n\
+        \  \n  d.purch_id AS Elavon_Purch_ID,\n  d.amount AS Elavon_Amount,\n  d.settlement_date\
+        \ AS Elavon_Settlement_Date,\n  d.payment_date AS Elavon_Payment_Date\n\n\
+        FROM\n  refund_settlements st\n\nLEFT JOIN\n  refund_deposits d ON st.Retrieval_Reference_Number____Sales_Refund_\
+        \ = d.Purch_ID____Sales_Refund_\n  \nORDER BY\n  Requested_for_Settlement_Date\
+        \ ASC\n--LIMIT\n--  1048575"
+  parameter_mappings: []
+  can_manage_db: false
+  display: table
+  collection_preview: false
+  last-edit-info:
+    id: 107
+    email: christian.suyat@dot.ca.gov
+    first_name: Christian
+    last_name: Suyat
+    timestamp: '2026-04-23T16:58:09.590101Z'
+  visualization_settings:
+    table.pivot_column: Settlement_Type
+    table.cell_column: Settlement_Amount
+  collection:
+    authority_level: null
+    description: central
+    archived: false
+    slug: littlepay_to_elavon_reconciliation__contactless_only_
+    archive_operation_id: null
+    name: LittlePay to Elavon reconciliation (contactless only)
+    is_remote_synced: false
+    personal_owner_id: null
+    type: null
+    is_sample: false
+    id: 281
+    archived_directly: null
+    entity_id: GOhIp-TCl2x2NDMUtkqQq
+    location: /23/173/
+    namespace: null
+    is_personal: false
+    created_at: '2024-07-29T21:02:57.764657Z'
+  parameters: []
+  parameter_usage_count: 0
+  can_delete: false
+- description: null
+  archived: false
+  collection_position: null
+  table_id: null
+  can_run_adhoc_query: true
+  embedding_type: null
+  creator:
+    email: akos.matzon@rebelgroup.com
+    first_name: Akos
+    last_login: '2026-06-24T13:16:18.673885Z'
+    is_qbnewb: false
+    is_superuser: true
+    id: 101
+    last_name: Matzon
+    tenant_id: null
+    date_joined: '2023-05-24T21:40:12.710732Z'
+    common_name: Akos Matzon
+  database_id: ${ database_id }
+  enable_embedding: false
+  collection_id: ${ collection_id }
+  query_type: native
+  name: Main Sales Reconciliation Table (SQL)
+  last_query_start: '2026-07-24T20:33:33.097796Z'
+  dashboard_count: 0
+  dashboard: null
+  type: question
+  average_query_time: 13494.40353982301
+  can_restore: false
+  embedding_params: null
+  cache_ttl: null
+  dataset_query:
+    lib/type: mbql/query
+    database: ${ database_id }
+    stages:
+    - lib/type: mbql.stage/native
+      native: "WITH base_sales AS (\n  SELECT\n    participant_id,\n    card_scheme,\n\
+        \    bin,\n    micropayment_id,\n    aggregation_id,\n    principal_customer_id,\n\
+        \    charge_amount,\n    nominal_amount,\n    transaction_date_pacific,\n\
+        \    CONCAT(aggregation_id, 'Sales') AS Aggregation_ID____Sales_\n  FROM\n\
+        \    `mart_payments.fct_payments_rides_v2`\n  WHERE\n    transaction_date_pacific\
+        \ > DATE('2023-12-31')\n),\n\naggregated_sales AS (\n  SELECT\n    aggregation_id,\n\
+        \    participant_id,\n    card_scheme,\n    bin,\n    principal_customer_id,\n\
+        \    Aggregation_ID____Sales_,\n    SUM(nominal_amount) AS sum,\n    SUM(charge_amount)\
+        \ AS sum_2,\n    MAX(DATE_TRUNC(transaction_date_pacific, DAY)) AS max,\n\
+        \    COUNT(DISTINCT micropayment_id) AS count\n  FROM\n    base_sales\n  GROUP\
+        \ BY\n    aggregation_id,\n    card_scheme,\n    bin,\n    participant_id,\n\
+        \    principal_customer_id,\n    Aggregation_ID____Sales_\n),\n\nsettlements\
+        \ AS (\n  SELECT\n    CASE\n      WHEN settlement_type = 'DEBIT' THEN CONCAT(aggregation_id,\
+        \ 'Sales')\n      WHEN settlement_type = 'CREDIT' THEN CONCAT(aggregation_id,\
+        \ 'Refund')\n    END AS Aggregation_ID____Sales_Refund_,\n    CASE\n     \
+        \ WHEN settlement_type = 'DEBIT' THEN CONCAT(retrieval_reference_number, 'Sales')\n\
+        \      WHEN settlement_type = 'CREDIT' THEN CONCAT(retrieval_reference_number,\
+        \ 'Refund')\n    END AS Retrieval_Reference_Number____Sales_Refund_,\n   \
+        \ participant_id,\n    customer_id,\n    aggregation_id,\n    retrieval_reference_number,\n\
+        \    settlement_type,\n    TIMESTAMP_TRUNC(record_updated_timestamp_utc, DAY,\
+        \ 'America/Los_Angeles') AS record_updated_timestamp_utc,\n    settlement_status,\n\
+        \    SUM(transaction_amount) AS sum\n  FROM\n    `mart_payments.fct_payments_settlements`\n\
+        \  WHERE\n    aggregation_id IS NOT NULL\n    AND aggregation_id <> ''\n \
+        \   AND retrieval_reference_number IS NOT NULL\n    AND retrieval_reference_number\
+        \ <> ''\n    AND record_updated_timestamp_utc >= TIMESTAMP('2024-01-01 00:00:00-08:00')\n\
+        \  GROUP BY\n    Aggregation_ID____Sales_Refund_,\n    Retrieval_Reference_Number____Sales_Refund_,\n\
+        \    participant_id,\n    customer_id,\n    aggregation_id,\n    retrieval_reference_number,\n\
+        \    settlement_type,\n    record_updated_timestamp_utc,\n    settlement_status\n\
+        ),\n\ndeposits AS (\n  SELECT\n    purch_id,\n    SUM(amount) AS amount,\n\
+        \    settlement_date,\n    payment_date,\n    CASE\n      WHEN amount > 0\
+        \ THEN CONCAT(purch_id, 'Sales')\n      WHEN amount < 0 THEN CONCAT(purch_id,\
+        \ 'Refund')\n    END AS Purch_ID____Sales_Refund_\n  FROM\n    `mart_payments.fct_payments_deposit_transactions`\n\
+        \  WHERE\n    purch_id IS NOT NULL\n    AND purch_id <> ''\n  \n  GROUP BY\n\
+        \    Purch_ID____Sales_Refund_,\n    purch_id,\n    settlement_date,\n   \
+        \ payment_date\n),\n\nauthorisation AS (\n  SELECT\n    aggregation_id,\n\
+        \    latest_authorisation_status\n  FROM\n    `mart_payments.fct_payments_aggregations`\n\
+        )\n\nSELECT\n  s.participant_id AS Partipicant_ID,\n  s.card_scheme,\n  s.bin,\n\
+        \  s.principal_customer_id AS Principal_Customer_ID,\n  s.aggregation_id AS\
+        \ Aggregation_ID,\n  st.retrieval_reference_number AS RRN,\n  \n  s.count\
+        \ AS Micropayments_in_Aggregation,\n  s.max AS Transaction_Date_Pacific,\n\
+        \  s.sum AS Nominal_Amount,\n  s.sum_2 AS Charge_Amount,\n  \n  DATE(st.record_updated_timestamp_utc)\
+        \ AS Requested_for_Settlement_Date,\n  st.settlement_type AS Settlement_Type,\n\
+        \  st.settlement_status AS Settlement_Status,\n  st.sum AS Requested_for_Settlement_Amount,\n\
+        \  \n  d.purch_id AS Elavon_Purch_ID,\n  d.amount AS Elavon_Amount,\n  d.settlement_date\
+        \ AS Elavon_Settlement_Date,\n  d.payment_date AS Elavon_Payment_Date,\n \
+        \ \n  l.latest_authorisation_status,\n  \n  CASE\n    WHEN s.sum_2 = 0 THEN\
+        \ 'Zero-dollar value sales'\n    WHEN s.sum_2 > 0 AND st.settlement_status\
+        \ = 'SETTLED' AND d.purch_id IS NOT NULL AND d.purch_id <> '' THEN 'Settled\
+        \ non-zero sales (with Elavon match)'\n    WHEN s.sum_2 > 0 AND st.settlement_status\
+        \ = 'SETTLED' AND (d.purch_id IS NULL OR d.purch_id = '') THEN 'Settled non-zero\
+        \ sales (no Elavon match)'\n    WHEN s.sum_2 > 0 AND (l.latest_authorisation_status\
+        \ IS NULL OR l.latest_authorisation_status NOT IN ('LOST','DECLINED','UNAVAILABLE','UNRECOVERABLE','INVALID'))\
+        \ AND (st.settlement_status IS NULL OR st.settlement_status <> 'SETTLED')\
+        \ THEN 'Unsettled non-zero sales'\n    WHEN l.latest_authorisation_status\
+        \ IS NOT NULL AND l.latest_authorisation_status <> '' AND l.latest_authorisation_status\
+        \ NOT IN ('AUTHORISED', 'VERIFIED') THEN 'Declined sales'\n    ELSE 'UNKNOWN'\n\
+        \  END AS Reconciliation_Category\n\nFROM\n  aggregated_sales s\n\nLEFT JOIN\n\
+        \  settlements st ON s.Aggregation_ID____Sales_ = st.Aggregation_ID____Sales_Refund_\n\
+        \nLEFT JOIN\n  deposits d ON st.Retrieval_Reference_Number____Sales_Refund_\
+        \ = d.Purch_ID____Sales_Refund_\n  \nLEFT JOIN\n  authorisation l ON s.aggregation_id\
+        \ = l.aggregation_id  \n  \n  \nORDER BY\n  Transaction_Date_Pacific ASC\n\
+        --LIMIT\n--  1048575\n"
+  parameter_mappings: []
+  can_manage_db: false
+  display: table
+  collection_preview: false
+  last-edit-info:
+    id: 107
+    email: christian.suyat@dot.ca.gov
+    first_name: Christian
+    last_name: Suyat
+    timestamp: '2026-04-23T16:58:27.64037Z'
+  visualization_settings:
+    table.pivot_column: Settlement_Type
+    table.cell_column: Micropayments_in_Aggregation
+  collection:
+    authority_level: null
+    description: central
+    archived: false
+    slug: littlepay_to_elavon_reconciliation__contactless_only_
+    archive_operation_id: null
+    name: LittlePay to Elavon reconciliation (contactless only)
+    is_remote_synced: false
+    personal_owner_id: null
+    type: null
+    is_sample: false
+    id: 281
+    archived_directly: null
+    entity_id: GOhIp-TCl2x2NDMUtkqQq
+    location: /23/173/
+    namespace: null
+    is_personal: false
+    created_at: '2024-07-29T21:02:57.764657Z'
+  parameters: []
+  parameter_usage_count: 31
+  can_delete: false
