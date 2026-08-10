@@ -1,0 +1,2720 @@
+description: null
+archived: false
+collection_position: 3
+dashcards:
+- size_x: 24
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '#### - Journeys by Form Factor'
+  size_y: 1
+  row: 71
+- size_x: 24
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '#### - Refunds'
+  size_y: 1
+  row: 122
+- size_x: 24
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      dataset_query: {}
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: '#### - Enrollment'
+  size_y: 1
+  row: 171
+- size_x: 24
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  card:
+    description: 'data: fct payments rides v2'
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_enghouse") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: (Enghouse)contactless_All Journeys Data
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      database: ${ database_id }
+      stages:
+      - lib/type: mbql.stage/mbql
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_enghouse") }
+    parameter_mappings: []
+    display: table
+    collection_preview: true
+    visualization_settings:
+      table.cell_column: charge_amount
+      table.columns:
+      - enabled: true
+        fieldRef:
+        - field
+        - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "route_short_name") }
+        - null
+        name: route_short_name
+      - enabled: true
+        fieldRef:
+        - field
+        - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "route_long_name") }
+        - null
+        name: route_long_name
+      - name: masked_pan
+        field_ref:
+        - field
+        - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "masked_pan") }
+        - null
+        enabled: true
+      - name: operator_id
+        enabled: true
+      - name: id
+        enabled: true
+      - name: ticket_id
+        enabled: true
+      - name: station_name
+        enabled: true
+      - name: amount
+        enabled: true
+      - name: clearing_id
+        enabled: true
+      - name: reason
+        enabled: true
+      - name: tap_id
+        enabled: true
+      - name: ticket_type
+        enabled: true
+      - name: created_dttm
+        enabled: true
+      - name: line
+        enabled: true
+      - name: start_station
+        enabled: true
+      - name: end_station
+        enabled: true
+      - name: start_dttm
+        enabled: true
+      - name: end_dttm
+        enabled: true
+      - name: ticket_code
+        enabled: true
+      - name: mapping_terminal_id
+        enabled: true
+      - name: mapping_merchant_id
+        enabled: true
+      - name: terminal
+        enabled: true
+      - name: token
+        enabled: true
+      - name: server_date
+        enabled: true
+      - name: terminal_date
+        enabled: true
+      - name: tx_number
+        enabled: true
+      - name: tx_status
+        enabled: true
+      - name: payment_reference
+        enabled: true
+      - name: terminal_spdh_code
+        enabled: true
+      - name: denylist_version
+        enabled: true
+      - name: currency
+        enabled: true
+      - name: par
+        enabled: true
+      - name: fare_mode
+        enabled: true
+      - name: fare_type
+        enabled: true
+      - name: fare_value
+        enabled: true
+      - name: fare_description
+        enabled: true
+      - name: fare_linked_id
+        enabled: true
+      - name: gps_longitude
+        enabled: true
+      - name: gps_latitude
+        enabled: true
+      - name: gps_altitude
+        enabled: true
+      - name: vehicle_public_number
+        enabled: true
+      - name: vehicle_name
+        enabled: true
+      - name: stop_id
+        enabled: true
+      - name: stop_name
+        enabled: true
+      - name: platform_id
+        enabled: true
+      - name: platform_name
+        enabled: true
+      - name: zone_id
+        enabled: true
+      - name: zone_name
+        enabled: true
+      - name: line_public_number
+        enabled: true
+      - name: line_name
+        enabled: true
+      - name: line_direction
+        enabled: true
+      - name: trip_public_number
+        enabled: true
+      - name: trip_name
+        enabled: true
+      - name: service_public_number
+        enabled: true
+      - name: service_name
+        enabled: true
+      - name: driver_id
+        enabled: true
+      - name: organization_name
+        enabled: true
+      - name: organization_source_record_id
+        enabled: true
+      table.pivot_column: adjustment_id
+    parameters: []
+  col: 0
+  parameter_mappings:
+  - parameter_id: c3d3e1b
+    card_id: 6553
+    target:
+    - dimension
+    - - field
+      - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "terminal_date") }
+      - base-type: type/DateTimeWithLocalTZ
+    - stage-number: 0
+  visualization_settings: {}
+  size_y: 6
+  row: 180
+- size_x: 16
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: v2 payments reliability weekly unlabeled routes
+
+
+      **filter**: participant ID is {agency name}'
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.v2_payments_reliability_weekly_unlabeled_routes_enghouse") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: (Enghouse)contactless_Journeys with Unlabeled Routes
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      database: ${ database_id }
+      stages:
+      - lib/type: mbql.stage/mbql
+        source-table: ${ get_table_id(database_id, "mart_payments.v2_payments_reliability_weekly_unlabeled_routes_enghouse") }
+        filters:
+        - - '='
+          - lib/uuid: 019b08d0-3945-4922-bd20-57b0025f0897
+          - - field
+            - lib/uuid: 4debf001-bb48-4a91-b746-77ca6c9095bb
+              effective-type: type/Text
+              base-type: type/Text
+            - ${ get_field_id(database_id, "mart_payments.v2_payments_reliability_weekly_unlabeled_routes_enghouse", "operator_id") }
+          - '278'
+    parameter_mappings: []
+    display: line
+    collection_preview: true
+    visualization_settings:
+      graph.dimensions:
+      - week_start
+      graph.series_order_dimension: null
+      graph.series_order: null
+      graph.y_axis.auto_split: false
+      graph.x_axis.scale: timeseries
+      graph.metrics:
+      - total_unlabeled_rides
+      - n_all_rides
+    parameters: []
+  col: 8
+  parameter_mappings:
+  - parameter_id: c3d3e1b
+    card_id: 6565
+    target:
+    - dimension
+    - - field
+      - ${ get_field_id(database_id, "mart_payments.v2_payments_reliability_weekly_unlabeled_routes_enghouse", "week_start") }
+      - base-type: type/DateTime
+    - stage-number: 0
+  visualization_settings: {}
+  size_y: 6
+  row: 164
+- size_x: 16
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: fct payments rides v2
+
+
+      **summary**: sum of charge amount by route short name
+
+
+      **sort**: sum of charge amount
+
+
+      **visual**: bar'
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_enghouse") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: (Enghouse)contactless_Total Revenue by Route
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      database: ${ database_id }
+      stages:
+      - lib/type: mbql.stage/mbql
+        breakout:
+        - - field
+          - lib/uuid: c6ad58fc-2d93-464d-8d5d-88e7e466e297
+            effective-type: type/Text
+            base-type: type/Text
+          - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "line_name") }
+        aggregation:
+        - - sum
+          - lib/uuid: a16a272c-161e-4ec4-870b-772ca5a21ccf
+          - - field
+            - lib/uuid: a503c42b-0962-4650-94d7-8203a0c02a81
+              effective-type: type/Decimal
+              base-type: type/Decimal
+            - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "amount") }
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_enghouse") }
+        order-by:
+        - - desc
+          - lib/uuid: 3d5c8548-e296-4f38-beff-3e439ca7f8e6
+          - - aggregation
+            - effective-type: type/Decimal
+              lib/uuid: 10ed4409-39a1-44f7-961c-23831cdd68dc
+              base-type: type/Decimal
+              lib/source-name: sum
+            - a16a272c-161e-4ec4-870b-772ca5a21ccf
+    parameter_mappings: []
+    display: bar
+    collection_preview: true
+    visualization_settings:
+      graph.x_axis.title_text: Route
+      graph.y_axis.title_text: Total Revenue
+      graph.dimensions:
+      - line
+      graph.x_axis.scale: ordinal
+      graph.metrics:
+      - sum
+    parameters: []
+  col: 8
+  parameter_mappings:
+  - parameter_id: c3d3e1b
+    card_id: 6562
+    target:
+    - dimension
+    - - field
+      - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "terminal_date") }
+      - base-type: type/DateTimeWithLocalTZ
+    - stage-number: 0
+  visualization_settings: {}
+  size_y: 6
+  row: 109
+- size_x: 16
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: fct payments rides v2
+
+
+      **summary**: count by on transactions date time pacific: week
+
+
+      **visual**: bar'
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_enghouse") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: (Enghouse)contactless_Total Journey Count, Grouped by Week
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      database: ${ database_id }
+      stages:
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - count
+          - lib/uuid: f21d9a74-f60b-45e0-bf8c-582fe6b80666
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_enghouse") }
+        breakout:
+        - - field
+          - base-type: type/DateTimeWithLocalTZ
+            lib/uuid: 995953aa-1084-4d65-a29e-67ee4fd4b9d9
+            effective-type: type/DateTimeWithLocalTZ
+            temporal-unit: week
+          - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "terminal_date") }
+    parameter_mappings: []
+    display: bar
+    collection_preview: true
+    visualization_settings:
+      graph.y_axis.title_text: Number of Journeys
+      graph.x_axis.title_text: Week
+      graph.dimensions:
+      - terminal_date
+      graph.x_axis.scale: timeseries
+      graph.metrics:
+      - count
+    parameters: []
+  col: 8
+  parameter_mappings:
+  - parameter_id: c3d3e1b
+    card_id: 6561
+    target:
+    - dimension
+    - - field
+      - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "terminal_date") }
+      - base-type: type/DateTimeWithLocalTZ
+    - stage-number: 0
+  visualization_settings: {}
+  size_y: 6
+  row: 12
+- size_x: 16
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: fct payments rides v2
+
+
+      **summary**: count by on location name
+
+
+      **sort**: count
+
+
+      **visual**: row bar chart
+
+
+      '
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_enghouse") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: (Enghouse)contactless_Number of Journeys by Origin Location
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      database: ${ database_id }
+      stages:
+      - aggregation:
+        - - count
+          - lib/uuid: 69ec30fe-bf03-4173-8a77-1e9b4cb76989
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_enghouse") }
+        lib/type: mbql.stage/mbql
+        breakout:
+        - - field
+          - effective-type: type/Text
+            lib/uuid: d4517c78-d3c1-49e8-99f7-7a8fbe62b6b0
+            base-type: type/Text
+          - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "stop_name") }
+        order-by:
+        - - desc
+          - lib/uuid: 5f29a529-f69a-4a64-ae3b-0a63954f7765
+          - - aggregation
+            - base-type: type/Integer
+              effective-type: type/Integer
+              lib/uuid: eeadee88-4397-426b-ab96-335b5021b26a
+              lib/source-name: count
+            - 69ec30fe-bf03-4173-8a77-1e9b4cb76989
+    parameter_mappings: []
+    display: row
+    collection_preview: true
+    visualization_settings:
+      graph.dimensions:
+      - station_name
+      series_settings:
+        count:
+          title: Count
+      graph.x_axis.title_text: Location
+      graph.metrics:
+      - count
+    parameters: []
+  col: 8
+  parameter_mappings:
+  - parameter_id: c3d3e1b
+    card_id: 6557
+    target:
+    - dimension
+    - - field
+      - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "terminal_date") }
+      - base-type: type/DateTimeWithLocalTZ
+    - stage-number: 0
+  visualization_settings: {}
+  size_y: 6
+  row: 91
+- size_x: 16
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: fct payments rides v2
+
+
+      **summary**:  count
+
+
+      **visual**: number'
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_enghouse") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: (Enghouse)contactless_Total Journey Count
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      database: ${ database_id }
+      stages:
+      - lib/type: mbql.stage/mbql
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_enghouse") }
+        aggregation:
+        - - count
+          - lib/uuid: c0a9417c-c46b-4d98-a9b2-24551ffeddb6
+    parameter_mappings: []
+    display: scalar
+    collection_preview: true
+    visualization_settings: {}
+    parameters: []
+  col: 8
+  parameter_mappings:
+  - parameter_id: c3d3e1b
+    card_id: 6556
+    target:
+    - dimension
+    - - field
+      - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "terminal_date") }
+      - base-type: type/DateTimeWithLocalTZ
+    - stage-number: 0
+  visualization_settings: {}
+  size_y: 3
+  row: 9
+- size_x: 16
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: fct payments rides v2
+
+
+      **summary**: count by route short name
+
+
+      **sort**: count
+
+
+      **visual**: bar'
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_enghouse") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: (Enghouse)contactless_Total Journey Count by Route
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      database: ${ database_id }
+      stages:
+      - aggregation:
+        - - count
+          - lib/uuid: 83029f47-1e8a-479e-b6bc-57a6b56bafa6
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_enghouse") }
+        lib/type: mbql.stage/mbql
+        breakout:
+        - - field
+          - lib/uuid: 2deff920-d043-463b-83cb-da28b367b603
+            effective-type: type/Text
+            base-type: type/Text
+          - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "line_name") }
+        order-by:
+        - - asc
+          - lib/uuid: 38840820-6df1-4f4b-83e7-b19b0abdd0d1
+          - - aggregation
+            - base-type: type/Integer
+              effective-type: type/Integer
+              lib/uuid: 26444cec-2320-49e1-8021-429a9defb5e8
+              lib/source-name: count
+            - 83029f47-1e8a-479e-b6bc-57a6b56bafa6
+    parameter_mappings: []
+    display: bar
+    collection_preview: true
+    visualization_settings:
+      graph.dimensions:
+      - line
+      graph.x_axis.title_text: Route
+      graph.y_axis.title_text: Number of Journeys
+      series_settings:
+        complete_variable_fare:
+          title: Tap On/Off
+        flat_fare:
+          title: Single Tap
+        pending_charge_fare:
+          title: Tap On, No Tap Off
+      stackable.stack_type: stacked
+      graph.x_axis.axis_enabled: rotate-90
+      graph.x_axis.scale: ordinal
+      graph.metrics:
+      - count
+    parameters: []
+  col: 8
+  parameter_mappings:
+  - parameter_id: c3d3e1b
+    card_id: 6566
+    target:
+    - dimension
+    - - field
+      - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "terminal_date") }
+      - base-type: type/DateTimeWithLocalTZ
+    - stage-number: 0
+  visualization_settings: {}
+  size_y: 6
+  row: 18
+- size_x: 24
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '#### - Raw Data Tables'
+  size_y: 1
+  row: 178
+- size_x: 24
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '#### - Revenue Summary'
+  size_y: 1
+  row: 98
+- size_x: 24
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '## Data Tables'
+  size_y: 1
+  row: 179
+- size_x: 16
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: fct payments settlements
+
+
+      **summary**: sum of transaction amount
+
+
+      **visual**:  number'
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_payments_settlements_enghouse") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: (Enghouse)contactless_Total Revenue
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      database: ${ database_id }
+      stages:
+      - lib/type: mbql.stage/mbql
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_settlements_enghouse") }
+        aggregation:
+        - - sum
+          - lib/uuid: c64f20eb-e6ad-44ad-9768-934532f1b82d
+          - - field
+            - lib/uuid: 97b8e86f-6f22-49dd-afde-447155b28cb8
+              effective-type: type/Decimal
+              base-type: type/Decimal
+            - ${ get_field_id(database_id, "mart_payments.fct_payments_settlements_enghouse", "amount") }
+    parameter_mappings: []
+    display: scalar
+    collection_preview: true
+    visualization_settings:
+      column_settings: {}
+    parameters: []
+  col: 8
+  parameter_mappings:
+  - parameter_id: c3d3e1b
+    card_id: 6555
+    target:
+    - dimension
+    - - field
+      - ${ get_field_id(database_id, "mart_payments.fct_payments_settlements_enghouse", "timestamp") }
+      - base-type: type/DateTimeWithLocalTZ
+    - stage-number: 0
+  visualization_settings: {}
+  size_y: 3
+  row: 99
+- size_x: 8
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '**Total Revenue by Day**
+
+
+      Total revenue by day for the selected time period'
+  size_y: 6
+  row: 102
+- size_x: 24
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '#### - Revenue by Route'
+  size_y: 1
+  row: 108
+- size_x: 24
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      dataset_query: {}
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: '## Cal-ITP Benefits'
+  size_y: 1
+  row: 170
+- size_x: 24
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      dataset_query: {}
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: '#### Product Codes
+
+
+      - `FULL FARE` indicates that no discount was applied.
+
+      - `CAPPED` indicates that a cap-related discount was applied.
+
+      - `TRANSFER` indicates that a transfer discount was applied.
+
+      - `REGIONAL CAP` or `REGIONAL TRANSFER` indicates that one of the above discounts
+      were applied between different regional agencies.
+
+      - `DISCOUNTED` indicates that the customer was enrolled in Cal-ITP Benefits,
+      and a corresponding discount was applied.'
+  size_y: 4
+  row: 25
+- size_x: 24
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '## Reliability'
+  size_y: 1
+  row: 162
+- size_x: 16
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: fct payments rides v2
+
+
+      **summary**: distinct values of principal customer ID by on transaction date
+      time pacific: month
+
+
+      **visual**: stacked bar'
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_enghouse") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: (Enghouse)contactless_Number of Unique Riders, Grouped by Month
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      database: ${ database_id }
+      stages:
+      - aggregation:
+        - - distinct
+          - lib/uuid: 73dd056a-44c2-482b-8641-f17c9ce6317e
+          - - expression
+            - lib/uuid: b7b81410-2511-4610-9276-dc119f3f6af7
+              base-type: type/Text
+              effective-type: type/Text
+            - Combined Par, Token
+        expressions:
+        - - concat
+          - lib/uuid: 012561ef-27c9-464a-ad6e-9a1d06a125fc
+            lib/expression-name: Combined Par, Token
+          - - field
+            - effective-type: type/Text
+              lib/uuid: 9e91669e-3188-4875-a04c-94784bf068f0
+              base-type: type/Text
+            - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "par") }
+          - ' '
+          - - field
+            - effective-type: type/Text
+              lib/uuid: c53589d6-c345-4e1c-bf88-14e6f158f90d
+              base-type: type/Text
+            - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "token") }
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_enghouse") }
+        lib/type: mbql.stage/mbql
+        breakout:
+        - - field
+          - lib/uuid: c006f8d9-ff20-4104-8101-c2e575a9831e
+            effective-type: type/DateTimeWithLocalTZ
+            base-type: type/DateTimeWithLocalTZ
+            temporal-unit: month
+          - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "terminal_date") }
+    parameter_mappings: []
+    display: bar
+    collection_preview: true
+    visualization_settings:
+      graph.dimensions:
+      - terminal_date
+      graph.x_axis.title_text: Month
+      graph.y_axis.title_text: Number of Unique Riders
+      graph.x_axis.scale: timeseries
+      stackable.stack_type: stacked
+      graph.series_order_dimension: null
+      graph.series_order: null
+      graph.metrics:
+      - count
+    parameters: []
+  col: 8
+  parameter_mappings:
+  - parameter_id: c3d3e1b
+    card_id: 6564
+    target:
+    - dimension
+    - - field
+      - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "terminal_date") }
+      - base-type: type/DateTimeWithLocalTZ
+    - stage-number: 0
+  visualization_settings: {}
+  size_y: 6
+  row: 137
+- size_x: 8
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '**Total Number of Journeys by Week, Grouped by Form Factor**
+
+
+      Count of journeys by week for the selected time period, grouped by form factor
+      used'
+  size_y: 6
+  row: 72
+- size_x: 8
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '**Product Codes Associated with Adjusted-Price Journeys, Grouped by Week**
+
+
+      The adjustment products associated with the adjusted-price journeys, grouped
+      by week'
+  size_y: 6
+  row: 65
+- size_x: 8
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '**Journeys by Hour of Day and Day of Week**
+
+
+      Ridership by hour of the day and day of the week'
+  size_y: 6
+  row: 156
+- size_x: 16
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: fct payments rides v2
+
+
+      **summary**: distinct values of principal customer ID by on transaction date
+      time pacific: week
+
+
+      **visual**: stacked bar'
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_enghouse") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: (Enghouse)contactless_Number of Unique Riders, Grouped by Week
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      database: ${ database_id }
+      stages:
+      - breakout:
+        - - field
+          - lib/uuid: ebd6818e-a49a-43c2-8388-d2f1085c31b0
+            effective-type: type/DateTimeWithLocalTZ
+            base-type: type/DateTimeWithLocalTZ
+            temporal-unit: week
+          - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "terminal_date") }
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_enghouse") }
+        expressions:
+        - - concat
+          - lib/uuid: e7a22fed-dc02-482f-8fd7-4d158b3cf313
+            lib/expression-name: Combined Token, Par
+          - - field
+            - effective-type: type/Text
+              lib/uuid: 76f938f2-7920-434d-aa50-9d75d61803ed
+              base-type: type/Text
+            - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "token") }
+          - ' '
+          - - field
+            - effective-type: type/Text
+              lib/uuid: bcbae7c8-8f5f-4968-a05e-f30c8ceac6b6
+              base-type: type/Text
+            - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "par") }
+        lib/type: mbql.stage/mbql
+        aggregation:
+        - - distinct
+          - lib/uuid: 503020eb-8a5c-4597-83de-8f398e5ebd2b
+          - - expression
+            - base-type: type/Text
+              lib/uuid: 5d12839c-20b6-4f87-9195-63b6e5e32fe2
+              effective-type: type/Text
+            - Combined Token, Par
+    parameter_mappings: []
+    display: bar
+    collection_preview: true
+    visualization_settings:
+      graph.x_axis.title_text: Week
+      graph.y_axis.title_text: Number of Unique Riders
+      graph.dimensions:
+      - terminal_date
+      graph.x_axis.scale: timeseries
+      graph.metrics:
+      - count
+    parameters: []
+  col: 8
+  parameter_mappings:
+  - parameter_id: c3d3e1b
+    card_id: 6558
+    target:
+    - dimension
+    - - field
+      - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "terminal_date") }
+      - base-type: type/DateTimeWithLocalTZ
+    - stage-number: 0
+  visualization_settings: {}
+  size_y: 6
+  row: 143
+- size_x: 8
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '**Total Revenue**
+
+
+      Total revenue for the selected time period'
+  size_y: 3
+  row: 99
+- size_x: 8
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '**Total Number of Journeys by Route, Grouped by Form Factor**
+
+
+      Count of journeys by route for the selected time period, grouped by form factor
+      used'
+  size_y: 6
+  row: 78
+- size_x: 24
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '#### - Journey Location Information'
+  size_y: 1
+  row: 90
+- size_x: 24
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '#### - Unlabeled Routes'
+  size_y: 1
+  row: 163
+- size_x: 8
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '**Value of Settled Refunds, by Week**
+
+
+      Value of settled refunds during the selected time period'
+  size_y: 6
+  row: 129
+- size_x: 24
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '#### - Ridership by Time-Part'
+  size_y: 1
+  row: 155
+- size_x: 8
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: The change in revenue due to adjusted-price journeys, grouped by week.
+  size_y: 6
+  row: 116
+- size_x: 8
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '**Number of Unique Riders, grouped by Month**
+
+
+      Number of unique riders, grouped by month'
+  size_y: 6
+  row: 137
+- size_x: 16
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  card:
+    description: '**data**: fct payments settlements
+
+
+      **summary**: sum of transaction amount by record updated timestamp pacific time:
+      day
+
+
+      **visual**: bar'
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_payments_settlements_enghouse") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: (Enghouse)contactless_Total Revenue by Day
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      database: ${ database_id }
+      stages:
+      - aggregation:
+        - - sum
+          - lib/uuid: 469a36e5-a327-4fec-a8a8-e9de03808587
+          - - field
+            - lib/uuid: 118b9cf5-0fa5-45a0-9960-e76662182e3a
+              effective-type: type/Decimal
+              base-type: type/Decimal
+            - ${ get_field_id(database_id, "mart_payments.fct_payments_settlements_enghouse", "amount") }
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_settlements_enghouse") }
+        lib/type: mbql.stage/mbql
+        breakout:
+        - - field
+          - base-type: type/DateTimeWithLocalTZ
+            lib/uuid: 034c9aed-2eb7-4cf1-bd51-b0464d9039c3
+            effective-type: type/DateTimeWithLocalTZ
+            temporal-unit: day
+          - ${ get_field_id(database_id, "mart_payments.fct_payments_settlements_enghouse", "timestamp") }
+    parameter_mappings: []
+    display: bar
+    collection_preview: true
+    visualization_settings:
+      graph.x_axis.title_text: Day
+      graph.y_axis.title_text: Total Revenue
+      graph.dimensions:
+      - timestamp
+      graph.x_axis.scale: timeseries
+      graph.metrics:
+      - sum
+    parameters: []
+  col: 8
+  parameter_mappings:
+  - parameter_id: c3d3e1b
+    card_id: 6560
+    target:
+    - dimension
+    - - field
+      - ${ get_field_id(database_id, "mart_payments.fct_payments_settlements_enghouse", "timestamp") }
+      - base-type: type/DateTimeWithLocalTZ
+    - stage-number: 0
+  visualization_settings: {}
+  size_y: 6
+  row: 102
+- size_x: 8
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      dataset_query: {}
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: '**Count of Trips by Product, Grouped by Week**
+
+
+      Displays trips taken by the trip type and product associated with the trip. '
+  size_y: 6
+  row: 29
+- size_x: 24
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '#### - Adjusted-Price Revenue'
+  size_y: 1
+  row: 115
+- size_x: 8
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '**Number of Unique Riders Receiving Adjusted-Price Rides, Grouped by Month**
+
+
+      Number of unique riders that received adjusted-price rides, grouped by month
+      and adjustment type'
+  size_y: 6
+  row: 149
+- size_x: 24
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '## Data Dictionary'
+  size_y: 1
+  row: 186
+- size_x: 8
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      dataset_query: {}
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: '**Cal-ITP Benefits enrollments**
+
+
+      Displays the number of riders who have enrolled in Cal-ITP Benefits broken out
+      by enrollment pathway.'
+  size_y: 6
+  row: 172
+- size_x: 24
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '#### - Unique Riders'
+  size_y: 1
+  row: 136
+- size_x: 8
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '**Number of Unique Riders, grouped by Week**
+
+
+      Number of unique riders, grouped by week'
+  size_y: 6
+  row: 143
+- size_x: 15
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 9
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: "## Contents\n* **Journeys**\n  - Total Journeys\n    - Journey Count\n\
+      \    - Journey Count, Grouped by Week\n    - Journey Count by Route\n  - Adjusted-Price\
+      \ Journeys\n    - Count of Trips by Product, Grouped by Week\n    - Total Revenue\
+      \ by Product, Grouped by Week\n    - Adjusted-Prices Journeys Relative to Ride\
+      \ Count, Grouped by Week\n    - Adjusted-Prices Journeys Relative to Total Journey\
+      \ Count, Grouped by Route\n    - Number of Adjusted-Price Journeys, Grouped\
+      \ by Month\n    - Percent of Adjusted-Prices Journeys, Grouped by Month\n  \
+      \  - Product Codes Associated with Adjusted-Price Journeys, Grouped by Week\n\
+      \  - Journeys by Form Factor\n    - Total Number of Journeys by week, grouped\
+      \ by Form Factor\n    - Total Number of Journeys per Route, grouped by Form\
+      \ Factor\n    - Number of Adjusted-Price Journeys per week, grouped by Form\
+      \ Factor\n  - Journey Location Information\n    - Number of Journeys by Origin\
+      \ Location\n* **Revenue**\n  - Revenue Summary\n    - Total Revenue\n    - Total\
+      \ Revenue by Day\n    - Total Revenue by Route\n  - Adjusted-Price Revenue\n\
+      \    - Total Change in Revenue Due to Adjustments by Week\n  - Refunds\n   \
+      \ - Number of Refunds, by Week\n    - Value of Refunds, by Week\n* **Riders**\n\
+      \  - Unique Riders\n    - Number of Unique Riders, Grouped by Month\n    - Number\
+      \ of Unique Riders, Grouped by Week\n    - Number of Unique Riders Receiving\
+      \ Adjusted-Price Rides, Grouped by Month\n  - Ridership by Time-Part\n    -\
+      \ Journeys by Hour of Day and Day of Week\n* **Reliability**\n  - Journeys with\
+      \ Unlabeled Routes\n* **Cal-ITP Benefits**\n  - Number of riders enrolled\n\
+      * **Data Tables**\n  - All Journeys Data\n* **Data Dictionary**"
+  size_y: 7
+  row: 0
+- size_x: 8
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '**Number of Adjusted-Price Journeys, Grouped by Month**
+
+
+      Number of adjusted-price journeys for the selected time period, grouped by month'
+  size_y: 6
+  row: 53
+- size_x: 9
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '# Journey Metrics from Payments Data
+
+
+      This dashboard is arranged into five sections:
+
+
+      * **Journeys** - Statistics on the journeys taken across a system, aggregated
+      by route, payment method, price adjustments applied, etc.
+
+
+      * **Revenue** -- Information about the amount received via contactless payment
+      methods, as well as the amount of discounted for riders.
+
+
+      * **Riders** -- Numbers of people using the system
+
+
+      * **Reliability** -- Visualizations and tables to observe the quality of payments
+      data
+
+
+      * **Data Tables**
+
+
+      * **Cal-ITP Benefits** -- Visualizations and tables to observe the number of
+      enrollments and discounted transactions
+
+
+      * **Data Dictionary**'
+  size_y: 7
+  row: 0
+- size_x: 8
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '**Total Revenue by Route**
+
+
+      Revenue gained on each route over the selected time period
+
+      '
+  size_y: 6
+  row: 109
+- size_x: 24
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '## Riders'
+  size_y: 1
+  row: 135
+- size_x: 8
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '**Total Journey Count, Grouped by Week**
+
+
+      Count of journeys for the selected time period, grouped by week'
+  size_y: 6
+  row: 12
+- size_x: 24
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '## Journeys'
+  size_y: 1
+  row: 7
+- size_x: 8
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '**Total Journey Count by Route**
+
+
+      Count of journeys for the selected time period, grouped by route'
+  size_y: 6
+  row: 18
+- size_x: 8
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '**Total Journey Count**
+
+
+      Count of journeys for the selected time period'
+  size_y: 3
+  row: 9
+- size_x: 24
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '#### - Total Journeys'
+  size_y: 1
+  row: 8
+- size_x: 24
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '### - Adjusted-Price Journeys'
+  size_y: 1
+  row: 24
+- size_x: 8
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '**Number of Settled Refunds, by Week**
+
+
+      Number of settled refunds during the selected time period, grouped by week'
+  size_y: 6
+  row: 123
+- size_x: 8
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '**Percent of Adjusted-Price Journeys, Grouped by Month**
+
+
+      Percentage of adjusted-price journeys for the selected time period, grouped
+      by month'
+  size_y: 6
+  row: 59
+- size_x: 8
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '**Number of Adjusted-Price Journeys by week, grouped by Form Factor**
+
+
+      Adjusted-price journeys by week for the selected time period, grouped by form
+      factor used'
+  size_y: 6
+  row: 84
+- size_x: 8
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '**Unlabeled Route Visualization**
+
+
+      How many journeys had unlabeled routes compared to the total number of journeys?'
+  size_y: 6
+  row: 164
+- size_x: 8
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '**Number of Journeys by Origin Location**
+
+
+      The number of journeys taken starting from each location. The most popular origin
+      stops are shown on their own line.'
+  size_y: 6
+  row: 91
+- size_x: 8
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '**Adjusted-Price Journeys Relative to Total Journey Count, Grouped by Week**
+
+
+      Count of adjusted-price journeys relative to total journeys for the selected
+      time period, grouped by week'
+  size_y: 6
+  row: 41
+- size_x: 24
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: "**Adjustment Amount**\n\nThe amount deducted from the NominalAmount to\
+      \ arrive at the ChargeAmount for the micropayment being adjusted.\n\n**Adjustment\
+      \ Description**\n\nGeneral description of the reason the adjustment was created.\
+      \ (Ex. Day Cap)\n\n**Adjustment ID**\n\nUniquely identifies the adjustment.\n\
+      \n**Adjustment Time Period Type**\n\nIndicates whether the travel was determined\
+      \ to have occurred during peak or offpeak period for the purposes of capping.\
+      \ (Ex. Peak)\n\n**Adjustment Type**\n\nThe type of product / rule that created\
+      \ the adjustment. Additional values may be added over time. (Ex. Daily_Cap,\
+      \ Weekly_Cap)\n\n**Bin**\n\nThe first 6 digits of the funding source (PAN).\n\
+      \n**Card Scheme**\n\nCard scheme of the funding source. (Ex. Visa, Master Card)\n\
+      \n**Charge Amount**\n\nThe amount that will be credited to or debited from the\
+      \ funding source. This may be lower than the nominal amount if adjustments have\
+      \ been applied.\n\n**Charge Type**\n\nIndicates the type of fare that the micropayment\
+      \ charge represents.  (Ex. Retail_Fare, Flat_Fare, Complete_Variable_Fare, Incomplete_Variable_Fare)\n\
+      \n**Customer ID**\n\nThe unique identifier of the customer that performed  the\
+      \ transaction.\n\n**Day of Week**\n\nDay of week value (PT) of the 'on' transaction\
+      \ in the range [1,7] with Sunday as the first day of the week.\n\n**Direction**\n\
+      \nThe direction of the 'on' tap transaction.\n\n**Distance Meters**\n\nThe total\
+      \ distance a journey traveled (only available for tap-on/tap-off rides).\n\n\
+      **Duration**\n\nThe total amount of time a journey took (only available for\
+      \ tap-on/tap-off rides).\n\n**Earliest Tap**\n\nThe earliest tap associated\
+      \ with a customer_id.\n\n**Form Factor**\n\nThe type of funding source used\
+      \ to make the payment. (Ex. Card, Digital Wallet, Wrist Worn, Non Card)\n\n\
+      **Funding Source Vault ID**\n\nIdentifies the funding source (e.g. card) that\
+      \ the micropayment will be charged to. At present, this will always be the card\
+      \ that was tapped. A registered customer can have multiple funding sources linked\
+      \ to it.\n\n**Issuer**\n\nThe name of the card issuer. (Ex. JPMORGAN CHASE BANK)\n\
+      \n**Issuer Country**\n\nThe country that the card issuer belongs to.\n\n**Masked\
+      \ Pan**\n\nThe first 6 and last 4 digits of the funding source (PAN).\n\n**Micropayment\
+      \ ID**\n\nUniquely identifies the micropayment. A micropayment represents a\
+      \ debit or credit that should be made against the customer's funding source\
+      \ for a trip. \n\n**Nominal Amount**\n\nThe amount that would be charged if\
+      \ no adjustments were to be applied.\n\n**Off Device ID**\n\nThe unique identifier\
+      \ of the device that was tapped for the 'off' transaction.\n\n**Off Geography**\n\
+      \nThe coordinates of the 'off' device transaction.\n\n**Off Latitude**\n\nThe\
+      \ latitude (in decimal degrees) of the vehicle when the 'off' device transaction\
+      \ took place. Will not be included if the device does not support GPS.\n\n**Off\
+      \ Littlepay Transaction ID**\n\nThe unique identifier for the 'off' transaction,\
+      \ allocated by Littlepay.\n\n**Off Location ID**\n\nThe identifier of the location\
+      \ where the 'off' transaction occurred.\n\n**Off Location Name**\n\nThe title\
+      \ of the location where the 'off' transaction occurred.\n\n**Off Longitude**\n\
+      \nThe longitude (in decimal degrees) of the vehicle when the 'off' device transaction\
+      \ took place. Will not be included if the device does not support GPS.\n\n**Off\
+      \ Transaction Date Time Pacific**\n\nThe date and time  (PT) that the customer\
+      \ tapped the device for their 'off' transaction.\n\n**Off Transaction Date Time\
+      \ UTC**\n\nThe date and time  (UTC) that the customer tapped the device for\
+      \ their 'off' transaction.\n\n**Off Transaction Outcome**\n\nThe overall outcome\
+      \ of the 'off' transaction as determined by the device, taking into account\
+      \ all inputs, such as the EMV reader outcome and card lists. A value of 'allow'\
+      \ means the customer was allowed to travel, whereas a value of 'deny' means\
+      \ the customer was denied travel. (Ex. Allow, Deny)\n\n**Off Transaction Type**\n\
+      \nThe type of transaction for the 'off' transaction (depends on whether the\
+      \ device is configured for flat or variable fares). - For flat fares, only a\
+      \ tap of type 'single' is submitted when the customer starts their trip. - For\
+      \ variable fares, a tap of type 'on' is submitted when the customer starts their\
+      \ trip, and (usually a tap of type 'off' is submitted when the customer ends\
+      \ their trip.  (Ex. on, off. single)\n\n**On Device ID**\n\nThe unique identifier\
+      \ of the device that was tapped for the 'on' transaction.\n\n**On Geography**\n\
+      \nThe coordinates of the 'on' device transaction.\n\n**On Latitude**\n\nThe\
+      \ latitude (in decimal degrees) of the vehicle when the 'on' device transaction\
+      \ took place. Will not be included if the device does not support GPS.\n\n**On\
+      \ Littlepay Transaction ID**\n\nThe unique identifier for the 'on' transaction,\
+      \ allocated by Littlepay.\n\n**On Location ID**\n\nThe identifier of the location\
+      \ where the 'on' transaction occurred.\n\n**On Location Name**\n\nThe title\
+      \ of the location where the 'on' transaction occurred.\n\n**On Longitude**\n\
+      \nThe longitude (in decimal degrees) of the vehicle when the 'on' device transaction\
+      \ took place. Will not be included if the device does not support GPS.\n\n**On\
+      \ Transaction Date Time Pacific**\n\nThe date and time  (PT) that the customer\
+      \ tapped the device for their 'on' transaction.\n\n**On Transaction Date Time\
+      \ Utc**\n\nThe date and time  (UTC) that the customer tapped the device for\
+      \ their 'on' transaction.\n\n**On Transaction Outcome**\n\nThe overall outcome\
+      \ of the 'on' transaction as determined by the device, taking into account all\
+      \ inputs, such as the EMV reader outcome and card lists. A value of 'allow'\
+      \ means the customer was allowed to travel, whereas a value of 'deny' means\
+      \ the customer was denied travel. (ex. allow, deny)\n\n**On Transaction Type**\n\
+      \nThe type of transaction for the 'on' transaction (depends on whether the device\
+      \ is configured for flat or variable fares). - For flat fares, only a tap of\
+      \ type 'single' is submitted when the customer starts their trip. - For variable\
+      \ fares, a tap of type 'on' is submitted when the customer starts their trip,\
+      \ and (usually a tap of type 'off' is submitted when the customer ends their\
+      \ trip.  (Ex. on, off. single)\n\n**Participant ID**\n\nThe unique identifier\
+      \ of the participant (agency) that the device  belongs to.\n\n**Principal Customer\
+      \ ID**\n\nThe customer ID that the system initially creates when a new credit\
+      \ card has been identified.\n\n**Product Code**\n\nIdentifies the product Code.\n\
+      \n**Product Description**\n\nDescription of the product.\n\n**Product ID**\n\
+      \nIdentifies the product that was used. \n\n**Product Type**\n\nThe type of\
+      \ product used. (Ex. Capping, Discount)\n\n**Refund Amount**\n\nThe amount the\
+      \ customer will have been charged for the micropayment after the refund has\
+      \ been processed (transaction amount - proposed amount).\n\n**Route ID**\n\n\
+      The route identifier provided by the device.\n\n**Route Long Name**\n\nThe long\
+      \ name of the route where tap transaction took place.\n\n**Route Short Name**\n\
+      \nThe short name of the route where the tap transaction took place.\n\n**Transaction\
+      \ Date Pacific**\n\nThe date (PT) that the customer tapped the device for their\
+      \ 'on' transaction.\n\n**Vehicle ID**\n\nThe vehicle_id of the tap transaction."
+  size_y: 20
+  row: 187
+- size_x: 24
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '## Revenue'
+  size_y: 1
+  row: 97
+- size_x: 8
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      dataset_query: {}
+      archived: false
+    text: '**Adjusted-Price Journeys Relative to Total Journey Count, Grouped by Route**
+
+
+      Count of adjusted-price journeys for the selected time period, grouped by route'
+  size_y: 6
+  row: 47
+- size_x: 16
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: []
+  card:
+    description: null
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_enghouse") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: Enghouse - Hour - Day
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      database: ${ database_id }
+      stages:
+      - expressions:
+        - - get-hour
+          - lib/uuid: 8fe472dc-3069-47c5-ad89-5a429ea393a4
+            lib/expression-name: Hour of day
+          - - field
+            - effective-type: type/DateTimeWithLocalTZ
+              lib/uuid: d0412fb6-f1c8-499b-b58d-4d17ac8ca681
+              base-type: type/DateTimeWithLocalTZ
+            - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "terminal_date") }
+        - - day-name
+          - lib/uuid: 533b0c5c-35a9-443b-aeb3-eb4c7c14e27d
+            lib/expression-name: Day of week
+          - - get-day-of-week
+            - lib/uuid: c7a51747-731a-4904-a960-126125017b83
+            - - field
+              - lib/uuid: 10c47191-9d98-4029-9517-bd416eda5bb4
+                effective-type: type/DateTimeWithLocalTZ
+                base-type: type/DateTimeWithLocalTZ
+              - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "terminal_date") }
+        lib/type: mbql.stage/mbql
+        aggregation:
+        - - count
+          - lib/uuid: 3ee799fc-d56f-4171-b519-0e22567e0aaf
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_enghouse") }
+        breakout:
+        - - expression
+          - base-type: type/Integer
+            lib/uuid: 7f16c13d-4075-4fd3-baa5-61e373f9b1f8
+            effective-type: type/Integer
+          - Hour of day
+        - - expression
+          - lib/uuid: 7c790c17-65d9-4cf7-8859-5ca86f402bd0
+            base-type: type/Text
+            effective-type: type/Text
+          - Day of week
+    parameter_mappings: []
+    display: line
+    collection_preview: true
+    visualization_settings:
+      graph.x_axis.scale: linear
+      graph.dimensions:
+      - Hour of day
+      - Day of week
+      graph.metrics:
+      - count
+    parameters: []
+  col: 8
+  parameter_mappings:
+  - parameter_id: c3d3e1b
+    card_id: 6567
+    target:
+    - dimension
+    - - field
+      - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "terminal_date") }
+      - base-type: type/DateTimeWithLocalTZ
+    - stage-number: 0
+  visualization_settings: {}
+  size_y: 6
+  row: 156
+- size_x: 16
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: []
+  col: 8
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: '# To Come- Waiting for Enghouse to Add Fields.'
+  size_y: 6
+  row: 116
+- size_x: 16
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: []
+  col: 8
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: '# To Come- Waiting for Enghouse to Add Fields.'
+  size_y: 6
+  row: 149
+- size_x: 16
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: []
+  card:
+    description: '**data**: fct benefits events
+
+
+      **custom column**: null enrollments = case(isnull([Event Properties Transit
+      Agency]), True, False)
+
+
+      **filter** : event type is returned enrollment, event properties status is success,
+      event properties transit agency {agency name} OR Null Enrollment is true
+
+
+      **summary**: count by event time:month, event properties enrollment flows.
+
+
+      **visual**: stacked bar
+
+
+      ---
+
+
+      The number of successful benefit enrollments via the Benefits app each month,
+      broken out by enrollment pathway, for {agency_name}'
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_benefits.fct_benefits_events") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: (Enghouse)contactless_Cal-ITP Benefits enrollments by month and by pathway
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      database: ${ database_id }
+      stages:
+      - lib/type: mbql.stage/mbql
+        aggregation:
+        - - count
+          - lib/uuid: 2bdd3048-79a2-473b-a8f5-d0c58d4a6f66
+        source-table: ${ get_table_id(database_id, "mart_benefits.fct_benefits_events") }
+        expressions:
+        - - case
+          - lib/uuid: f62ba02c-863b-4931-aa79-e1bd54d9140a
+            lib/expression-name: Null Enrollments
+          - - - - is-null
+                - lib/uuid: dedfca48-e582-45cd-b082-92adf863fb41
+                - - field
+                  - effective-type: type/Text
+                    lib/uuid: 32490c3e-c575-4449-b3f9-c0bf757a8ce1
+                    base-type: type/Text
+                  - ${ get_field_id(database_id, "mart_benefits.fct_benefits_events", "event_properties_transit_agency") }
+              - true
+          - false
+        breakout:
+        - - field
+          - lib/uuid: ed63154a-58f4-440e-b687-319d415158ae
+            effective-type: type/DateTimeWithLocalTZ
+            base-type: type/DateTimeWithLocalTZ
+            temporal-unit: month
+          - ${ get_field_id(database_id, "mart_benefits.fct_benefits_events", "event_time") }
+        - - field
+          - lib/uuid: e53fed6e-3dc5-4dcd-9b6b-0754a02571a7
+            effective-type: type/Text
+            base-type: type/Text
+          - ${ get_field_id(database_id, "mart_benefits.fct_benefits_events", "event_properties_enrollment_flows") }
+        filters:
+        - - '='
+          - lib/uuid: 7877a6f3-5b95-48c0-af2c-9be5589d407f
+          - - field
+            - lib/uuid: d19f6f77-8c44-4114-8139-75d1e3640034
+              effective-type: type/Text
+              base-type: type/Text
+            - ${ get_field_id(database_id, "mart_benefits.fct_benefits_events", "event_type") }
+          - returned enrollment
+        - - '='
+          - lib/uuid: 1eea61c1-b94a-4b30-9395-5d5f6e972e03
+          - - field
+            - effective-type: type/Text
+              lib/uuid: b1c507b3-7a26-4c75-aa2e-cc40db909b8d
+              base-type: type/Text
+            - ${ get_field_id(database_id, "mart_benefits.fct_benefits_events", "event_properties_status") }
+          - success
+        - - or
+          - lib/uuid: 93f35a64-ac25-45fa-ba31-c8eb52633b9b
+          - - '='
+            - lib/uuid: f98b12cb-eab1-41bf-81a4-007af055063b
+            - - field
+              - effective-type: type/Text
+                lib/uuid: 9b402aa7-db66-42b2-bbf3-cdaa758604b3
+                base-type: type/Text
+              - ${ get_field_id(database_id, "mart_benefits.fct_benefits_events", "event_properties_transit_agency") }
+            - Redding Area Bus Authority
+          - - '='
+            - lib/uuid: 84dee478-8349-4175-978d-80cc3abcd39b
+            - - expression
+              - base-type: type/Boolean
+                lib/uuid: 4a91d8fe-1655-4fe2-8479-ad01165a816e
+                effective-type: type/Boolean
+              - Null Enrollments
+            - 'True'
+      - lib/type: mbql.stage/mbql
+        filters:
+        - - time-interval
+          - lib/uuid: ac540737-cd54-4f3c-99ef-384ae0f7ee8c
+          - - field
+            - inherited-temporal-unit: month
+              lib/uuid: c1fa43b0-d5a9-4b14-b5ad-ce600debf192
+              effective-type: type/DateTimeWithLocalTZ
+              base-type: type/DateTimeWithLocalTZ
+            - event_time
+          - -12
+          - month
+    parameter_mappings: []
+    display: bar
+    collection_preview: true
+    visualization_settings:
+      stackable.stack_type: stacked
+      graph.x_axis.scale: timeseries
+      graph.dimensions:
+      - event_time
+      - event_properties_enrollment_flows
+      graph.series_order:
+      - name: (empty)
+        enabled: false
+        color: '#F9D45C'
+        key: (empty)
+      - key: calfresh
+        color: '#509EE3'
+        enabled: true
+        name: calfresh
+      - key: medicare
+        color: '#A989C5'
+        enabled: true
+        name: medicare
+      graph.series_order_dimension: event_properties_enrollment_flows
+      graph.metrics:
+      - count
+    parameters: []
+  col: 8
+  parameter_mappings: []
+  visualization_settings: {}
+  size_y: 6
+  row: 172
+- size_x: 16
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: []
+  col: 8
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: '# To Come- Waiting for Enghouse to Add Fields.'
+  size_y: 6
+  row: 53
+- size_x: 16
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: []
+  col: 8
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: '# To Come- Waiting for Enghouse to Add Fields.'
+  size_y: 6
+  row: 41
+- size_x: 16
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: []
+  card:
+    description: '**data**: fct payments settlements
+
+
+      **filter**: settlement type is CREDIT
+
+
+      **summary**: count by record updated timestamp pacific time: week
+
+
+      **visual**: bar'
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_payments_settlements_enghouse") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: (Enghouse)contactless_Number of Settled Refunds, Grouped by Week
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      database: ${ database_id }
+      stages:
+      - breakout:
+        - - field
+          - lib/uuid: f6f50473-66b8-452b-be77-61dd8a452c04
+            effective-type: type/DateTimeWithLocalTZ
+            base-type: type/DateTimeWithLocalTZ
+            temporal-unit: week
+          - ${ get_field_id(database_id, "mart_payments.fct_payments_settlements_enghouse", "timestamp") }
+        aggregation:
+        - - sum
+          - lib/uuid: 676b1a33-364a-4a75-a562-69de2bef653f
+          - - field
+            - effective-type: type/Decimal
+              lib/uuid: a1de3ec2-d36f-41f4-8b44-b7721ff81639
+              base-type: type/Decimal
+            - ${ get_field_id(database_id, "mart_payments.fct_payments_settlements_enghouse", "amount") }
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_settlements_enghouse") }
+        lib/type: mbql.stage/mbql
+        filters:
+        - - '='
+          - lib/uuid: b459c710-406c-4cbd-b47b-b8513cf91b05
+          - - field
+            - effective-type: type/Text
+              lib/uuid: 17ca2bc5-e22f-4cac-a6e8-f77102b8304d
+              base-type: type/Text
+            - ${ get_field_id(database_id, "mart_payments.fct_payments_settlements_enghouse", "operation") }
+          - REFUND
+    parameter_mappings: []
+    display: bar
+    collection_preview: true
+    visualization_settings:
+      graph.x_axis.title_text: Week
+      graph.y_axis.title_text: Value of Settled Refunds
+      graph.dimensions:
+      - timestamp
+      graph.series_order_dimension: null
+      graph.series_order: null
+      graph.x_axis.scale: timeseries
+      graph.metrics:
+      - sum
+    parameters: []
+  col: 8
+  parameter_mappings:
+  - parameter_id: c3d3e1b
+    card_id: 6552
+    target:
+    - dimension
+    - - field
+      - ${ get_field_id(database_id, "mart_payments.fct_payments_settlements_enghouse", "timestamp") }
+      - base-type: type/DateTimeWithLocalTZ
+    - stage-number: 0
+  visualization_settings: {}
+  size_y: 6
+  row: 123
+- size_x: 16
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: []
+  col: 8
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: '# Field Unavailable through Enghouse'
+  size_y: 6
+  row: 78
+- size_x: 16
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: []
+  card:
+    description: '**data**: fct payments settlements
+
+
+      **filter**: settlement type is CREDIT
+
+
+      **summary**: sum of transaction amount by record updated timestamp pacific time:
+      week
+
+
+      **visual**: bar'
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_payments_settlements_enghouse") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: (Enghouse)contactless_Value of Settled Refunds, Grouped by Week
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      database: ${ database_id }
+      stages:
+      - aggregation:
+        - - sum
+          - lib/uuid: 12c2da67-f41a-4121-aca9-3a3b724d59e1
+          - - field
+            - lib/uuid: 5609ed30-539c-4795-a0c9-bccb1982c45d
+              effective-type: type/Decimal
+              base-type: type/Decimal
+            - ${ get_field_id(database_id, "mart_payments.fct_payments_settlements_enghouse", "amount") }
+        filters:
+        - - '='
+          - lib/uuid: 4d12f6a1-cabc-4914-a1c0-825522e731fc
+            effective-type: type/Boolean
+          - - field
+            - lib/uuid: 9a787bb7-2c47-4731-8095-c58eed07bfdb
+              effective-type: type/Text
+              base-type: type/Text
+            - ${ get_field_id(database_id, "mart_payments.fct_payments_settlements_enghouse", "operation") }
+          - REFUND
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_settlements_enghouse") }
+        lib/type: mbql.stage/mbql
+        breakout:
+        - - field
+          - base-type: type/DateTimeWithLocalTZ
+            lib/uuid: 7c884f02-8ace-4d50-86de-579dd9aa19b0
+            effective-type: type/DateTimeWithLocalTZ
+            temporal-unit: month
+          - ${ get_field_id(database_id, "mart_payments.fct_payments_settlements_enghouse", "timestamp") }
+    parameter_mappings: []
+    display: bar
+    collection_preview: true
+    visualization_settings:
+      graph.x_axis.title_text: Week
+      graph.y_axis.title_text: Value of Settled Refund Amount
+      graph.dimensions:
+      - timestamp
+      graph.x_axis.scale: timeseries
+      graph.metrics:
+      - sum
+    parameters: []
+  col: 8
+  parameter_mappings:
+  - parameter_id: c3d3e1b
+    card_id: 6554
+    target:
+    - dimension
+    - - field
+      - ${ get_field_id(database_id, "mart_payments.fct_payments_settlements_enghouse", "timestamp") }
+      - base-type: type/DateTimeWithLocalTZ
+    - stage-number: 0
+  visualization_settings: {}
+  size_y: 6
+  row: 129
+- size_x: 16
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: []
+  col: 8
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: '# To Come- Waiting for Enghouse to Add Fields.'
+  size_y: 6
+  row: 47
+- size_x: 16
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: []
+  col: 8
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: '# To Come- Waiting for Enghouse to Add Fields.'
+  size_y: 6
+  row: 59
+- size_x: 16
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: []
+  col: 8
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: '# To Come- Waiting for Enghouse to Add Fields.'
+  size_y: 6
+  row: 65
+- size_x: 16
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: []
+  col: 8
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: '# Field Unavailable through Enghouse'
+  size_y: 6
+  row: 72
+- size_x: 16
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: []
+  col: 8
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: '# Field Unavailable through Enghouse'
+  size_y: 6
+  row: 84
+- size_x: 16
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: []
+  card:
+    description: '**data**: fct payments rides v2
+
+
+      **filter** participant ID is {agency name}, product description is 11 selections
+
+      - 2 hour cap discount
+
+      - 2 hour visa and senior cap discount
+
+      - 31 day cap discount
+
+      - courtesy card discount fare
+
+      - 7 day cap discount
+
+      - day cap discount
+
+      - discount fare
+
+      - senior discount fare
+
+      - veterans discount fare
+
+      - visa and senior discount
+
+      - medi-care discount fare
+
+
+      **summary**: count by product description, transaction date time pacific: month
+
+
+      **visual**: stacked bar'
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_enghouse") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: (Enghouse)contactless_graph of discounted transactions
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      database: ${ database_id }
+      stages:
+      - expressions:
+        - - concat
+          - lib/uuid: 1f7f7277-6124-405e-a1a6-215be2f9b138
+            lib/expression-name: Combined Ticket Type, Ticket Code
+          - - field
+            - lib/uuid: eeab5310-6b1a-4fdb-b43f-86814c7ca4dc
+              effective-type: type/Text
+              base-type: type/Text
+            - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "ticket_type") }
+          - ' '
+          - - field
+            - lib/uuid: ff9c0d38-2523-4ef6-a08e-552c33f835d5
+              effective-type: type/Text
+              base-type: type/Text
+            - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "ticket_code") }
+        breakout:
+        - - expression
+          - lib/uuid: b78e28f7-ec9f-4d07-9547-1a6b8b450e49
+            base-type: type/Text
+            effective-type: type/Text
+          - Combined Ticket Type, Ticket Code
+        - - field
+          - lib/uuid: 6506109b-51d7-4ad8-a3f6-50a81a201178
+            effective-type: type/DateTimeWithLocalTZ
+            base-type: type/DateTimeWithLocalTZ
+            temporal-unit: week
+          - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "terminal_date") }
+        aggregation:
+        - - count
+          - lib/uuid: 8cec0e68-1cec-4a1a-8b0d-e0d1c87ee9c5
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_enghouse") }
+        lib/type: mbql.stage/mbql
+    parameter_mappings: []
+    display: bar
+    collection_preview: true
+    visualization_settings:
+      table.pivot: false
+      table.pivot_column: product_code
+      table.cell_column: charge_amount
+      stackable.stack_type: stacked
+      graph.x_axis.scale: timeseries
+      graph.x_axis.axis_enabled: rotate-45
+      graph.dimensions:
+      - terminal_date
+      - Combined Ticket Type, Ticket Code
+      graph.metrics:
+      - count
+    parameters: []
+  col: 8
+  parameter_mappings:
+  - parameter_id: c3d3e1b
+    card_id: 6563
+    target:
+    - dimension
+    - - field
+      - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "terminal_date") }
+      - base-type: type/DateTimeWithLocalTZ
+    - stage-number: 0
+  visualization_settings: {}
+  size_y: 6
+  row: 29
+- size_x: 16
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: []
+  card:
+    description: null
+    archived: false
+    collection_position: null
+    table_id: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_enghouse") }
+    embedding_type: null
+    database_id: ${ database_id }
+    enable_embedding: false
+    collection_id: ${ collection_id }
+    query_type: query
+    name: (Enghouse) Sum of Amount by Ticket Type + Ticket Code
+    type: question
+    embedding_params: null
+    cache_ttl: null
+    dataset_query:
+      lib/type: mbql/query
+      database: ${ database_id }
+      stages:
+      - aggregation:
+        - - sum
+          - lib/uuid: dc8fcae1-f177-4e64-9359-53461b76f86a
+          - - field
+            - effective-type: type/Decimal
+              lib/uuid: 1ed22889-bf09-4b48-af20-2594ff2cb38c
+              base-type: type/Decimal
+            - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "amount") }
+        expressions:
+        - - concat
+          - lib/uuid: 7c494887-aff1-4850-9aa4-c5a7da17fff5
+            lib/expression-name: Combined Ticket Type, Ticket Code
+          - - field
+            - lib/uuid: 092d72e2-5451-4986-bb3b-89cc1a891648
+              effective-type: type/Text
+              base-type: type/Text
+            - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "ticket_type") }
+          - ' '
+          - - field
+            - lib/uuid: 4f80fc7f-3bc3-4cbc-9ff9-75c61ad26dd3
+              effective-type: type/Text
+              base-type: type/Text
+            - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "ticket_code") }
+        source-table: ${ get_table_id(database_id, "mart_payments.fct_payments_rides_enghouse") }
+        lib/type: mbql.stage/mbql
+        breakout:
+        - - expression
+          - lib/uuid: 9c863bf0-0dc9-4d24-987f-d0941f69838e
+            base-type: type/Text
+            effective-type: type/Text
+          - Combined Ticket Type, Ticket Code
+        - - field
+          - effective-type: type/DateTimeWithLocalTZ
+            base-type: type/DateTimeWithLocalTZ
+            lib/uuid: ed636e81-2fb4-4688-a0b5-006943c34ad9
+            temporal-unit: week
+          - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "terminal_date") }
+    parameter_mappings: []
+    display: bar
+    collection_preview: true
+    visualization_settings:
+      graph.show_goal: false
+      graph.show_values: false
+      graph.series_order_dimension: null
+      graph.x_axis.axis_enabled: rotate-45
+      graph.metrics:
+      - sum
+      graph.label_value_formatting: auto
+      graph.series_order: null
+      graph.x_axis.scale: timeseries
+      graph.dimensions:
+      - terminal_date
+      - Combined Ticket Type, Ticket Code
+      stackable.stack_type: stacked
+    parameters: []
+  col: 8
+  parameter_mappings:
+  - parameter_id: c3d3e1b
+    card_id: 6551
+    target:
+    - dimension
+    - - field
+      - ${ get_field_id(database_id, "mart_payments.fct_payments_rides_enghouse", "terminal_date") }
+      - base-type: type/DateTimeWithLocalTZ
+    - stage-number: 0
+  visualization_settings: {}
+  size_y: 6
+  row: 35
+- size_x: 8
+  dashboard_tab_id: null
+  series: []
+  inline_parameters: null
+  col: 0
+  parameter_mappings: []
+  visualization_settings:
+    virtual_card:
+      name: null
+      dataset_query: {}
+      display: text
+      visualization_settings: {}
+      archived: false
+    text: '**Total Revenue by Product, Grouped by Week**
+
+
+      Displays trips taken by the trip type and product associated with the trip. '
+  size_y: 6
+  row: 35
+embedding_type: null
+tabs: []
+enable_embedding: false
+collection_id: ${ collection_id }
+show_in_getting_started: false
+name: ${ dashboard_name | tojson }
+width: full
+caveats: null
+embedding_params: null
+cache_ttl: null
+position: null
+parameters:
+- name: Time Window
+  slug: time_window
+  id: c3d3e1b
+  type: date/all-options
+  sectionId: date
+  default: past3months~
+auto_apply_filters: true
+points_of_interest: null
