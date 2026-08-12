@@ -65,6 +65,14 @@ agencies:
     database_id: 14
     dashboards_required:
       - reconciliation_dashboard
+  scmetro:
+    name_prefix: "SCMTD - "
+    collection_id: 514
+    database_id: 44
+    dashboards_required:
+      - merchant_service_charge_dashboard
+      - contactless_payments_metrics_dashboard
+      - reconciliation_dashboard
 environments:
   reader: "prod_payments_template_reader"
   writer: "prod_payments_dashboard_writer"
